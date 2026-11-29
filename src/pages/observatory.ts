@@ -32,19 +32,25 @@ const VALID_BENCH_SORTS: BenchmarkSort[] = [
   'default'
 ]
 
+type SearchFilter = 'all' | 'cjk-full' | 'cjk-partial' | 'unsupported'
+type SearchSort = 'recall-desc' | 'index-asc' | 'default'
+
 interface ObservatoryState {
   obsTab: ObservatoryTab
   heatmapSort: HeatmapSort
   benchSort: BenchmarkSort
+  searchFilter: SearchFilter
+  searchSort: SearchSort
 }
 
 function loadObservatoryState(): ObservatoryState {
   const params = new URLSearchParams(window.location.search)
   const tabParam = params.get('tab') as ObservatoryTab | null
   const sortParam = params.get('sort')
+  const filterParam = params.get('filter')
   return {
     obsTab:
-      tabParam && ['heatmap', 'benchmark', 'matrix', 'dialects'].includes(tabParam)
+      tabParam && ['heatmap', 'benchmark', 'search', 'matrix', 'dialects'].includes(tabParam)
         ? tabParam
         : 'heatmap',
     heatmapSort:
@@ -54,7 +60,15 @@ function loadObservatoryState(): ObservatoryState {
     benchSort:
       sortParam && VALID_BENCH_SORTS.includes(sortParam as BenchmarkSort)
         ? (sortParam as BenchmarkSort)
-        : 'build-asc'
+        : 'build-asc',
+    searchFilter:
+      filterParam && ['all', 'cjk-full', 'cjk-partial', 'unsupported'].includes(filterParam)
+        ? (filterParam as SearchFilter)
+        : 'all',
+    searchSort:
+      sortParam && ['recall-desc', 'index-asc', 'default'].includes(sortParam)
+        ? (sortParam as SearchSort)
+        : 'recall-desc'
   }
 }
 
@@ -67,6 +81,9 @@ function syncObservatoryUrl(): void {
     params.set('sort', state.heatmapSort)
   } else if (state.obsTab === 'benchmark' && state.benchSort !== 'build-asc') {
     params.set('sort', state.benchSort)
+  } else if (state.obsTab === 'search') {
+    if (state.searchFilter !== 'all') params.set('filter', state.searchFilter)
+    if (state.searchSort !== 'recall-desc') params.set('sort', state.searchSort)
   }
   const qs = params.toString()
   window.history.replaceState(
@@ -412,9 +429,174 @@ function renderBenchmarkTabHtml(): string {
   `
 }
 
+function recallScore(level: 'full' | 'partial' | 'none'): number {
+  if (level === 'full') return 2
+  if (level === 'partial') return 1
+  return 0
+}
+
+function renderRecallPill(level: 'full' | 'partial' | 'none', kind: 'cjk' | 'mixed' | 'code'): string {
+  if (level === 'full') {
+    return `<span class="recall-pill recall-full mono">✅ 精准召回</span>`
+  }
+  if (level === 'partial') {
+    const label = kind === 'cjk' ? '⚠️ 粘连 / 单字' : '⚠️ 仅标题 / 部分'
+    return `<span class="recall-pill recall-partial mono">${label}</span>`
+  }
+  return `<span class="recall-pill recall-none mono">— 无召回</span>`
+}
+
+function renderSearchTabHtml(): string {
+  const allMeasured = dataset.landscapeRows.filter((r) => r.mounted && r.benchmark?.searchAudit)
+  const supportedRows = allMeasured.filter((r) => r.benchmark!.searchAudit!.supported)
+  const cjkFullRows = allMeasured.filter((r) => r.benchmark!.searchAudit!.cjkPhraseRecall === 'full')
+  const cjkPartialRows = allMeasured.filter((r) => r.benchmark!.searchAudit!.cjkPhraseRecall === 'partial')
+  const unsupportedRows = allMeasured.filter((r) => !r.benchmark!.searchAudit!.supported)
+  const codeFullRows = allMeasured.filter((r) => r.benchmark!.searchAudit!.codeSymbolRecall === 'full')
+  const smallestIndexRow = [...supportedRows]
+    .filter((r) => r.benchmark!.searchAudit!.indexBytes > 0)
+    .sort((a, b) => a.benchmark!.searchAudit!.indexBytes - b.benchmark!.searchAudit!.indexBytes)[0]
+
+  const filtered = allMeasured.filter((r) => {
+    const sa = r.benchmark!.searchAudit!
+    if (state.searchFilter === 'cjk-full') return sa.cjkPhraseRecall === 'full'
+    if (state.searchFilter === 'cjk-partial') return sa.cjkPhraseRecall === 'partial'
+    if (state.searchFilter === 'unsupported') return !sa.supported
+    return true
+  })
+
+  filtered.sort((a, b) => {
+    const sa = a.benchmark!.searchAudit!
+    const sb = b.benchmark!.searchAudit!
+    if (state.searchSort === 'index-asc') {
+      if (sa.supported !== sb.supported) return sa.supported ? -1 : 1
+      return sa.indexBytes - sb.indexBytes
+    }
+    if (state.searchSort === 'default') {
+      return a.order - b.order
+    }
+    const totalA =
+      recallScore(sa.cjkPhraseRecall) * 3 +
+      recallScore(sa.codeSymbolRecall) * 2 +
+      recallScore(sa.mixedQueryRecall)
+    const totalB =
+      recallScore(sb.cjkPhraseRecall) * 3 +
+      recallScore(sb.codeSymbolRecall) * 2 +
+      recallScore(sb.mixedQueryRecall)
+    if (totalB !== totalA) return totalB - totalA
+    if (sa.supported !== sb.supported) return sa.supported ? -1 : 1
+    return sa.indexBytes - sb.indexBytes
+  })
+
+  const trs = filtered
+    .map((row, idx) => {
+      const sa = row.benchmark!.searchAudit!
+      const idxSizeStr =
+        sa.supported && sa.indexBytes > 0
+          ? `${formatBytes(sa.indexBytes)} (${sa.indexFiles} 文件)`
+          : '0 B'
+      return `
+        <tr>
+          <td class="gen-cell">
+            <div class="gen-name-line">
+              <span class="mono" style="color:var(--text-muted);font-size:0.74rem;">#${idx + 1}</span>
+              <span>${escapeHtml(row.name)}</span>
+              <span class="status-badge mounted mono">${escapeHtml(row.id)}</span>
+            </div>
+            <span class="gen-ver mono">${escapeHtml(row.versionNote)}</span>
+            <div style="margin-top:0.35rem;display:flex;gap:0.3rem;flex-wrap:wrap;">
+              <a class="card-act-btn wb mono" href="/workbench/?left=master&right=${encodeURIComponent(row.id)}&doc=05-code-blocks">⇄ 分屏验证</a>
+              <button type="button" class="card-act-btn mono" data-open-drawer="${escapeHtml(row.id)}">🔍 JSON</button>
+            </div>
+          </td>
+          <td class="mono" style="min-width:190px;font-size:0.78rem;">
+            <div style="font-weight:700;color:${sa.supported ? 'var(--text-primary)' : 'var(--text-muted)'};">${escapeHtml(sa.engine)}</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.18rem;">索引载荷：${escapeHtml(idxSizeStr)}</div>
+          </td>
+          <td style="min-width:175px;font-size:0.8rem;">${escapeHtml(sa.cjkStrategy)}</td>
+          <td style="white-space:nowrap;">${renderRecallPill(sa.cjkPhraseRecall, 'cjk')}</td>
+          <td style="white-space:nowrap;">${renderRecallPill(sa.mixedQueryRecall, 'mixed')}</td>
+          <td style="white-space:nowrap;">${renderRecallPill(sa.codeSymbolRecall, 'code')}</td>
+          <td style="font-size:0.79rem;color:var(--text-secondary);min-width:260px;">${escapeHtml(sa.note)}</td>
+        </tr>
+      `
+    })
+    .join('')
+
+  return `
+    <div class="bench-kpi-grid five-col">
+      <div class="telemetry-card">
+        <div class="telemetry-val teal mono">${supportedRows.length} / ${allMeasured.length}</div>
+        <div class="telemetry-label">🔍 静态离线检索覆盖率</div>
+        <div class="telemetry-sub mono">零后端 API 纯静态索引方案</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-val teal mono">${cjkFullRows.length} <span style="font-size:0.88rem;font-weight:600;">座</span></div>
+        <div class="telemetry-label">✅ 中文连续词组精准召回</div>
+        <div class="telemetry-sub mono">搜“数学公式 / 代码块”精确命中</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-val mono" style="color:var(--accent-copper);">${cjkPartialRows.length} <span style="font-size:0.88rem;font-weight:600;">座</span></div>
+        <div class="telemetry-label">⚠️ 默认英文分词致中文粘连</div>
+        <div class="telemetry-sub mono">MiniSearch / Lunr 未配中文切词器</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-val mono">${codeFullRows.length} <span style="font-size:0.88rem;font-weight:600;">座</span></div>
+        <div class="telemetry-label">💻 代码块标识符精准召回</div>
+        <div class="telemetry-sub mono">搜 resolveRoute / strictZeroCdn</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-val mono">${smallestIndexRow ? escapeHtml(formatBytes(smallestIndexRow.benchmark!.searchAudit!.indexBytes)) : '—'}</div>
+        <div class="telemetry-label">🪶 最轻量静态搜索索引</div>
+        <div class="telemetry-sub mono">${smallestIndexRow ? `${escapeHtml(smallestIndexRow.name)} (${escapeHtml(smallestIndexRow.benchmark!.searchAudit!.engine)})` : ''}</div>
+      </div>
+    </div>
+
+    <div class="gh-heatmap-header" style="margin-bottom:0.75rem;">
+      <p class="gh-heatmap-sub">
+        由 <code>scripts/measure-search-matrix.mjs</code> 直接解包各子站构建产物中的静态索引文件（Pagefind Wasm 分片、MiniSearch JSON、Lunr 倒排树、<code>myst.search.json</code>、<code>search_index.js</code> 等），以三组标准探针——<strong>中文短语（<code>数学公式</code>）</strong>、<strong>中英混排（<code>KaTeX</code>）</strong>与<strong>代码块标识符（<code>resolveRoute</code>）</strong>客观审计真实离线召回能力。
+      </p>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <div class="matrix-filters" role="tablist" aria-label="检索召回筛选">
+          <button type="button" class="preset-pill${state.searchFilter === 'all' ? ' active' : ''}" data-search-filter="all">全部 (${allMeasured.length})</button>
+          <button type="button" class="preset-pill${state.searchFilter === 'cjk-full' ? ' active' : ''}" data-search-filter="cjk-full">✅ 中文精准 (${cjkFullRows.length})</button>
+          <button type="button" class="preset-pill${state.searchFilter === 'cjk-partial' ? ' active' : ''}" data-search-filter="cjk-partial">⚠️ 粘连/部分 (${cjkPartialRows.length})</button>
+          <button type="button" class="preset-pill${state.searchFilter === 'unsupported' ? ' active' : ''}" data-search-filter="unsupported">❌ 无默认索引 (${unsupportedRows.length})</button>
+        </div>
+        <select id="search-sort-select" class="sort-select" aria-label="检索榜单排序">
+          <option value="recall-desc"${state.searchSort === 'recall-desc' ? ' selected' : ''}>排序：中英与代码召回完整度 ↓</option>
+          <option value="index-asc"${state.searchSort === 'index-asc' ? ' selected' : ''}>排序：静态索引体积最小 ↑</option>
+          <option value="default"${state.searchSort === 'default' ? ' selected' : ''}>排序：默认流派序</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>实测子站</th>
+            <th>离线检索引擎 &amp; 索引体积</th>
+            <th>中文 (CJK) 分词与匹配策略</th>
+            <th>中文词组召回</th>
+            <th>中英混排召回</th>
+            <th>代码符号召回</th>
+            <th>实测诊断与工程调优建议</th>
+          </tr>
+        </thead>
+        <tbody>${trs}</tbody>
+      </table>
+    </div>
+  `
+}
+
 function renderObservatoryPanelHtml(): string {
   if (state.obsTab === 'benchmark') {
     return renderBenchmarkTabHtml()
+  }
+
+  if (state.obsTab === 'search') {
+    return renderSearchTabHtml()
   }
 
   if (state.obsTab === 'heatmap') {
@@ -637,6 +819,10 @@ function updateObservatoryDom(): void {
     state.benchSort = (e.target as HTMLSelectElement).value as BenchmarkSort
     updateObservatoryDom()
   })
+  document.getElementById('search-sort-select')?.addEventListener('change', (e) => {
+    state.searchSort = (e.target as HTMLSelectElement).value as SearchSort
+    updateObservatoryDom()
+  })
   syncObservatoryUrl()
 }
 
@@ -645,14 +831,15 @@ function renderObservatoryPage(): void {
     <div class="page-hero-compact">
       <div>
         <span class="section-step-tag mono">03 · Cross-Generator Observatory (/observatory/)</span>
-        <h1 class="section-heading">全景演化、构建与浏览渲染性能观测台</h1>
-        <p class="section-sub" style="margin-bottom:0;">从时间维度（2008–2026 提交热力图）、工程维度（冷构建耗时 × 浏览器查看渲染 × 产物体积实测）、空间维度（${dataset.landscapeRows.length} 款五维对照）与语法维度（六层方言分裂）全景审视。</p>
+        <h1 class="section-heading">全景演化、构建渲染性能与中文检索观测台</h1>
+        <p class="section-sub" style="margin-bottom:0;">从时间维度（2008–2026 提交热力图）、工程维度（冷构建 × 浏览器渲染 × 产物体积）、检索维度（CJK 与代码符号离线召回审计）、空间维度（${dataset.landscapeRows.length} 款五维对照）与语法维度全景审视。</p>
       </div>
       <div class="segmented-tabs" role="tablist" aria-label="观测台维度切换">
-        <button type="button" class="seg-btn" data-obs-tab="heatmap" id="obs-tab-heatmap">📊 GitHub 历年提交热力表</button>
-        <button type="button" class="seg-btn" data-obs-tab="benchmark" id="obs-tab-benchmark">⚡ 构建与浏览渲染性能</button>
-        <button type="button" class="seg-btn" data-obs-tab="matrix" id="obs-tab-matrix">🧬 五维架构与方言对照表</button>
-        <button type="button" class="seg-btn" data-obs-tab="dialects" id="obs-tab-dialects">📜 Markdown 方言分裂谱系</button>
+        <button type="button" class="seg-btn" data-obs-tab="heatmap" id="obs-tab-heatmap">📊 GitHub 提交热力表</button>
+        <button type="button" class="seg-btn" data-obs-tab="benchmark" id="obs-tab-benchmark">⚡ 构建与渲染性能</button>
+        <button type="button" class="seg-btn" data-obs-tab="search" id="obs-tab-search">🔍 离线与中文检索审计</button>
+        <button type="button" class="seg-btn" data-obs-tab="matrix" id="obs-tab-matrix">🧬 五维架构对照表</button>
+        <button type="button" class="seg-btn" data-obs-tab="dialects" id="obs-tab-dialects">📜 方言分裂谱系</button>
       </div>
     </div>
 
@@ -668,6 +855,12 @@ function renderObservatoryPage(): void {
     const tabBtn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-obs-tab]')
     if (tabBtn?.dataset.obsTab) {
       state.obsTab = tabBtn.dataset.obsTab as ObservatoryTab
+      updateObservatoryDom()
+      return
+    }
+    const searchFilterBtn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-search-filter]')
+    if (searchFilterBtn?.dataset.searchFilter) {
+      state.searchFilter = searchFilterBtn.dataset.searchFilter as SearchFilter
       updateObservatoryDom()
       return
     }

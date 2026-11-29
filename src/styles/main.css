@@ -2839,3 +2839,43 @@ select {
   color: #74b0f5;
 }
 
+/* ==========================================================================
+   Offline Search & CJK Recall Audit Badges
+   ========================================================================== */
+
+.recall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recall-pill.recall-full {
+  background-color: rgba(15, 118, 110, 0.13);
+  color: var(--accent-teal);
+  border: 1px solid rgba(15, 118, 110, 0.3);
+}
+
+.recall-pill.recall-partial {
+  background-color: rgba(180, 83, 9, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(180, 83, 9, 0.3);
+}
+
+[data-theme='dark'] .recall-pill.recall-partial {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.recall-pill.recall-none {
+  background-color: var(--bg-canvas);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+

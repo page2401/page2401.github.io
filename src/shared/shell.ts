@@ -274,6 +274,22 @@ function renderInspectorDrawerContent(
                    <tr><th>整站产物总体积</th><td class="mono">${escapeHtml(formatBytes(row.benchmark.totalBytes))}（共 ${row.benchmark.totalFiles} 个文件）</td></tr>
                    <tr><th>资源结构拆分</th><td class="mono">HTML ${escapeHtml(formatBytes(row.benchmark.htmlBytes))} · JS ${escapeHtml(formatBytes(row.benchmark.jsBytes))} (Gzip <strong>${escapeHtml(formatBytes(row.benchmark.jsGzipBytes))}</strong>) · CSS ${escapeHtml(formatBytes(row.benchmark.cssBytes))} (Gzip ${escapeHtml(formatBytes(row.benchmark.cssGzipBytes))}) · 字体/索引 ${escapeHtml(formatBytes(row.benchmark.otherBytes))}</td></tr>
                    <tr><th>运行时特性</th><td class="mono">正文页 <code>&lt;script&gt;</code> ${row.benchmark.proseScriptCount} 个 · ${row.benchmark.hasOfflineSearch ? escapeHtml(row.benchmark.offlineSearchKind || '内置搜索') : '无内置离线索引'}${row.benchmark.hasLlmsTxt ? ' · 自动产出 llms.txt' : ''}</td></tr>
+                   ${
+                     row.benchmark.searchAudit
+                       ? `<tr><th>中文与代码检索审计</th><td>
+                            <div class="mono" style="font-size:0.74rem;display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.28rem;">
+                              <span>引擎: <strong>${escapeHtml(row.benchmark.searchAudit.engine)}</strong>${row.benchmark.searchAudit.indexBytes > 0 ? ` (${escapeHtml(formatBytes(row.benchmark.searchAudit.indexBytes))})` : ''}</span>
+                              <span>·</span>
+                              <span>中文词组: <strong>${row.benchmark.searchAudit.cjkPhraseRecall}</strong></span>
+                              <span>·</span>
+                              <span>混排: <strong>${row.benchmark.searchAudit.mixedQueryRecall}</strong></span>
+                              <span>·</span>
+                              <span>代码符号: <strong>${row.benchmark.searchAudit.codeSymbolRecall}</strong></span>
+                            </div>
+                            <div style="font-size:0.76rem;color:var(--text-secondary);">${escapeHtml(row.benchmark.searchAudit.cjkStrategy)} — ${escapeHtml(row.benchmark.searchAudit.note)}</div>
+                          </td></tr>`
+                       : ''
+                   }
                  </tbody>
                </table>
              </div>`
