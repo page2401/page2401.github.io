@@ -233,6 +233,17 @@
       "diagramReadyMs": 4462,
       "proseTransferBytes": 134916,
       "proseRequests": 6
+    },
+    "searchAudit": {
+      "supported": false,
+      "engine": "无内置离线检索 (需外接插件/CLI)",
+      "indexBytes": 0,
+      "indexFiles": 0,
+      "cjkStrategy": "—",
+      "cjkPhraseRecall": "none",
+      "mixedQueryRecall": "none",
+      "codeSymbolRecall": "none",
+      "note": "默认主题未捆绑离线索引，可按需挂载官方 @vuepress/plugin-slimsearch 或 @vuepress/plugin-docsearch"
     }
   }
 }

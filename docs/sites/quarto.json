@@ -1,0 +1,131 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "quarto",
+  "order": 27,
+  "name": "Quarto",
+  "versionNote": "v1.x (Posit / Pandoc AST)",
+  "mounted": false,
+  "sitePath": "sites/quarto",
+  "subsiteRepoUrl": "https://github.com/page2401/quarto",
+  "websiteUrl": "https://quarto.org/",
+  "githubUrl": "https://github.com/quarto-dev/quarto-cli",
+  "packageUrl": "https://github.com/quarto-dev/quarto-cli/releases",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "scientific-publishing",
+    "pandoc",
+    "qmd",
+    "deno",
+    "cross-reference",
+    "jupyter",
+    "latex-pdf"
+  ],
+  "lifecycle": {
+    "startedAt": "2020-10-16",
+    "activePeriod": "2022 正式发布至今（Posit / RStudio 团队倾力打造的新一代跨语言科研出版标杆）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2020-10 · Pandoc AST 驱动的科研与数据科学出版新霸主"
+  },
+  "libs": {
+    "runtime": "Deno + Haskell Pandoc 单目录发行包",
+    "bundler": "Quarto CLI + Pandoc + Bootstrap 5 Sass",
+    "uiFramework": "Bootstrap 5 + Quarto HTML Filters",
+    "markdownEngine": "Pandoc Markdown (.qmd) + Lua Filters",
+    "codeHighlight": "Pandoc Skylighting",
+    "searchEngine": "Fuse.js / Algolia (内置 search.json 离线索引)",
+    "mathLib": "KaTeX / MathJax（Pandoc 原生公式 AST 与 #eq- 交叉引用）",
+    "diagramLib": "内置原生 ```{mermaid} 与 Graphviz DOT 渲染管线",
+    "coreLibs": [
+      "quarto",
+      "pandoc",
+      "deno",
+      "bootstrap",
+      "katex",
+      "mermaid"
+    ]
+  },
+  "matrix": {
+    "tagline": "Posit 出品的 Pandoc AST 科研与技术出版引擎，以 .qmd 统一打通可执行代码、交叉引用与 HTML/PDF/Word 多格式输出",
+    "stack": "Quarto CLI (Deno + Pandoc 二进制内聚包) + Lua AST 过滤器 + Bootstrap 5",
+    "directoryModel": "_quarto.yml 集中编排 website / book 两种工程拓扑，支持自动生成 search.json 与多格式同步导出",
+    "calloutDialect": "Pandoc Fenced Div 类属性语法：:::{.callout-warning collapse=\"true\"} ... :::",
+    "diagramAndMath": "内置一等公民 ```{mermaid} 代码块与 Pandoc $$...$$ {#eq-id} 公式自动编号交叉引用"
+  },
+  "github": {
+    "fetchedAt": "2026-11-24T13:19:22.629Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "quarto-dev/quarto-cli",
+    "url": "https://github.com/quarto-dev/quarto-cli",
+    "role": "Posit 官方 Quarto CLI 核心仓库",
+    "description": "Open-source scientific and technical publishing system built on Pandoc.",
+    "primaryLanguage": "JavaScript",
+    "license": "NOASSERTION",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2020-09-25T13:25:46Z",
+    "createdYear": 2020,
+    "pushedAt": "2026-11-24T11:05:13Z",
+    "updatedAt": "2026-11-24T13:04:01Z",
+    "stars": 6211,
+    "forks": 492,
+    "openIssues": 1883,
+    "totalCommits": 20934,
+    "peakYear": 2021,
+    "peakCommits": 5369,
+    "latestRelease": {
+      "tagName": "v1.11.9",
+      "publishedAt": "2026-10-30T16:05:23Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v1.12.3",
+        "publishedAt": "2026-11-17T15:08:11Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.12.2",
+        "publishedAt": "2026-11-12T17:29:41Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.12.1",
+        "publishedAt": "2026-11-06T16:48:36Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.12.0",
+        "publishedAt": "2026-11-02T10:36:02Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.11.9",
+        "publishedAt": "2026-10-30T16:05:23Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 1154,
+      "2021": 5369,
+      "2022": 4581,
+      "2023": 4402,
+      "2024": 2622,
+      "2025": 1883,
+      "2026": 923
+    }
+  }
+}

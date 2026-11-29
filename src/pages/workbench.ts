@@ -8,9 +8,11 @@ import type { FocusedPane, SiteEntry, ViewportPreset, WorkbenchMode } from '../t
 import {
   dataset,
   ECOSYSTEM_LABELS,
+  ensureSiteSourceLoaded,
   formatBuildMs,
   formatBytes,
   formatRenderMs,
+  isSiteSourceLoaded,
   mountPageShell,
   openDrawer,
   syncIframeThemes
@@ -585,6 +587,38 @@ function updateWorkbenchDom(): void {
 
   const splitGrid = document.getElementById('workbench-split-grid')
   if (splitGrid) {
+    const reqLeftId = leftSite.id
+    const reqRightId = rightSite.id
+
+    if (state.mode === 'render') {
+      // Warm-prefetch active pair shards in background without blocking iframe render
+      void Promise.all([
+        ensureSiteSourceLoaded(reqLeftId),
+        ensureSiteSourceLoaded(reqRightId)
+      ])
+    } else if (!isSiteSourceLoaded(reqLeftId) || !isSiteSourceLoaded(reqRightId)) {
+      splitGrid.setAttribute('data-unified', 'true')
+      splitGrid.innerHTML = `
+        <div class="workbench-pane unified-pane mono" style="padding:2.5rem;text-align:center;color:var(--text-muted);">
+          ⏳ 正在按需拉取源码与目录分片 (<code>/data/sites/${escapeHtml(reqLeftId)}.json</code> · <code>/data/sites/${escapeHtml(reqRightId)}.json</code>)…
+        </div>
+      `
+      void Promise.all([
+        ensureSiteSourceLoaded(reqLeftId),
+        ensureSiteSourceLoaded(reqRightId)
+      ]).then(() => {
+        if (
+          state.leftSiteId === reqLeftId &&
+          state.rightSiteId === reqRightId &&
+          state.mode !== 'render'
+        ) {
+          updateWorkbenchDom()
+        }
+      })
+      syncWorkbenchUrl()
+      return
+    }
+
     const isUnified = state.mode === 'source' && state.sourceLayout === 'unified'
     splitGrid.setAttribute('data-focus', state.focus)
     splitGrid.setAttribute('data-unified', isUnified ? 'true' : 'false')

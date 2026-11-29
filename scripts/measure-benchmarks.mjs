@@ -233,7 +233,8 @@ for (const site of config.sites) {
     hasOfflineSearch: stats.hasOfflineSearch,
     offlineSearchKind: stats.offlineSearchKind,
     hasLlmsTxt: stats.hasLlmsTxt,
-    ...(existingDoc.benchmark?.viewRender ? { viewRender: existingDoc.benchmark.viewRender } : {})
+    ...(existingDoc.benchmark?.viewRender ? { viewRender: existingDoc.benchmark.viewRender } : {}),
+    ...(existingDoc.benchmark?.searchAudit ? { searchAudit: existingDoc.benchmark.searchAudit } : {})
   }
 
   fs.writeFileSync(jsonPath, JSON.stringify(existingDoc, null, 2) + '\n', 'utf-8')

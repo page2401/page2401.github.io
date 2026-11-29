@@ -158,7 +158,7 @@ function computeContentRoute(site, innerRel) {
   const rewrites = site.rewrites || {}
   const effectiveRel = rewrites[innerRel] || innerRel
   const style = site.routeStyle || 'clean'
-  const withoutExt = effectiveRel.replace(/\.(md|mdx)$/, '')
+  const withoutExt = effectiveRel.replace(/\.(md|mdx|qmd|adoc)$/, '')
 
   if (style === 'hash') {
     if (withoutExt === 'README' || withoutExt === 'index') return `${base}#/`
@@ -265,16 +265,16 @@ function scanSubmoduleTree(submoduleAbs, site) {
         let route = null
         let note = null
 
-        const isMarkdown = ent.name.endsWith('.md') || ent.name.endsWith('.mdx')
+        const isMarkdown = /\.(md|mdx|qmd|adoc)$/.test(ent.name) && ent.name !== 'nav.adoc'
         if (excludedSet.has(relPath)) {
           category = 'excluded'
           note = '仓库说明 (靠排除规则屏蔽编译)'
         } else if (ent.name === '_sidebar.md') {
           category = 'excluded'
           note = '下划线控制文件 (无 .nojekyll 会 404)'
-        } else if (ent.name === 'SUMMARY.md') {
+        } else if (ent.name === 'SUMMARY.md' || ent.name === 'nav.adoc') {
           category = 'config'
-          note = 'mdBook 全书唯一目录与路由索引'
+          note = ent.name === 'nav.adoc' ? 'Antora 模块唯一导航树清单' : 'mdBook/HonKit 全书唯一目录索引'
         } else if (
           ent.name === '_category_.json' ||
           ent.name === '_meta.json' ||
@@ -282,6 +282,7 @@ function scanSubmoduleTree(submoduleAbs, site) {
           ent.name === '_meta.ts' ||
           ent.name === 'meta.json' ||
           ent.name === '.navigation.yml' ||
+          ent.name === '_data.yml' ||
           ent.name.endsWith('.11tydata.json')
         ) {
           category = 'config'
@@ -296,6 +297,7 @@ function scanSubmoduleTree(submoduleAbs, site) {
         } else if (
           configSet.has(relPath) ||
           ent.name === 'package.json' ||
+          ent.name === 'deno.json' ||
           ent.name === 'requirements.txt' ||
           ent.name === 'ssg-lock.json' ||
           ent.name === 'Gemfile'
@@ -353,6 +355,8 @@ function scanSubmoduleTree(submoduleAbs, site) {
   return nodes
 }
 
+const siteSourceShards = {}
+
 const enrichedSites = rawConfig.sites.map((site) => {
   const submoduleAbs = path.join(rootDir, site.submoduleDir)
   const manifestInfo = readSubmoduleManifest(submoduleAbs, site)
@@ -366,6 +370,7 @@ const enrichedSites = rawConfig.sites.map((site) => {
   const primaryVersion = allDeps[site.primaryPackage] || 'unknown'
 
   const docs = {}
+  const docContents = {}
   for (const [chapterId, docEntry] of Object.entries(site.docs)) {
     const fileAbs = path.join(submoduleAbs, docEntry.file)
     const content = fs.readFileSync(fileAbs, 'utf-8')
@@ -377,13 +382,14 @@ const enrichedSites = rawConfig.sites.map((site) => {
       route: docEntry.route,
       file: displayFile,
       shortFile: docEntry.file,
-      content,
+      content: '',
       lines,
       bytes
     }
+    docContents[chapterId] = content
   }
 
-  const configs = site.configFiles.map((relPath) => {
+  const fullConfigs = site.configFiles.map((relPath) => {
     const cfgAbs = path.join(submoduleAbs, relPath)
     const content = fs.readFileSync(cfgAbs, 'utf-8')
     const displayPath = site.submoduleDir === '.' ? relPath : `${site.submoduleDir}/${relPath}`
@@ -395,8 +401,23 @@ const enrichedSites = rawConfig.sites.map((site) => {
     }
   })
 
+  const lightConfigs = fullConfigs.map((c) => ({
+    path: c.path,
+    shortPath: c.shortPath,
+    content: '',
+    lines: c.lines
+  }))
+
   const treeNodes = scanSubmoduleTree(submoduleAbs, site)
   const metaJson = siteJsonById[site.id]
+
+  siteSourceShards[site.id] = {
+    id: site.id,
+    packageJsonRaw: manifestInfo.manifestRaw,
+    treeNodes,
+    docContents,
+    configs: fullConfigs
+  }
 
   return {
     id: site.id,
@@ -419,14 +440,14 @@ const enrichedSites = rawConfig.sites.map((site) => {
     basePath: site.basePath,
     submoduleDir: site.submoduleDir,
     packages,
-    packageJsonRaw: manifestInfo.manifestRaw,
+    packageJsonRaw: '',
     manifestShortPath: manifestInfo.manifestShortPath,
     directoryProfile: site.directoryProfile,
-    treeNodes,
+    treeNodes: [],
     highlights: site.highlights,
     benchmark: metaJson?.benchmark || null,
     docs,
-    configs
+    configs: lightConfigs
   }
 })
 
@@ -556,10 +577,20 @@ const outputData = {
 }
 
 const outDir = path.join(rootDir, 'src', 'generated')
-fs.mkdirSync(outDir, { recursive: true })
+const shardsOutDir = path.join(outDir, 'sites')
+fs.rmSync(shardsOutDir, { recursive: true, force: true })
+fs.mkdirSync(shardsOutDir, { recursive: true })
 const outPath = path.join(outDir, 'comparison-data.json')
 fs.writeFileSync(outPath, JSON.stringify(outputData, null, 2) + '\n', 'utf-8')
 
+for (const [siteId, shard] of Object.entries(siteSourceShards)) {
+  fs.writeFileSync(
+    path.join(shardsOutDir, `${siteId}.json`),
+    JSON.stringify(shard) + '\n',
+    'utf-8'
+  )
+}
+
 console.log(
-  `[generate-comparison-data] Loaded ${enrichedSites.length} workbench sites + ${siteJsonDocs.length} independent docs/sites/<id>.json files -> ${path.relative(rootDir, outPath)}`
+  `[generate-comparison-data] Loaded ${enrichedSites.length} workbench sites (${Object.keys(siteSourceShards).length} lazy shards) + ${siteJsonDocs.length} independent docs/sites/<id>.json files -> ${path.relative(rootDir, outPath)}`
 )

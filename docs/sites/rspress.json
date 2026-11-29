@@ -166,6 +166,17 @@
       "diagramReadyMs": 480,
       "proseTransferBytes": 231435,
       "proseRequests": 9
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Rspress 内置 CJK 检索",
+      "indexBytes": 23066,
+      "indexFiles": 1,
+      "cjkStrategy": "内置 CJK 双字节感知分词索引",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "字节跳动针对中文文档场景专门优化了内置检索切词，无需外接插件即可同时命中中文短语与代码块符号"
     }
   }
 }

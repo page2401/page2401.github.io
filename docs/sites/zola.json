@@ -163,6 +163,17 @@
       "diagramReadyMs": 1772,
       "proseTransferBytes": 1691111,
       "proseRequests": 7
+    },
+    "searchAudit": {
+      "supported": false,
+      "engine": "无内置离线检索 (需外接插件/CLI)",
+      "indexBytes": 0,
+      "indexFiles": 0,
+      "cjkStrategy": "—",
+      "cjkPhraseRecall": "none",
+      "mixedQueryRecall": "none",
+      "codeSymbolRecall": "none",
+      "note": "无内置离线索引，推荐构建后运行 npx pagefind --site <dist> 注入 Wasm 中文检索"
     }
   }
 }

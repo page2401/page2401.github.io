@@ -240,6 +240,17 @@
       "diagramReadyMs": 6391,
       "proseTransferBytes": 243221,
       "proseRequests": 26
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Pagefind (Rust Wasm)",
+      "indexBytes": 622850,
+      "indexFiles": 21,
+      "cjkStrategy": "Wasm 中文分词器 (zh-cn)",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "构建期按语言生成分片 Wasm 索引，按需拉取 .pf_index，中文短语、混排与代码符号均精准召回"
     }
   }
 }

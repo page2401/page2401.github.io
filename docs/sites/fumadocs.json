@@ -170,6 +170,17 @@
       "diagramReadyMs": 665,
       "proseTransferBytes": 431024,
       "proseRequests": 31
+    },
+    "searchAudit": {
+      "supported": false,
+      "engine": "无内置离线检索 (需外接插件/CLI)",
+      "indexBytes": 0,
+      "indexFiles": 0,
+      "cjkStrategy": "—",
+      "cjkPhraseRecall": "none",
+      "mixedQueryRecall": "none",
+      "codeSymbolRecall": "none",
+      "note": "默认 Orama 检索依赖 Next.js 服务端 API Route，output: \"export\" 纯静态导出时须切换静态客户端数据源或外接 Pagefind"
     }
   }
 }

@@ -1,11 +1,67 @@
 import '../styles/main.css'
 import rawDataset from '../generated/comparison-data.json'
-import type { ComparisonDataset, LandscapeRow } from '../types'
+import type { ComparisonDataset, ConfigFileEntry, LandscapeRow, SiteEntry, TreeNode } from '../types'
 import { escapeHtml } from '../components/source-diff'
 
 export const dataset = rawDataset as ComparisonDataset
 
-export type ActiveChannel = 'home' | 'directory' | 'workbench' | 'observatory' | 'architecture'
+interface SiteSourceShard {
+  id: string
+  packageJsonRaw: string
+  treeNodes: TreeNode[]
+  docContents: Record<string, string>
+  configs: ConfigFileEntry[]
+}
+
+const loadedSiteSources = new Set<string>()
+const inflightSiteSources = new Map<string, Promise<SiteEntry | undefined>>()
+
+export function isSiteSourceLoaded(siteId: string): boolean {
+  return loadedSiteSources.has(siteId)
+}
+
+export function ensureSiteSourceLoaded(siteId: string): Promise<SiteEntry | undefined> {
+  const site = dataset.sites.find((s) => s.id === siteId)
+  if (!site) return Promise.resolve(undefined)
+  if (loadedSiteSources.has(siteId)) return Promise.resolve(site)
+
+  const existing = inflightSiteSources.get(siteId)
+  if (existing) return existing
+
+  const req = fetch(`/data/sites/${encodeURIComponent(siteId)}.json`)
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading /data/sites/${siteId}.json`)
+      const shard = (await res.json()) as SiteSourceShard
+      site.packageJsonRaw = shard.packageJsonRaw || ''
+      site.treeNodes = shard.treeNodes || []
+      if (Array.isArray(shard.configs)) {
+        site.configs = shard.configs
+      }
+      if (shard.docContents) {
+        for (const [chId, text] of Object.entries(shard.docContents)) {
+          if (site.docs[chId]) {
+            site.docs[chId].content = text
+          }
+        }
+      }
+      loadedSiteSources.add(siteId)
+      return site
+    })
+    .finally(() => {
+      inflightSiteSources.delete(siteId)
+    })
+
+  inflightSiteSources.set(siteId, req)
+  return req
+}
+
+export type ActiveChannel =
+  | 'home'
+  | 'directory'
+  | 'workbench'
+  | 'observatory'
+  | 'converter'
+  | 'architecture'
 
 export const ECOSYSTEM_LABELS: Record<string, string> = {
   gfm: '★ 基准母版 (Pure GFM)',
@@ -13,7 +69,8 @@ export const ECOSYSTEM_LABELS: Record<string, string> = {
   'react-astro': 'React / Astro / MDX 派',
   native: 'Go / Rust 单二进制派',
   runtime: '零预编译 SPA 运行时派',
-  'python-classic': 'Python 科研与经典博客派'
+  'python-classic': 'Python 科研与经典博客派',
+  'hetero-adoc': '异构出版 (AsciiDoc / Pandoc)'
 }
 
 export function formatCompactNum(n: number): string {

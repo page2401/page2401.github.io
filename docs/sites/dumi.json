@@ -1,0 +1,129 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "dumi",
+  "order": 29,
+  "name": "dumi",
+  "versionNote": "v2.4 (Ant Group / Umi 4)",
+  "mounted": false,
+  "sitePath": "sites/dumi",
+  "subsiteRepoUrl": "https://github.com/page2401/dumi",
+  "websiteUrl": "https://d.umijs.org/",
+  "githubUrl": "https://github.com/umijs/dumi",
+  "packageUrl": "https://www.npmjs.com/package/dumi",
+  "ecosystem": "react-astro",
+  "tags": [
+    "ssg",
+    "react",
+    "component-library",
+    "live-demo",
+    "ant-design",
+    "umi",
+    "remark"
+  ],
+  "lifecycle": {
+    "startedAt": "2020-01-09",
+    "activePeriod": "2020 至今（Ant Design、ahooks 等国内 React 组件库研发文档首选基础设施）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2020-01 · 专为 React 组件库研发与交互式 Demo 预览而生的文档框架"
+  },
+  "libs": {
+    "runtime": "Node.js >= 18",
+    "bundler": "Umi 4 + Webpack 5 / MFSU + Babel",
+    "uiFramework": "React 18",
+    "markdownEngine": "Unified (remark + rehype) + dumi MDX Demo Transformer",
+    "codeHighlight": "Prism (prism-react-renderer) + 实时可执行 TSX Demo 沙盒",
+    "searchEngine": "dumi 内置本地全文检索索引（原生支持中英文切词）",
+    "mathLib": "remark-math + rehype-katex",
+    "diagramLib": "客户端 Mermaid 组件扩展",
+    "coreLibs": [
+      "dumi",
+      "react",
+      "umi",
+      "prism-react-renderer",
+      "remark-gfm"
+    ]
+  },
+  "matrix": {
+    "tagline": "蚂蚁集团开源的 React 组件库研发文档利器，首创代码块即交互式组件 Demo 沙盒与 API 属性表自动提取",
+    "stack": "dumi 2.4 + Umi 4 + React 18 + Unified AST",
+    "directoryModel": "docs/ 存放综合指南 + src/ 存放组件源码同级文档，约定式路由自动映射分组与排序",
+    "calloutDialect": "内置 :::info / :::success / :::warning{title=\"...\"} / :::error 容器指令",
+    "diagramAndMath": "```tsx 代码块默认编译为可交互 React 组件实例（纯展示须加 | pure），配合 remark-math 输出公式"
+  },
+  "github": {
+    "fetchedAt": "2026-11-24T13:19:22.629Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "umijs/dumi",
+    "url": "https://github.com/umijs/dumi",
+    "role": "蚂蚁集团 Umi 团队 dumi 官方仓库",
+    "description": "📖 Static Site Generator for component library development",
+    "primaryLanguage": "JavaScript",
+    "license": "MIT",
+    "defaultBranch": "master",
+    "isArchived": false,
+    "createdAt": "2019-10-23T07:52:50Z",
+    "createdYear": 2019,
+    "pushedAt": "2026-11-11T16:25:49Z",
+    "updatedAt": "2026-11-19T14:56:20Z",
+    "stars": 3797,
+    "forks": 1161,
+    "openIssues": 154,
+    "totalCommits": 2115,
+    "peakYear": 2020,
+    "peakCommits": 665,
+    "latestRelease": {
+      "tagName": "v2.4.57",
+      "publishedAt": "2026-11-11T15:04:37Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v2.4.57",
+        "publishedAt": "2026-11-11T15:04:37Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.4.56",
+        "publishedAt": "2026-11-06T03:05:24Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.4.53",
+        "publishedAt": "2026-10-24T15:52:26Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.4.52",
+        "publishedAt": "2026-10-19T14:12:40Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.4.51",
+        "publishedAt": "2026-10-19T06:58:03Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 120,
+      "2020": 665,
+      "2021": 329,
+      "2022": 448,
+      "2023": 297,
+      "2024": 128,
+      "2025": 18,
+      "2026": 110
+    }
+  }
+}

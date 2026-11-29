@@ -154,6 +154,17 @@
       "diagramReadyMs": 1670,
       "proseTransferBytes": 1168875,
       "proseRequests": 23
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Docsify 客户端原文正则扫描",
+      "indexBytes": 26844,
+      "indexFiles": 9,
+      "cjkStrategy": "拉取全部 *.md 缓存至 localStorage 后跑 RegExp 子串直匹",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "因直接对原始 Markdown 文本执行正则匹配，中文任意词组与代码符号召回率反而达 100%；代价是超过百篇文档后首次检索拉取慢"
     }
   }
 }

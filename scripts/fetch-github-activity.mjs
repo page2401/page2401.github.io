@@ -151,9 +151,20 @@ function syncPinnedPackages(siteId) {
   return out
 }
 
+const onlyArg = process.argv.find((a) => a.startsWith('--only='))
+const onlySet = onlyArg
+  ? new Set(
+      onlyArg
+        .slice('--only='.length)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    )
+  : null
+
 const jsonFiles = fs
   .readdirSync(sitesDocsDir)
-  .filter((f) => f.endsWith('.json'))
+  .filter((f) => f.endsWith('.json') && (!onlySet || onlySet.has(f.slice(0, -5))))
   .sort()
 
 for (const fileName of jsonFiles) {

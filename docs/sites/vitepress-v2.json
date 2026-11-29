@@ -159,6 +159,17 @@
       "diagramReadyMs": 4326,
       "proseTransferBytes": 297785,
       "proseRequests": 17
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "MiniSearch 本地倒排索引",
+      "indexBytes": 32790,
+      "indexFiles": 1,
+      "cjkStrategy": "默认空格/标点切词 (前缀模糊回退)",
+      "cjkPhraseRecall": "partial",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "默认 MiniSearch 按空格标点切词，整句中文会粘连为长 Token，搜句中词汇易漏召回（生产建议开启 Intl.Segmenter）"
     }
   }
 }

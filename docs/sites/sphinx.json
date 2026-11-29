@@ -245,6 +245,17 @@
       "diagramReadyMs": 1715,
       "proseTransferBytes": 44171,
       "proseRequests": 12
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Sphinx 内置中文检索索引",
+      "indexBytes": 9631,
+      "indexFiles": 1,
+      "cjkStrategy": "Sphinx zh_CN 内置结巴/字元切词器",
+      "cjkPhraseRecall": "partial",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "配置 html_search_language = \"zh_CN\" 后构建期直接产出中文切词倒排表，零外部服务实现高精度学术全文检索"
     }
   }
 }

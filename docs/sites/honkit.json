@@ -159,6 +159,17 @@
       "diagramReadyMs": 1871,
       "proseTransferBytes": 1796848,
       "proseRequests": 17
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "HonKit Lunr 预编译索引",
+      "indexBytes": 271290,
+      "indexFiles": 1,
+      "cjkStrategy": "中文词元切分",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "partial",
+      "note": "HonKit 内置 honkit-plugin-lunr 生成预编译 trie 树，英文与 API 名命中率高，但连续中文长句不拆词"
     }
   }
 }

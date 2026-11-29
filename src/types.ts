@@ -64,6 +64,20 @@ export interface SiteViewRenderBenchmark {
   proseRequests: number
 }
 
+export type SearchRecallLevel = 'full' | 'partial' | 'none'
+
+export interface SiteSearchAudit {
+  supported: boolean
+  engine: string
+  indexBytes: number
+  indexFiles: number
+  cjkStrategy: string
+  cjkPhraseRecall: SearchRecallLevel
+  mixedQueryRecall: SearchRecallLevel
+  codeSymbolRecall: SearchRecallLevel
+  note: string
+}
+
 export interface SiteBenchmark {
   measuredAt: string
   buildCommand: string
@@ -86,6 +100,7 @@ export interface SiteBenchmark {
   offlineSearchKind: string | null
   hasLlmsTxt: boolean
   viewRender?: SiteViewRenderBenchmark | null
+  searchAudit?: SiteSearchAudit | null
 }
 
 export interface SiteEntry {
@@ -231,6 +246,7 @@ export type DirectoryFilter =
   | 'native'
   | 'runtime'
   | 'python-classic'
+  | 'hetero-adoc'
 export type DirectorySort =
   | 'recommended'
   | 'stars-desc'
@@ -240,4 +256,4 @@ export type DirectorySort =
   | 'newest'
   | 'oldest'
 export type DirectoryView = 'grid' | 'list'
-export type ObservatoryTab = 'heatmap' | 'benchmark' | 'matrix' | 'dialects'
+export type ObservatoryTab = 'heatmap' | 'benchmark' | 'search' | 'matrix' | 'dialects'

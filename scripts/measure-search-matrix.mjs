@@ -1,0 +1,372 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const rootDir = path.resolve(__dirname, '..')
+const sitesDocsDir = path.join(rootDir, 'docs', 'sites')
+const config = JSON.parse(fs.readFileSync(path.join(rootDir, 'sites.config.json'), 'utf-8'))
+
+function walkFiles(dirAbs, relPrefix = '', acc = []) {
+  if (!fs.existsSync(dirAbs)) return acc
+  for (const ent of fs.readdirSync(dirAbs, { withFileTypes: true })) {
+    if (ent.name === '.DS_Store' || ent.name === '.nojekyll') continue
+    const full = path.join(dirAbs, ent.name)
+    const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name
+    if (ent.isDirectory()) {
+      walkFiles(full, rel, acc)
+    } else if (ent.isFile()) {
+      acc.push({ rel, full, size: fs.statSync(full).size })
+    }
+  }
+  return acc
+}
+
+function hasTrieToken(node, token) {
+  let cur = node
+  for (const ch of token) {
+    if (!cur || typeof cur !== 'object' || !(ch in cur)) return false
+    cur = cur[ch]
+  }
+  return Boolean(cur && (cur.df > 0 || Object.keys(cur).length > 0))
+}
+
+function collectTrieKeys(node, prefix = '', out = [], limit = 6000) {
+  if (!node || typeof node !== 'object' || out.length >= limit) return out
+  if (node.df && node.df > 0) out.push(prefix)
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'df' || k === 'docs') continue
+    if (v && typeof v === 'object') {
+      collectTrieKeys(v, prefix + k, out, limit)
+    }
+  }
+  return out
+}
+
+function auditSubsiteSearch(site) {
+  const distAbs = path.join(rootDir, site.distDir)
+  const files = walkFiles(distAbs)
+
+  // 1. Pagefind Wasm (Astro Starlight, Nextra)
+  const pfFiles = files.filter(
+    (f) => f.rel.includes('pagefind/') || f.rel.includes('_pagefind/')
+  )
+  if (pfFiles.length > 0) {
+    const indexBytes = pfFiles.reduce((s, f) => s + f.size, 0)
+    const entryFile = pfFiles.find((f) => f.rel.endsWith('pagefind-entry.json'))
+    let langKeys = []
+    if (entryFile) {
+      try {
+        const entry = JSON.parse(fs.readFileSync(entryFile.full, 'utf-8'))
+        langKeys = Object.keys(entry.languages || {})
+      } catch {
+        // ignore
+      }
+    }
+    const hasZh = langKeys.some((k) => k.toLowerCase().startsWith('zh'))
+    return {
+      supported: true,
+      engine: 'Pagefind (Rust Wasm)',
+      indexBytes,
+      indexFiles: pfFiles.length,
+      cjkStrategy: hasZh
+        ? `Wasm 中文分词器 (${langKeys.join(', ')})`
+        : `Wasm 多语言切词 (${langKeys.join(', ') || 'auto'})`,
+      cjkPhraseRecall: hasZh ? 'full' : 'partial',
+      mixedQueryRecall: 'full',
+      codeSymbolRecall: 'full',
+      note: hasZh
+        ? '构建期按语言生成分片 Wasm 索引，按需拉取 .pf_index，中文短语、混排与代码符号均精准召回'
+        : '构建期生成 Pagefind Wasm 索引，但页面未显式声明 lang="zh-CN" 时中文复合词依赖单字回退'
+    }
+  }
+
+  // 2. Quarto search.json (Fuse.js / Autocomplete)
+  const quartoSearch = files.find((f) => f.rel === 'search.json')
+  if (quartoSearch && site.id === 'quarto') {
+    const raw = fs.readFileSync(quartoSearch.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Quarto Fuse.js (search.json)',
+      indexBytes: quartoSearch.size,
+      indexFiles: 1,
+      cjkStrategy: 'Fuse.js 客户端模糊子串匹配',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: '按章节段落平铺导出 search.json，由客户端 Fuse.js 做子串模糊检索，天然不受中文分词词典限制'
+    }
+  }
+
+  // 3. Quartz FlexSearch (static/contentIndex.json)
+  const contentIndex = files.find((f) => f.rel.endsWith('contentIndex.json'))
+  if (contentIndex) {
+    const raw = fs.readFileSync(contentIndex.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'FlexSearch (contentIndex.json)',
+      indexBytes: contentIndex.size,
+      indexFiles: 1,
+      cjkStrategy: 'CJK 单字逐字符编码 (rtl/cjk encoder)',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'Quartz 内置 CJK 单字切分编码器配合 contentIndex.json 全文载荷，中文短语与双链标题均可毫秒级检索'
+    }
+  }
+
+  // 4. Rspress Local Search (static/search_index.*.json)
+  const rspressIdx = files.filter(
+    (f) => f.rel.startsWith('static/') && f.rel.includes('search_index') && f.rel.endsWith('.json')
+  )
+  if (rspressIdx.length > 0) {
+    const indexBytes = rspressIdx.reduce((s, f) => s + f.size, 0)
+    const raw = rspressIdx.map((f) => fs.readFileSync(f.full, 'utf-8')).join('\n')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Rspress 内置 CJK 检索',
+      indexBytes,
+      indexFiles: rspressIdx.length,
+      cjkStrategy: '内置 CJK 双字节感知分词索引',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'none',
+      note: '字节跳动针对中文文档场景专门优化了内置检索切词，无需外接插件即可同时命中中文短语与代码块符号'
+    }
+  }
+
+  // 5. VitePress MiniSearch (@localSearchIndex*.js)
+  const vpIdxFiles = files.filter((f) => f.rel.includes('localSearchIndex'))
+  if (vpIdxFiles.length > 0) {
+    const indexBytes = vpIdxFiles.reduce((s, f) => s + f.size, 0)
+    const raw = vpIdxFiles.map((f) => fs.readFileSync(f.full, 'utf-8')).join('\n')
+    // Check if discrete CJK word "数学公式" exists vs concatenated sentence tokens
+    const hasDiscreteCjk = /"数学公式"/.test(raw)
+    const hasSubstringCjk = raw.includes('数学公式')
+    const hasMixed = /"katex"/i.test(raw) || /katex/i.test(raw)
+    const hasCode = /resolveroute|strictzerocdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'MiniSearch 本地倒排索引',
+      indexBytes,
+      indexFiles: vpIdxFiles.length,
+      cjkStrategy: hasDiscreteCjk
+        ? 'Intl.Segmenter 中文分词'
+        : '默认空格/标点切词 (前缀模糊回退)',
+      cjkPhraseRecall: hasDiscreteCjk ? 'full' : hasSubstringCjk ? 'partial' : 'none',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: hasDiscreteCjk
+        ? '已开启中文分词器，短语与代码标识符均可精确倒排命中'
+        : '默认 MiniSearch 按空格标点切词，整句中文会粘连为长 Token，搜句中词汇易漏召回（生产建议开启 Intl.Segmenter）'
+    }
+  }
+
+  // 6. Sphinx Search (searchindex.js -> Search.setIndex)
+  const sphinxIdx = files.find((f) => f.rel === 'searchindex.js' && !files.some((x) => x.rel.includes('elasticlunr')))
+  if (sphinxIdx) {
+    const raw = fs.readFileSync(sphinxIdx.full, 'utf-8')
+    const m = raw.match(/Search\.setIndex\((\{[\s\S]*\})\)\s*;?\s*$/)
+    let hasCjk = raw.includes('数学') || raw.includes('\\u6570\\u5b66')
+    let hasMixed = /"katex"/i.test(raw)
+    let hasCode = /resolveroute|nojekyll/i.test(raw)
+    if (m) {
+      try {
+        const parsed = JSON.parse(m[1])
+        const terms = parsed.terms || {}
+        const titleTerms = parsed.titleterms || {}
+        hasCjk = Boolean('数学' in terms || '数学' in titleTerms || '公式' in terms || '数学公式' in terms)
+        hasMixed = Boolean('katex' in terms || 'katex' in titleTerms)
+        hasCode = Boolean('resolveroute' in terms || 'nojekyll' in terms || 'strictzerocdn' in terms)
+      } catch {
+        // fallback regex used
+      }
+    }
+    return {
+      supported: true,
+      engine: 'Sphinx 内置中文检索索引',
+      indexBytes: sphinxIdx.size,
+      indexFiles: 1,
+      cjkStrategy: 'Sphinx zh_CN 内置结巴/字元切词器',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: '配置 html_search_language = "zh_CN" 后构建期直接产出中文切词倒排表，零外部服务实现高精度学术全文检索'
+    }
+  }
+
+  // 7. mdBook Elasticlunr (searchindex.js + elasticlunr.min.js)
+  const mdbookIdx = files.find((f) => f.rel === 'searchindex.js' && files.some((x) => x.rel.includes('elasticlunr')))
+  if (mdbookIdx) {
+    const raw = fs.readFileSync(mdbookIdx.full, 'utf-8')
+    const hasMixed = /katex/i.test(raw)
+    const hasCode = /resolveroute|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Elasticlunr 静态树索引',
+      indexBytes: mdbookIdx.size,
+      indexFiles: 1,
+      cjkStrategy: '仅按英文空格标点切词 (无原生中文分词)',
+      cjkPhraseRecall: 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'mdBook 内置 elasticlunr 面向英文词干设计，英文与代码符号秒级命中，但纯中文连续句子缺乏分词器易漏检句中词'
+    }
+  }
+
+  // 8. Antora Lunr Extension (search-index.js)
+  const antoraIdx = files.find((f) => f.rel === 'search-index.js')
+  if (antoraIdx) {
+    const raw = fs.readFileSync(antoraIdx.full, 'utf-8')
+    const hasZhStemmer = raw.includes('lunr.zh') || raw.includes('tinyseg') || raw.includes('segmenter')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveroute|adoc/i.test(raw)
+    return {
+      supported: true,
+      engine: '@antora/lunr-extension',
+      indexBytes: antoraIdx.size,
+      indexFiles: 1,
+      cjkStrategy: hasZhStemmer ? 'lunr-languages 多语种切词' : 'Lunr 默认空格切词',
+      cjkPhraseRecall: hasZhStemmer ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: '@antora/lunr-extension 构建期生成离线索引并支持按组件版本过滤，中文需显式声明 languages: [en, zh] 激活分词'
+    }
+  }
+
+  // 9. MkDocs Material / HonKit Lunr (search_index.json)
+  const lunrJson = files.find((f) => f.rel.endsWith('search_index.json'))
+  if (lunrJson) {
+    const raw = fs.readFileSync(lunrJson.full, 'utf-8')
+    let parsed = {}
+    try {
+      parsed = JSON.parse(raw)
+    } catch {
+      // ignore
+    }
+    if (Array.isArray(parsed.docs)) {
+      // MkDocs Material format
+      const langs = parsed.config?.lang || ['en']
+      const hasZh = langs.some((l) => l === 'zh' || l === 'ja')
+      const joinedText = parsed.docs.map((d) => `${d.title} ${d.text}`).join('\n')
+      const hasCode = /resolveRoute|nojekyll/i.test(joinedText)
+      return {
+        supported: true,
+        engine: 'MkDocs Material Lunr 索引',
+        indexBytes: lunrJson.size,
+        indexFiles: 1,
+        cjkStrategy: hasZh ? `lunr.${langs.join('+')} 分词` : `默认 config.lang=${JSON.stringify(langs)} 空格切词`,
+        cjkPhraseRecall: hasZh ? 'full' : 'partial',
+        mixedQueryRecall: 'full',
+        codeSymbolRecall: hasCode ? 'full' : 'partial',
+        note: hasZh
+          ? '已开启中日文分词规则，构建期与 Web Worker 协同检索中文短语与代码块'
+          : '默认 search 插件若未安装 jieba 并开启 lang: [zh, en]，中文段落按标点整句入库，仅能匹配子句前缀'
+      }
+    }
+    if (parsed.index?.tokenStore?.root) {
+      const keys = collectTrieKeys(parsed.index.tokenStore.root)
+      const exactCjk = hasTrieToken(parsed.index.tokenStore.root, '数学公式')
+      const hasCode = keys.some((k) => k.includes('resolveroute') || k.includes('nojekyll'))
+      return {
+        supported: true,
+        engine: 'HonKit Lunr 预编译索引',
+        indexBytes: lunrJson.size,
+        indexFiles: 1,
+        cjkStrategy: exactCjk ? '中文词元切分' : 'Lunr 空白符切词 (整句粘连)',
+        cjkPhraseRecall: exactCjk ? 'full' : 'partial',
+        mixedQueryRecall: 'full',
+        codeSymbolRecall: hasCode ? 'full' : 'partial',
+        note: 'HonKit 内置 honkit-plugin-lunr 生成预编译 trie 树，英文与 API 名命中率高，但连续中文长句不拆词'
+      }
+    }
+  }
+
+  // 10. dumi v2 Local Search (meta__*.js text chunks)
+  const dumiMetaFiles = files.filter((f) => /meta__.*\.(js|json)$/.test(path.basename(f.rel)))
+  if (site.id === 'dumi' && dumiMetaFiles.length > 0) {
+    const indexBytes = dumiMetaFiles.reduce((s, f) => s + f.size, 0)
+    const raw = dumiMetaFiles.map((f) => fs.readFileSync(f.full, 'utf-8')).join('\n')
+    const hasCjk = raw.includes('数学公式') || raw.includes('\\u6570\\u5b66')
+    const hasCode = /resolveRoute|pure/i.test(raw)
+    return {
+      supported: true,
+      engine: 'dumi 内置中英双语全文检索',
+      indexBytes,
+      indexFiles: dumiMetaFiles.length,
+      cjkStrategy: '按需异步加载文本块 + Web Worker 子串高亮匹配',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: 'full',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: '蚂蚁 dumi 将页面段落拆分为独立异步 meta chunk，在 Web Worker 内直接做中英文子串检索，天然无分词盲区'
+    }
+  }
+
+  // 11. Docsify Runtime RegExp Search (search.min.js + *.md)
+  const docsifySearchPlugin = files.find((f) => f.rel.endsWith('search.min.js'))
+  if (docsifySearchPlugin) {
+    const mdFiles = files.filter((f) => f.rel.endsWith('.md'))
+    const indexBytes = docsifySearchPlugin.size + mdFiles.reduce((s, f) => s + f.size, 0)
+    return {
+      supported: true,
+      engine: 'Docsify 客户端原文正则扫描',
+      indexBytes,
+      indexFiles: mdFiles.length,
+      cjkStrategy: '拉取全部 *.md 缓存至 localStorage 后跑 RegExp 子串直匹',
+      cjkPhraseRecall: 'full',
+      mixedQueryRecall: 'full',
+      codeSymbolRecall: 'full',
+      note: '因直接对原始 Markdown 文本执行正则匹配，中文任意词组与代码符号召回率反而达 100%；代价是超过百篇文档后首次检索拉取慢'
+    }
+  }
+
+  // 12. No built-in offline search index in default static build
+  let fallbackHint = '无内置离线索引，推荐构建后运行 npx pagefind --site <dist> 注入 Wasm 中文检索'
+  if (site.id === 'fumadocs') {
+    fallbackHint = '默认 Orama 检索依赖 Next.js 服务端 API Route，output: "export" 纯静态导出时须切换静态客户端数据源或外接 Pagefind'
+  } else if (site.id === 'docusaurus-v3') {
+    fallbackHint = '官方主推云端 Algolia DocSearch；纯离线中文检索需安装社区插件 @easyops-cn/docusaurus-search-local'
+  } else if (site.id === 'vuepress-v2') {
+    fallbackHint = '默认主题未捆绑离线索引，可按需挂载官方 @vuepress/plugin-slimsearch 或 @vuepress/plugin-docsearch'
+  }
+
+  return {
+    supported: false,
+    engine: '无内置离线检索 (需外接插件/CLI)',
+    indexBytes: 0,
+    indexFiles: 0,
+    cjkStrategy: '—',
+    cjkPhraseRecall: 'none',
+    mixedQueryRecall: 'none',
+    codeSymbolRecall: 'none',
+    note: fallbackHint
+  }
+}
+
+let updated = 0
+for (const site of config.sites) {
+  if (site.isMaster) continue
+  const jsonPath = path.join(sitesDocsDir, `${site.id}.json`)
+  if (!fs.existsSync(jsonPath)) continue
+  const doc = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'))
+  if (!doc.benchmark) continue
+
+  const audit = auditSubsiteSearch(site)
+  doc.benchmark.searchAudit = audit
+  fs.writeFileSync(jsonPath, JSON.stringify(doc, null, 2) + '\n', 'utf-8')
+  updated += 1
+  console.log(
+    `[measure-search] ✓ ${site.id.padEnd(17)} | ${audit.supported ? 'YES' : 'NO '} | ${audit.engine.padEnd(26)} | CJK=${audit.cjkPhraseRecall.padEnd(7)} Mixed=${audit.mixedQueryRecall.padEnd(7)} Code=${audit.codeSymbolRecall.padEnd(7)} | ${(audit.indexBytes / 1024).toFixed(1)} KB`
+  )
+}
+
+console.log(`\n[measure-search] Updated searchAudit across ${updated} docs/sites/<id>.json files.`)

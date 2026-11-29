@@ -171,6 +171,17 @@
       "diagramReadyMs": 949,
       "proseTransferBytes": 259257,
       "proseRequests": 7
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "FlexSearch (contentIndex.json)",
+      "indexBytes": 26216,
+      "indexFiles": 1,
+      "cjkStrategy": "CJK 单字逐字符编码 (rtl/cjk encoder)",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Quartz 内置 CJK 单字切分编码器配合 contentIndex.json 全文载荷，中文短语与双链标题均可毫秒级检索"
     }
   }
 }

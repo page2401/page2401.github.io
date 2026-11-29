@@ -163,6 +163,17 @@
       "diagramReadyMs": 1771,
       "proseTransferBytes": 1775919,
       "proseRequests": 13
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "MkDocs Material Lunr 索引",
+      "indexBytes": 33830,
+      "indexFiles": 1,
+      "cjkStrategy": "默认 config.lang=[\"en\"] 空格切词",
+      "cjkPhraseRecall": "partial",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "默认 search 插件若未安装 jieba 并开启 lang: [zh, en]，中文段落按标点整句入库，仅能匹配子句前缀"
     }
   }
 }
