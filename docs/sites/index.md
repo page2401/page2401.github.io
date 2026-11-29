@@ -1,11 +1,11 @@
 ---
-title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（35 款）"
-description: "与 sites/<id> 严格 1:1 对齐的 35 组 <id>.md + <id>.json（涵盖 33 个跨语言实测挂载子站 + 2 个纯云端 SaaS 对照档案位 gitbook / mintlify，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
+title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（36 款）"
+description: "与 sites/<id> 严格 1:1 对齐的 36 组 <id>.md + <id>.json（涵盖 34 个跨语言实测挂载子站 + 2 个纯云端 SaaS 对照档案位 gitbook / mintlify，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
 ---
 
-# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（35 款）
+# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（36 款）
 
-本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **35 款主流静态网站生成器 / 大版本**（包含 **33 个跨语言同源实测子站** 与 **2 个纯云端 SaaS 对照档案位 `gitbook`、`mintlify`**），每个站点均成对维护两份文件：
+本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **36 款主流静态网站生成器 / 大版本**（包含 **34 个跨语言同源实测子站** 与 **2 个纯云端 SaaS 对照档案位 `gitbook`、`mintlify`**），每个站点均成对维护两份文件：
 
 1. **结构化元数据与实测数据文件 `docs/sites/<id>.json`**：
    - **站点自身元数据**：`websiteUrl`（官方网站）、`githubUrl`（GitHub 源码地址）、`packageUrl`（包仓库地址）、`tags`（特性与流派标签数组）、`lifecycle`（开始 / 活跃 / 废弃时间）、`libs`（运行时、打包器、UI 框架、Markdown 引擎、代码高亮、全文检索、公式与图表库及 `coreLibs` / `pinnedPackages`）；
@@ -18,7 +18,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 35 组 <id>.md + <id>.json（�
 ## 1. 上游 GitHub 仓库历年提交数全景表（2008–2026）
 
 <!-- GITHUB_API_INDEX_START -->
-> 数据聚合自本目录下 35 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
+> 数据聚合自本目录下 36 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
 
 | 上游 GitHub 仓库 | 1:1 关联档案 & JSON | 立项月份 | Stars | 总提交 | `08-15`累计 | `16年` | `17年` | `18年` | `19年` | `20年` | `21年` | `22年` | `23年` | `24年` | `25年` | `26年` |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -62,6 +62,8 @@ description: "与 sites/<id> 严格 1:1 对齐的 35 组 <id>.md + <id>.json（�
 | [`sveltejs/kit`](https://github.com/sveltejs/kit) | [`sveltepress`](./sveltepress.md)([json](./sveltepress.json)) | `2020-10` | ★ 20,931 | 8,067 | · | · | · | · | · | 444 | 1334 | **2118** | 1145 | 615 | 738 | 1673 |
 | [`Myriad-Dreamin/shiroa`](https://github.com/Myriad-Dreamin/shiroa) | [`shiroa`](./shiroa.md)([json](./shiroa.json)) | `2023-05` | ★ 673 | 333 | · | · | · | · | · | · | · | · | **146** | 51 | 114 | 22 |
 | [`typst/typst`](https://github.com/typst/typst) | [`shiroa`](./shiroa.md)([json](./shiroa.json)) | `2019-09` | ★ 57,519 | 5,003 | · | · | · | · | 178 | 239 | 511 | 449 | **1284** | 835 | 762 | 745 |
+| [`wevm/vocs`](https://github.com/wevm/vocs) | [`vocs`](./vocs.md)([json](./vocs.json)) | `2023-10` | ★ 1,569 | 919 | · | · | · | · | · | · | · | · | **313** | 261 | 124 | 221 |
+| [`wakujs/waku`](https://github.com/wakujs/waku) | [`vocs`](./vocs.md)([json](./vocs.json)) | `2023-03` | ★ 6,496 | 2,110 | · | · | · | · | · | · | · | · | 464 | 578 | **592** | 476 |
 | [`mintlify/starter`](https://github.com/mintlify/starter) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-12` | ★ 1,946 | 169 | · | · | · | · | · | · | · | 25 | 40 | 15 | 36 | **53** |
 | [`mintlify/mdx`](https://github.com/mintlify/mdx) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2024-01` | ★ 210 | 187 | · | · | · | · | · | · | · | · | · | 72 | **81** | 34 |
 | [`mintlify/components`](https://github.com/mintlify/components) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-08` | ★ 116 | 298 | · | · | · | · | · | · | · | **118** | 48 | 0 | 25 | 107 |
@@ -69,7 +71,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 35 组 <id>.md + <id>.json（�
 
 ---
 
-## 2. 已挂载跨语言实测子站（33 个 · 与 `sites/<id>` 1:1 对应）
+## 2. 已挂载跨语言实测子站（34 个 · 与 `sites/<id>` 1:1 对应）
 
 | 站点 ID (`sites/<id>`) | 档案与独立 JSON | 底层语言 / 管线 | 线上实测路径 | 开始时间 | 活跃 / EOL 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -106,6 +108,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 35 组 <id>.md + <id>.json（�
 | `sites/zensical` | [`zensical.md`](./zensical.md) · [`json`](./zensical.json) | Rust Core · `zensical.toml` | [`/zensical/`](/zensical/) | `2025-05-18` | MkDocs Material 原班团队下一代继任引擎 |
 | `sites/sveltepress` | [`sveltepress.md`](./sveltepress.md) · [`json`](./sveltepress.json) | Node · Svelte 5 + SvelteKit 3 | [`/sveltepress/`](/sveltepress/) | `2022-12-23` | Svelte 5 Runes + Vite 8 前沿活跃 |
 | `sites/shiroa` | [`shiroa.md`](./shiroa.md) · [`json`](./shiroa.json) | Rust 单二进制 · 纯 Typst `*.typ` | [`/shiroa/`](/shiroa/) | `2023-08-22` | 新一代 Typst 在线学术电子书代表 |
+| `sites/vocs` | [`vocs.md`](./vocs.md) · [`json`](./vocs.json) | Node · Vite 8 + Waku React 19 RSC | [`/vocs/`](/vocs/) | `2023-10-31` | Agent-First (`llms.txt` + `ondine`) 高频活跃 |
 
 ---
 

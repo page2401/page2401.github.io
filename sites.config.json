@@ -2859,6 +2859,89 @@
           "file": "05-code-blocks.typ"
         }
       }
+    },
+    {
+      "id": "vocs",
+      "family": "Vocs",
+      "versionSeries": "v2.14 (Waku RSC + Vite 8)",
+      "tagline": "wevm 出品的 Agent-First 极简 React 文档框架 (Waku RSC + ondine 构建期 Mermaid SVG + llms.txt)",
+      "repo": "page2401/vocs",
+      "basePath": "/vocs/",
+      "submoduleDir": "sites/vocs",
+      "distDir": "sites/vocs/dist/public",
+      "routeStyle": "clean",
+      "primaryPackage": "vocs",
+      "trackedPackages": [
+        "vocs",
+        "waku",
+        "react",
+        "vite",
+        "ondine",
+        "@vocs/twoslash-rust",
+        "shiki",
+        "minisearch",
+        "katex"
+      ],
+      "configFiles": [
+        "vocs.config.ts",
+        "src/pages/_root.css",
+        "scripts/postbuild.mjs",
+        "tsconfig.json"
+      ],
+      "directoryProfile": {
+        "contentRoot": "src/pages/ (Waku RSC 文件系统路由目录)",
+        "contentPrefix": "src/pages/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "vocs.config.ts sidebar 数组显式编排",
+        "sidebarMechanism": "vocs.config.ts 集中式声明多级中文侧边栏 + 自动生成双生 .md 镜像",
+        "pros": [
+          "一等公民 AI Agent 语料导出：构建期零配置原生直出 /llms.txt、/llms-full.txt、markdown-manifest.json 及每页平行 .md 镜像",
+          "杀手级构建期 Mermaid 零 JS 渲染：内置 ondine (Rust Wasm) 在编译阶段将 ```mermaid 直出为内联矢量 <svg>，客户端图表 JS 为 0 B！",
+          "摆脱 Next.js 重型包袱：采用轻量 Waku React 19 RSC + Vite 8 + @vocs/twoslash-rust，类型悬停气泡极速编译"
+        ],
+        "cons": [
+          "内嵌 rehypeShiki 抢占顺序：需在自定义 remark 插件中预先标记公式节点，否则块级数学代码围栏会被 Shiki 提前吞并",
+          "默认未挂载 GFM 引用警报插件：原样 > [!NOTE] 退化为普通引用块，须采用 :::note / :::tip[标题] 容器语法",
+          "MiniSearch 默认采用驼峰/空白切词器（对 API 符号极度友好），但连续中文长句未内置分词词典"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "src/pages/ 内容路由根天然隔离仓库根 README.md 与构建脚本",
+        "dirRoutingSidebar": "full-static 干净目录路由 + vocs.config.ts 声明式中文侧栏 + 每页平行导出 .md 语料",
+        "frontmatter": "MDX YAML 元数据（title、description、layout 控制单页排版）",
+        "callouts": "CommonMark 指令语法：:::note / :::info / :::tip[标题] / :::warning / :::danger + :badge",
+        "details": "原生支持 :::details 折叠容器与标准 HTML <details>",
+        "gfmAlerts": "默认未内置 GFM Alert 转换器，原样 > [!NOTE] 退化为普通 blockquote",
+        "mermaid": "全场独一份：内置 ondine (Rust Wasm) 构建期直接编译为 CSS 变量自适应内联 <svg>，客户端 0 B 图表脚本！",
+        "math": "remark-math + rehype-katex 构建期预渲染 + 本地打包 KaTeX 0.19 WOFF2 字体",
+        "buildArtifact": "Vite 8 + Waku RSC 导出至 dist/public（原生含 llms.txt / llms-full.txt 与 MiniSearch 索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "src/pages/index.mdx"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "src/pages/01-annotations.mdx"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "src/pages/02-diagrams.mdx"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "src/pages/03-math.mdx"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "src/pages/04-directory/index.mdx"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "src/pages/05-code-blocks.mdx"
+        }
+      }
     }
   ]
 }

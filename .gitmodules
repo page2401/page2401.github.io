@@ -130,3 +130,7 @@
 	path = sites/shiroa
 	url = https://github.com/page2401/shiroa.git
 	branch = main
+[submodule "sites/vocs"]
+	path = sites/vocs
+	url = https://github.com/page2401/vocs.git
+	branch = main

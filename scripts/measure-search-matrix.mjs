@@ -214,6 +214,32 @@ function auditSubsiteSearch(site) {
     }
   }
 
+  // 5b. Vocs MiniSearch (assets/search-index-*.json)
+  const vocsIdxFiles = files.filter(
+    (f) => f.rel.includes('search-index-') && f.rel.endsWith('.json')
+  )
+  if (site.id === 'vocs' && vocsIdxFiles.length > 0) {
+    const indexBytes = vocsIdxFiles.reduce((s, f) => s + f.size, 0)
+    const raw = vocsIdxFiles.map((f) => fs.readFileSync(f.full, 'utf-8')).join('\n')
+    const hasDiscreteCjk = /"数学公式"/.test(raw)
+    const hasSubstringCjk = raw.includes('数学公式')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveroute|strictzerocdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Vocs MiniSearch 倒排索引',
+      indexBytes,
+      indexFiles: vocsIdxFiles.length,
+      cjkStrategy: hasDiscreteCjk
+        ? '中文词元切分'
+        : 'camelCase + 路径切词器 (中文整句粘连/前缀模糊)',
+      cjkPhraseRecall: hasDiscreteCjk ? 'full' : hasSubstringCjk ? 'partial' : 'none',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'Vocs 内置驼峰感知切词器（自动把 resolveRoute 拆分为 resolve + route），对 API 符号极度友好，连续中文默认按标点切分'
+    }
+  }
+
   // 6. Sphinx Search (searchindex.js -> Search.setIndex)
   const sphinxIdx = files.find((f) => f.rel === 'searchindex.js' && !files.some((x) => x.rel.includes('elasticlunr')))
   if (sphinxIdx) {

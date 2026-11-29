@@ -24,6 +24,8 @@ const IGNORED_NAMES = new Set([
   '__pycache__',
   '.astro',
   '.svelte-kit',
+  '.vocs',
+  '.waku',
   '.docusaurus',
   'doc_build',
   '.next',

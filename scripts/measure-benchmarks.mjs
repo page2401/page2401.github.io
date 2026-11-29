@@ -35,6 +35,8 @@ const CACHE_DIRS = [
   '.quarto',
   '.dumi/tmp',
   '.dumi/tmp-production',
+  '.vocs',
+  '.waku',
   '.jekyll-cache',
   '.sass-cache',
   'db.json',
@@ -89,7 +91,10 @@ function detectOfflineSearch(relFiles, site) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Zola 内置索引' }
   }
   if (relFiles.some((f) => f.includes('search-index') || (f.startsWith('static/') && f.includes('search')))) {
-    return { hasOfflineSearch: true, offlineSearchKind: 'Rspress 内置静态索引' }
+    return {
+      hasOfflineSearch: true,
+      offlineSearchKind: site?.id === 'vocs' ? 'Vocs MiniSearch 静态索引' : 'Rspress 内置静态索引'
+    }
   }
   if (relFiles.some((f) => /meta__.*\.(js|json)$/.test(path.basename(f)))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'dumi 内置中英检索' }
