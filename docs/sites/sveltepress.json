@@ -1,0 +1,261 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "sveltepress",
+  "order": 33,
+  "name": "SveltePress",
+  "versionNote": "v1.10 (Svelte 5 Runes + SvelteKit 3 + Vite 8)",
+  "mounted": true,
+  "sitePath": "sites/sveltepress",
+  "subsiteRepoUrl": "https://github.com/page2401/sveltepress",
+  "previewUrl": "https://page.2401.xyz/sveltepress/",
+  "websiteUrl": "https://sveltepress.site/",
+  "githubUrl": "https://github.com/SveltePress/sveltepress",
+  "companionGithubUrls": [
+    "https://github.com/sveltejs/kit"
+  ],
+  "packageUrl": "https://www.npmjs.com/package/@sveltepress/vite",
+  "ecosystem": "react-astro",
+  "tags": [
+    "ssg",
+    "svelte5",
+    "sveltekit",
+    "vite",
+    "rolldown",
+    "shiki",
+    "pagefind"
+  ],
+  "lifecycle": {
+    "startedAt": "2022-12-23",
+    "activePeriod": "2023–至今持续活跃（率先升级 Svelte 5 Runes、SvelteKit 3 与 Vite 8，填补 Svelte 生态文档框架空白）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2022-12 · Svelte 5 Runes + SvelteKit 3 生态唯一主力文档生成器"
+  },
+  "libs": {
+    "runtime": "Node.js >= 22.17",
+    "bundler": "Vite 8 (Rolldown) + SvelteKit 3 (@sveltejs/adapter-static)",
+    "uiFramework": "Svelte 5 (Runes 编译期无虚拟 DOM 响应式)",
+    "markdownEngine": "Unified (remark + rehype) -> Svelte 5 组件编译器",
+    "codeHighlight": "Shiki (内置 Twoslash 与行级指令)",
+    "searchEngine": "Pagefind (Rust Wasm 中文离线分词索引)",
+    "mathLib": "remark-math + rehype-katex (本地 KaTeX 0.19)",
+    "diagramLib": "Svelte 5 客户端钩子 + 本地 Mermaid 12.3",
+    "coreLibs": [
+      "@sveltepress/vite",
+      "@sveltepress/theme-default",
+      "svelte",
+      "@sveltejs/kit",
+      "vite",
+      "shiki",
+      "pagefind"
+    ],
+    "pinnedPackages": {
+      "@sveltepress/vite": "1.10.0",
+      "@sveltepress/theme-default": "8.12.0",
+      "svelte": "5.59.2",
+      "@sveltejs/kit": "3.4.1",
+      "vite": "8.4.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "填补前端三大框架最后一块拼图：基于 Svelte 5 Runes 与 SvelteKit 3，将每篇 .md 直接编译为无虚拟 DOM 的高性能 Svelte 组件",
+    "stack": "@sveltepress/vite 1.10 + Svelte 5.59 + SvelteKit 3.4 + Vite 8 + Shiki + Pagefind",
+    "directoryModel": "严格遵循 SvelteKit 路由契约：每篇文档必须建立同名子目录并命名为 src/routes/<slug>/+page.md",
+    "calloutDialect": "方括号标题容器指令：:::note[标题] / :::tip[标题] / :::warning / :::important / :::caution",
+    "diagramAndMath": "remark-math + rehype-katex 构建期公式预渲染（须避让 Svelte { } 花括号插值冲突）+ 本地 Mermaid 12"
+  },
+  "github": {
+    "fetchedAt": "2026-11-29T11:03:49.773Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "SveltePress/sveltepress",
+    "url": "https://github.com/SveltePress/sveltepress",
+    "role": "SveltePress 官方源码仓库",
+    "description": "SvelteKit docs & blog SSG — Svelte 5 in Markdown, versioning, i18n, and Pagefind.",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2022-12-23T11:17:59Z",
+    "createdYear": 2022,
+    "pushedAt": "2026-11-29T06:22:30Z",
+    "updatedAt": "2026-11-23T19:28:30Z",
+    "stars": 538,
+    "forks": 41,
+    "openIssues": 4,
+    "totalCommits": 2058,
+    "peakYear": 2023,
+    "peakCommits": 1020,
+    "latestRelease": {
+      "tagName": "@sveltepress/cli@0.5.2",
+      "publishedAt": "2026-11-25T22:46:34Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "@sveltepress/cli@0.5.2",
+        "publishedAt": "2026-11-25T22:46:34Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@sveltepress/theme-default@8.12.0",
+        "publishedAt": "2026-11-25T22:46:31Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@sveltepress/create@1.4.1",
+        "publishedAt": "2026-11-25T22:46:28Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@sveltepress/theme-default@8.11.2",
+        "publishedAt": "2026-11-24T10:34:34Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@sveltepress/theme-blog@1.3.0",
+        "publishedAt": "2026-11-11T07:22:46Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 121,
+      "2023": 1020,
+      "2024": 222,
+      "2025": 164,
+      "2026": 531
+    },
+    "companionRepos": [
+      {
+        "repo": "sveltejs/kit",
+        "url": "https://github.com/sveltejs/kit",
+        "role": "SvelteKit 官方全栈与静态适配框架仓库",
+        "description": "web development, streamlined",
+        "primaryLanguage": "JavaScript",
+        "license": "MIT",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2020-10-15T14:00:23Z",
+        "createdYear": 2020,
+        "pushedAt": "2026-11-27T07:55:28Z",
+        "updatedAt": "2026-11-29T09:21:33Z",
+        "stars": 20931,
+        "forks": 2395,
+        "openIssues": 732,
+        "totalCommits": 8067,
+        "peakYear": 2022,
+        "peakCommits": 2118,
+        "latestRelease": {
+          "tagName": "@sveltejs/adapter-node@6.0.6",
+          "publishedAt": "2026-11-25T20:51:30Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "@sveltejs/adapter-node@6.0.6",
+            "publishedAt": "2026-11-25T20:51:30Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@sveltejs/adapter-bun@1.0.3",
+            "publishedAt": "2026-11-25T20:51:27Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@sveltejs/kit@3.4.1",
+            "publishedAt": "2026-11-25T20:51:24Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@sveltejs/adapter-server@0.2.0",
+            "publishedAt": "2026-11-25T20:51:21Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@sveltejs/adapter-netlify@7.1.0",
+            "publishedAt": "2026-11-25T20:51:18Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 0,
+          "2020": 444,
+          "2021": 1334,
+          "2022": 2118,
+          "2023": 1145,
+          "2024": 615,
+          "2025": 738,
+          "2026": 1673
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T11:03:17.293Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 25094,
+    "totalFiles": 214,
+    "totalBytes": 8475262,
+    "htmlFiles": 8,
+    "htmlBytes": 409175,
+    "jsFiles": 124,
+    "jsBytes": 6619330,
+    "jsGzipBytes": 1844192,
+    "cssFiles": 10,
+    "cssBytes": 264766,
+    "cssGzipBytes": 50032,
+    "otherBytes": 1181991,
+    "entryHtmlBytes": 25673,
+    "proseScriptCount": 3,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Pagefind (Wasm)",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Pagefind (Rust Wasm)",
+      "indexBytes": 626226,
+      "indexFiles": 20,
+      "cjkStrategy": "Wasm 中文分词器 (zh-cn)",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "构建期按语言生成分片 Wasm 索引，按需拉取 .pf_index，中文短语、混排与代码符号均精准召回"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 384,
+      "proseReadyMs": 444,
+      "warmNavMs": 121,
+      "diagramReadyMs": 521,
+      "proseTransferBytes": 146103,
+      "proseRequests": 24
+    }
+  }
+}

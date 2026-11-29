@@ -1,11 +1,11 @@
 ---
-title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（33 款）"
-description: "与 sites/<id> 严格 1:1 对齐的 33 组 <id>.md + <id>.json（涵盖 31 个跨语言实测挂载子站 + 2 个纯云端 SaaS 对照档案位 gitbook / mintlify，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
+title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（34 款）"
+description: "与 sites/<id> 严格 1:1 对齐的 34 组 <id>.md + <id>.json（涵盖 32 个跨语言实测挂载子站 + 2 个纯云端 SaaS 对照档案位 gitbook / mintlify，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
 ---
 
-# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（33 款）
+# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（34 款）
 
-本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **33 款主流静态网站生成器 / 大版本**（包含 **31 个跨语言同源实测子站** 与 **2 个纯云端 SaaS 对照档案位 `gitbook`、`mintlify`**），每个站点均成对维护两份文件：
+本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **34 款主流静态网站生成器 / 大版本**（包含 **32 个跨语言同源实测子站** 与 **2 个纯云端 SaaS 对照档案位 `gitbook`、`mintlify`**），每个站点均成对维护两份文件：
 
 1. **结构化元数据与实测数据文件 `docs/sites/<id>.json`**：
    - **站点自身元数据**：`websiteUrl`（官方网站）、`githubUrl`（GitHub 源码地址）、`packageUrl`（包仓库地址）、`tags`（特性与流派标签数组）、`lifecycle`（开始 / 活跃 / 废弃时间）、`libs`（运行时、打包器、UI 框架、Markdown 引擎、代码高亮、全文检索、公式与图表库及 `coreLibs` / `pinnedPackages`）；
@@ -18,7 +18,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 33 组 <id>.md + <id>.json（�
 ## 1. 上游 GitHub 仓库历年提交数全景表（2008–2026）
 
 <!-- GITHUB_API_INDEX_START -->
-> 数据聚合自本目录下 33 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
+> 数据聚合自本目录下 34 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
 
 | 上游 GitHub 仓库 | 1:1 关联档案 & JSON | 立项月份 | Stars | 总提交 | `08-15`累计 | `16年` | `17年` | `18年` | `19年` | `20年` | `21年` | `22年` | `23年` | `24年` | `25年` | `26年` |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -58,6 +58,8 @@ description: "与 sites/<id> 严格 1:1 对齐的 33 组 <id>.md + <id>.json（�
 | [`executablebooks/sphinx-book-theme`](https://github.com/executablebooks/sphinx-book-theme) | [`jupyter-book-v1`](./jupyter-book-v1.md)([json](./jupyter-book-v1.json)) | `2020-03` | ★ 494 | 896 | · | · | · | · | · | **447** | 83 | 116 | 85 | 73 | 10 | 82 |
 | [`jupyter-book/mystmd`](https://github.com/jupyter-book/mystmd) | [`jupyter-book-v2`](./jupyter-book-v2.md)([json](./jupyter-book-v2.json)) | `2020-07` | ★ 538 | 4,053 | · | · | · | · | · | 40 | 143 | **2115** | 774 | 441 | 333 | 207 |
 | [`zensical/zensical`](https://github.com/zensical/zensical) | [`zensical`](./zensical.md)([json](./zensical.json)) | `2025-05` | ★ 6,287 | 748 | · | · | · | · | · | · | · | · | · | · | 222 | **526** |
+| [`SveltePress/sveltepress`](https://github.com/SveltePress/sveltepress) | [`sveltepress`](./sveltepress.md)([json](./sveltepress.json)) | `2022-12` | ★ 538 | 2,058 | · | · | · | · | · | · | · | 121 | **1020** | 222 | 164 | 531 |
+| [`sveltejs/kit`](https://github.com/sveltejs/kit) | [`sveltepress`](./sveltepress.md)([json](./sveltepress.json)) | `2020-10` | ★ 20,931 | 8,067 | · | · | · | · | · | 444 | 1334 | **2118** | 1145 | 615 | 738 | 1673 |
 | [`mintlify/starter`](https://github.com/mintlify/starter) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-12` | ★ 1,946 | 169 | · | · | · | · | · | · | · | 25 | 40 | 15 | 36 | **53** |
 | [`mintlify/mdx`](https://github.com/mintlify/mdx) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2024-01` | ★ 210 | 187 | · | · | · | · | · | · | · | · | · | 72 | **81** | 34 |
 | [`mintlify/components`](https://github.com/mintlify/components) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-08` | ★ 116 | 298 | · | · | · | · | · | · | · | **118** | 48 | 0 | 25 | 107 |
@@ -65,7 +67,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 33 组 <id>.md + <id>.json（�
 
 ---
 
-## 2. 已挂载跨语言实测子站（31 个 · 与 `sites/<id>` 1:1 对应）
+## 2. 已挂载跨语言实测子站（32 个 · 与 `sites/<id>` 1:1 对应）
 
 | 站点 ID (`sites/<id>`) | 档案与独立 JSON | 底层语言 / 管线 | 线上实测路径 | 开始时间 | 活跃 / EOL 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -100,6 +102,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 33 组 <id>.md + <id>.json（�
 | `sites/jupyter-book-v1` | [`jupyter-book-v1.md`](./jupyter-book-v1.md) · [`json`](./jupyter-book-v1.json) | Python · Sphinx 7 + MyST-NB | [`/jupyter-book-v1/`](/jupyter-book-v1/) | `2018-06-14` | **已被 v2 `mystmd` 架构重写取代** |
 | `sites/jupyter-book-v2` | [`jupyter-book-v2.md`](./jupyter-book-v2.md) · [`json`](./jupyter-book-v2.json) | Node · `mystmd` AST + React | [`/jupyter-book-v2/`](/jupyter-book-v2/) | `2020-07-21` | 新一代 MyST 交互式科学出版引擎 |
 | `sites/zensical` | [`zensical.md`](./zensical.md) · [`json`](./zensical.json) | Rust Core · `zensical.toml` | [`/zensical/`](/zensical/) | `2025-05-18` | MkDocs Material 原班团队下一代继任引擎 |
+| `sites/sveltepress` | [`sveltepress.md`](./sveltepress.md) · [`json`](./sveltepress.json) | Node · Svelte 5 + SvelteKit 3 | [`/sveltepress/`](/sveltepress/) | `2022-12-23` | Svelte 5 Runes + Vite 8 前沿活跃 |
 
 ---
 

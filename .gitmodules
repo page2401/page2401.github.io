@@ -122,3 +122,7 @@
 	path = sites/zensical
 	url = https://github.com/page2401/zensical.git
 	branch = main
+[submodule "sites/sveltepress"]
+	path = sites/sveltepress
+	url = https://github.com/page2401/sveltepress.git
+	branch = main

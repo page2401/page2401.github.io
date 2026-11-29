@@ -802,6 +802,7 @@ function renderWorkbenchPage(): void {
           <span class="preset-label">跨流派焦点：</span>
           ${[
             ['mkdocs-material', 'zensical', 'MkDocs Material (Py) ↔ Zensical (Rust)'],
+            ['sveltepress', 'vitepress-v2', 'SveltePress (Svelte 5) ↔ VitePress v2'],
             ['quarto', 'jupyter-book-v2', 'Quarto (.qmd) ↔ Jupyter Book v2'],
             ['antora', 'sphinx', 'Antora (AsciiDoc) ↔ Sphinx'],
             ['dumi', 'rspress', 'dumi (组件库) ↔ Rspress'],

@@ -2695,6 +2695,88 @@
           "file": "docs/05-code-blocks.md"
         }
       }
+    },
+    {
+      "id": "sveltepress",
+      "family": "SveltePress",
+      "versionSeries": "v1.10 (Svelte 5 + SvelteKit 3)",
+      "tagline": "基于 Svelte 5 Runes + SvelteKit 3 + Vite 8 的文档生成器 (补齐前端三大框架生态)",
+      "repo": "page2401/sveltepress",
+      "basePath": "/sveltepress/",
+      "submoduleDir": "sites/sveltepress",
+      "distDir": "sites/sveltepress/dist",
+      "routeStyle": "clean",
+      "primaryPackage": "@sveltepress/vite",
+      "trackedPackages": [
+        "@sveltepress/vite",
+        "@sveltepress/theme-default",
+        "svelte",
+        "@sveltejs/kit",
+        "vite",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "vite.config.ts",
+        "src/app.html",
+        "src/routes/+layout.ts",
+        "src/routes/+layout.svelte",
+        "tsconfig.json"
+      ],
+      "directoryProfile": {
+        "contentRoot": "src/routes/ (严格遵循 SvelteKit +page.md 独占目录路由)",
+        "contentPrefix": "src/routes/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "vite.config.ts defaultTheme.sidebar 显式编排",
+        "sidebarMechanism": "defaultTheme.sidebar 数组声明多级中文分组 + SvelteKit 文件系统路由",
+        "pros": [
+          "Svelte 5 Runes 一等公民：每篇 +page.md 直接编译为无虚拟 DOM 的 Svelte 组件，支持 ```svelte live 实时响应式沙盒",
+          "全栈 SvelteKit 3 架构直通：SvelteKit 3 彻底移除 svelte.config.js，所有配置内聚于单一 vite.config.ts",
+          "内置 Pagefind 中文 Wasm 检索：设置 forceLanguage: 'zh-cn' 后构建期自动生成高精度中文离线分词索引"
+        ],
+        "cons": [
+          "目录深度显著膨胀：SvelteKit 强制每篇文档独占一个文件夹并命名为 +page.md，无法平铺书写 01-annotations.md",
+          "Svelte 花括号 { } 插值冲突：rehype-katex 产出的 <annotation> 原始花括号与反引号内 ${ 均需在 rehype 层转义防编译报错",
+          "未内置 GFM Alert 转换器：原样 > [!NOTE] 退化为普通引用块，须改写为 :::note[标题] 容器指令"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "src/routes/ 内容路由目录与仓库根 README.md 彻底物理隔离",
+        "dirRoutingSidebar": "trailingSlash: 'always' 干净目录路由 + 强制 +page.md 独占目录约定 + 手写中文侧栏",
+        "frontmatter": "YAML 支持 title 与 tagline，配合 SvelteKit +layout.ts 控制全站静态预渲染",
+        "callouts": "remark-directive 容器语法：:::note / :::tip[标题] / :::warning / :::caution / :::important",
+        "details": "原生支持 HTML <details><summary> 及内部公式混排",
+        "gfmAlerts": "默认仅启用 remark-gfm 表格/任务列表而未转换 > [!NOTE]，直通文本退化为普通 blockquote",
+        "mermaid": "自定义 remarkMermaid 预提取 + +layout.svelte 驱动本地 mermaid@12.3.0（兼容 SPA 切页重绘）",
+        "math": "remark-math@6 + rehype-katex@7 + 自定义花括号安全转义插件 + 本地 KaTeX 0.19 字体",
+        "buildArtifact": "Vite 8 Rolldown + adapter-static 极速导出至 dist/（内置 Pagefind zh-cn Wasm 索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "src/routes/+page.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "src/routes/01-annotations/+page.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "src/routes/02-diagrams/+page.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "src/routes/03-math/+page.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "src/routes/04-directory/+page.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "src/routes/05-code-blocks/+page.md"
+        }
+      }
     }
   ]
 }

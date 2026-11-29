@@ -23,6 +23,7 @@ const IGNORED_NAMES = new Set([
   '.venv',
   '__pycache__',
   '.astro',
+  '.svelte-kit',
   '.docusaurus',
   'doc_build',
   '.next',
@@ -176,9 +177,13 @@ function computeContentRoute(site, innerRel) {
     return `${base}${withoutExt}.html`
   }
 
-  if (withoutExt === 'index' || withoutExt === '_index') return base
-  if (withoutExt.endsWith('/index') || withoutExt.endsWith('/_index')) {
-    return `${base}${withoutExt.replace(/\/(_?index)$/, '')}/`
+  if (withoutExt === 'index' || withoutExt === '_index' || withoutExt === '+page') return base
+  if (
+    withoutExt.endsWith('/index') ||
+    withoutExt.endsWith('/_index') ||
+    withoutExt.endsWith('/+page')
+  ) {
+    return `${base}${withoutExt.replace(/\/(_?index|\+page)$/, '')}/`
   }
   return `${base}${withoutExt}`
 }
@@ -330,6 +335,8 @@ function scanSubmoduleTree(submoduleAbs, site) {
           const orderNote = extractSidebarOrderNote(fileText)
           if (rewrites[innerRel]) {
             note = '经 rewrites 抹除序号'
+          } else if (ent.name === '+page.md') {
+            note = 'SvelteKit 强制独占目录入口'
           } else if (ent.name === '_index.md') {
             note = 'Branch Bundle 分支章节入口'
           } else if (orderNote) {
