@@ -2614,6 +2614,87 @@
           "file": "05-code-blocks.md"
         }
       }
+    },
+    {
+      "id": "zensical",
+      "family": "Zensical",
+      "versionSeries": "v0.1 (Rust · MkDocs 继任者)",
+      "tagline": "Material for MkDocs 原班团队用 Rust 打造的下一代静态引擎 (zensical.toml + 亚秒级编译)",
+      "repo": "page2401/zensical",
+      "basePath": "/zensical/",
+      "submoduleDir": "sites/zensical",
+      "distDir": "sites/zensical/site",
+      "manifestType": "python",
+      "buildCommand": "/home/antigravity/.venvs/zensical/bin/zensical build --clean",
+      "routeStyle": "clean",
+      "primaryPackage": "zensical",
+      "trackedPackages": [
+        "zensical",
+        "zensical-ui",
+        "pymdown-extensions",
+        "Markdown",
+        "Pygments"
+      ],
+      "configFiles": [
+        "zensical.toml",
+        "docs/javascripts/zensical-init.js",
+        "docs/stylesheets/extra.css",
+        "overrides/partials/source.html"
+      ],
+      "directoryProfile": {
+        "contentRoot": "docs/ (声明式 zensical.toml 取代 mkdocs.yml)",
+        "contentPrefix": "docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "zensical.toml [project] nav 数组显式编排",
+        "sidebarMechanism": "zensical.toml 集中式声明多级中文导航树（100% 物理隔离根 README.md）",
+        "pros": [
+          "终结 YAML 反序列化顽疾：以纯正 TOML 字符串配置 superfences，彻底告别 mkdocs.yml 的 !!python/name: 非标标签",
+          "Rust 核心驱动亚秒级极速构建：6 章基准站点空缓存冷构建仅约 300ms，比传统 Python MkDocs 管线提速数倍",
+          "无痛承接 MkDocs 既有内容资产：原封不动兼容 docs/ 目录结构及 !!!、???、hl_lines 与 === 缩进语法"
+        ],
+        "cons": [
+          "默认开启 Google Fonts 外链：与前代一致，国内或离线环境须在 [project.theme] 显式设置 font = false",
+          "生态插件仍处早期过渡阶段：旧版第三方 MkDocs Python 插件无法直接混用，需依赖内置扩展与静态脚本",
+          "内置 mermaid 类名默认尝试拉取 unpkg CDN 并挂载闭合 Shadow DOM，零外链定制时需改用自定义类名接管"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "docs/ 单层内容根与仓库根 README.md 天然隔离，无需额外配置排除规则",
+        "dirRoutingSidebar": "干净目录路由 + zensical.toml 声明式 nav 多级中文分组 + Instant Navigation 秒切",
+        "frontmatter": "标准宽松 YAML 头（title、description 与页面级图标/隐藏控制）",
+        "callouts": "100% 兼容经典 !!! note / !!! tip \"标题\" + 4 空格缩进语法",
+        "details": "pymdownx.details 原生 ??? note \"标题\" 折叠卡片 + 标准 HTML <details>",
+        "gfmAlerts": "跨代进化：开启 pymdownx.quotes.callouts = true 后原生解析全部 > [!NOTE] / [!CAUTION]（对比旧版 MkDocs Material 默认退化！）",
+        "mermaid": "zensical.toml 安全字符串声明自定义围栏 + 本地打包 mermaid@12.3.0 Light DOM 渲染",
+        "math": "pymdownx.arithmatex (generic = true) + 本地 KaTeX 0.19.1 零外部字体请求",
+        "buildArtifact": "Rust 核心约 300ms 极速产出 site/（含全新扁平化 search.json 离线索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "docs/index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "docs/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "docs/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "docs/03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "docs/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "docs/05-code-blocks.md"
+        }
+      }
     }
   ]
 }

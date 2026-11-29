@@ -118,3 +118,7 @@
 	path = sites/jupyter-book-v2
 	url = https://github.com/page2401/jupyter-book-v2.git
 	branch = main
+[submodule "sites/zensical"]
+	path = sites/zensical
+	url = https://github.com/page2401/zensical.git
+	branch = main

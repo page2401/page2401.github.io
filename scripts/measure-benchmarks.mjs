@@ -48,12 +48,16 @@ function removeIfExists(targetAbs) {
   }
 }
 
-function detectOfflineSearch(relFiles) {
+function detectOfflineSearch(relFiles, site) {
   if (relFiles.some((f) => f.includes('pagefind/') || f.endsWith('.pf_index') || f.endsWith('.pagefind'))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Pagefind (Wasm)' }
   }
   if (relFiles.some((f) => f === 'search.json')) {
-    return { hasOfflineSearch: true, offlineSearchKind: 'Quarto Fuse.js 静态索引' }
+    return {
+      hasOfflineSearch: true,
+      offlineSearchKind:
+        site?.id === 'zensical' ? 'Zensical 内置索引 (search.json)' : 'Quarto Fuse.js 静态索引'
+    }
   }
   if (
     relFiles.some(
@@ -169,7 +173,7 @@ function inspectDistDirectory(distAbs, site) {
     }
   }
 
-  const { hasOfflineSearch, offlineSearchKind } = detectOfflineSearch(relFiles)
+  const { hasOfflineSearch, offlineSearchKind } = detectOfflineSearch(relFiles, site)
   const hasLlmsTxt = relFiles.some((f) => f === 'llms.txt' || f === 'llms-full.txt')
 
   return {

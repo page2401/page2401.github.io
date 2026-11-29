@@ -81,23 +81,40 @@ function auditSubsiteSearch(site) {
     }
   }
 
-  // 2. Quarto search.json (Fuse.js / Autocomplete)
-  const quartoSearch = files.find((f) => f.rel === 'search.json')
-  if (quartoSearch && site.id === 'quarto') {
-    const raw = fs.readFileSync(quartoSearch.full, 'utf-8')
+  // 2. Quarto / Zensical search.json
+  const rootSearchJson = files.find((f) => f.rel === 'search.json')
+  if (rootSearchJson && site.id === 'quarto') {
+    const raw = fs.readFileSync(rootSearchJson.full, 'utf-8')
     const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
     const hasMixed = /katex|mermaid/i.test(raw)
     const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
     return {
       supported: true,
       engine: 'Quarto Fuse.js (search.json)',
-      indexBytes: quartoSearch.size,
+      indexBytes: rootSearchJson.size,
       indexFiles: 1,
       cjkStrategy: 'Fuse.js 客户端模糊子串匹配',
       cjkPhraseRecall: hasCjk ? 'full' : 'partial',
       mixedQueryRecall: hasMixed ? 'full' : 'partial',
       codeSymbolRecall: hasCode ? 'full' : 'partial',
       note: '按章节段落平铺导出 search.json，由客户端 Fuse.js 做子串模糊检索，天然不受中文分词词典限制'
+    }
+  }
+  if (rootSearchJson && site.id === 'zensical') {
+    const raw = fs.readFileSync(rootSearchJson.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Zensical 内置离线检索 (search.json)',
+      indexBytes: rootSearchJson.size,
+      indexFiles: 1,
+      cjkStrategy: 'Rust 构建期结构化分段导出 + 客户端 Worker 匹配',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'Zensical 取代旧版 MkDocs search_index.json，由 Rust 内核极速导出紧凑 search.json 供客户端即时检索'
     }
   }
 
