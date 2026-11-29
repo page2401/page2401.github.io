@@ -33,12 +33,42 @@ description: "从主仓 docs/*.md 母版派生适配新静态网站生成器子�
 
 ## 3. 派生接入新版本子模块的标准 4 步流程
 
-例如未来将图鉴中的 `hugo` 或 `docusaurus-v3` 升级为实测子模块：
+例如将图鉴中的候选生成器升级为实测子模块（当前已挂载 **34 座**跨语言独立子模块仓库，全景档案共 **36 款**）：
 
-1. **创建带版本号的独立仓库**：在 `page2401` 组织下创建公开仓库 `page2401/<ssg-version>`，补齐仓库 `Description` 与 `Website`（`https://page.2401.xyz/<ssg-version>/`）；`main` 分支仅存放纯工程源码、由 `docs/*.md` 派生适配的文档及 `.github/workflows/deploy-page.yml`（构建输出必须包含 `.nojekyll` 并推送到孤儿分支 `page`）。
+1. **创建带版本号的独立仓库**：在 `page2401` 组织下创建公开仓库 `page2401/<ssg-version>`，补齐仓库 `Description` 与 `Website`（`https://page.2401.xyz/<ssg-version>/`）；`main` 分支仅存放纯工程源码、由 `docs/*.md`（或 `.mdx` / `.qmd` / `.adoc` / `.typ`）派生适配的文档及 `.github/workflows/deploy-page.yml`（构建输出必须包含 `.nojekyll` 并推送到孤儿分支 `page`）。
 2. **启用子仓库 GitHub Pages**：将 `page2401/<ssg-version>` 的 GitHub Pages 发布源设为 `page` 分支 `/`，即可自动通过 `https://page.2401.xyz/<ssg-version>/` 同源访问。
 3. **挂载 Git Submodule**：在主仓库执行：
    ```bash
    git submodule add -b main https://github.com/page2401/<ssg-version>.git sites/<ssg-version>
    ```
-4. **注册到 `sites.config.json` 并维护 `docs/sites/<ssg-version>.json`**：在主仓库 `sites.config.json` 的 `sites` 数组追加该子模块目录、精确跟踪包名与 5 篇文档路径，并在 [`docs/sites/`](./sites/index.md) 维护同名 `<ssg-version>.json`（含 `websiteUrl`、`githubUrl`、`tags`、`libs` 及 `github` 节点，可执行 `npm run sync:github` 自动刷新 GitHub API 历年提交数据与 `<ssg-version>.md` 表格），推送主仓库 `main` 分支后工作台与活跃度矩阵即自动更新。
+4. **注册到 `sites.config.json` 并维护 `docs/sites/<ssg-version>.json`**：在主仓库 `sites.config.json` 的 `sites` 数组追加该子模块目录、`manifestType`（`npm` / `python` / `deno` / `ruby` / `binary`）、精确跟踪包名与 6 篇基准章节映射，并在 [`docs/sites/`](./sites/index.md) 维护同名 `<ssg-version>.json` 与 `<ssg-version>.md`，运行实测与同步脚本后推送即可生效。
+
+---
+
+## 4. 工程红线：100% 零外部 CDN 与零 Google Fonts（`strictZeroCdn`）
+
+在真实生产环境中，许多主流静态网站生成器默认向页面注入 `fonts.googleapis.com` / `fonts.gstatic.com`、`cdn.jsdelivr.net`、`unpkg.com`、`cdnjs.cloudflare.com` 甚至运行时 `api.github.com` 请求——这不仅在离线内网或部分跨境网络受限地区会导致**长达数秒的白屏阻塞（FOIT）乃至公式/图表彻底瘫痪**，还会引入第三方 CDN 版本漂移污染性能基准。
+
+因此，对比总站自身及全部 34 座实测子站强制执行 **`strictZeroCdn: true`** 铁律：**Headless Chromium 打开任意章节时，跨源外部 HTTP 请求数必须严格为 `0`**。实测总结出的高频框架默认外链陷阱与自描述解法如下：
+
+| 框架 / 主题 | 默认隐藏的外部请求源 | 零外链（`strictZeroCdn`）标准关闭或本地化方案 |
+| :--- | :--- | :--- |
+| **主站门户 (`page2401.github.io`)** | 网页端习惯引入 Google Fonts | 全站 CSS 统一采用系统级无衬线与等宽字体栈（`system-ui` / `"Noto Sans SC"` / `ui-monospace`），零外部字体请求 |
+| **`mkdocs-material` / `zensical`** | 默认拉取 Google Fonts (`Roboto` / `Inter`)；Zensical 默认 `.mermaid` 拉取 `unpkg.com` 且顶栏轮询 `api.github.com` | 显式声明 `font: false`（或 `[project.theme] font = false`）；自定义 `zensical-mermaid` 围栏挂载本地 `mermaid@12.3.0`；覆写 `partials/source.html` |
+| **`quarto` (Bootswatch 主题)** | `cosmo` 等内置主题在 Sass 编译期硬编码 `@import url("https://fonts.googleapis.com/...")` | 挂载自定义 SCSS 文件声明 `/*-- scss:defaults --*/ $web-font-path: false;` 并打包本地 KaTeX 资源 |
+| **`quartz` v4** | `Plugin.CustomOgImages` / 排版插件默认从 Google Fonts 拉取字体 | 在 `quartz.config.ts` 的 `theme` 中显式设置 `fontOrigin: "local"` |
+| **`antora` 默认 UI Bundle** | 官方 `ui-bundle.zip` 样式表内含 Google Fonts `Roboto` 引用 | 通过 `supplemental-ui/partials/head-styles.hbs` 剔除外链并注入本地 KaTeX + Mermaid 静态资产 |
+| **`jupyter-book-v2` (`@myst-theme/book`)** | 静态 HTML 壳层默认插入 `fonts.googleapis.com` (`Inter`) 与 CDN 数学样式 | 在构建后置脚本剥离 Google Fonts `<link>` 标签，统一回退本地系统字体栈与同源静态资产 |
+| **所有接入 KaTeX 的子站** | 若仅引入 CDN 版 `katex.min.css` 会触发 20+ 个跨域 `.woff2` 字体请求 | 统一由 Vite / Webpack 本地打包 `katex/dist/katex.min.css` 或将 `katex/dist/fonts/*.woff2` 拷入同源 `vendor/` |
+
+---
+
+## 5. 四维自动化实测与审计流水线（自描述基准）
+
+为杜绝主观印象打分，本仓库通过 `scripts/` 下的四套自动化脚本对每个实测子模块采集客观数据并回写至 `docs/sites/<id>.json`：
+
+1. **空缓存冷构建与产物解构（[`scripts/measure-benchmarks.mjs`](../scripts/measure-benchmarks.mjs)）**：清理框架构建缓存（`.astro`、`.next`、`.svelte-kit`、`.vocs`、`.docusaurus` 等）后计时执行完整生产构建，逐文件统计 HTML / JS / CSS / Wasm / Font 原始体积、Gzip 传输体积与正文页 `<script>` 标签数量。
+2. **真实无头浏览器渲染遥测（[`scripts/measure-render-benchmarks.py`](../scripts/measure-render-benchmarks.py)）**：启动 Playwright Headless Chromium 在同源 HTTP 服务下实测首屏 FCP、正文就绪耗时（`proseReadyMs`）、站内路由切换耗时（`navSwitchMs`）以及 `02-diagrams` 图表 SVG 挂载完成耗时（`diagramReadyMs`，直观暴露客户端异步绘图与 Vocs `ondine` 构建期 `0 B` JS 直出的差距）。
+3. **离线全文检索与中文（CJK）分词召回审计（[`scripts/measure-search-matrix.mjs`](../scripts/measure-search-matrix.mjs)）**：解析各框架产出的静态索引文件（Pagefind Wasm 分片、MiniSearch JSON、Lunr + `@node-rs/jieba` 预分词词元、dumi Unicode 转义异步分片、`myst.search.json` 等），实测英文词条与连续中文词组（如 `数学公式`）的真实离线召回能力。
+4. **GitHub 上游生命力追踪（[`scripts/fetch-github-activity.mjs`](../scripts/fetch-github-activity.mjs) + [`scripts/sync-github-tables.mjs`](../scripts/sync-github-tables.mjs)）**：通过 GitHub GraphQL API 采集 `2008–2026` 历年主分支提交数，自动同步至各站点 `.json` 与 `.md` 档案表格，用真实工程活跃度识别长青引擎与实质停更（EOL）项目。
+

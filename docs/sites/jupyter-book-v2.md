@@ -69,4 +69,8 @@ description: "实测子模块 sites/jupyter-book-v2：彻底脱离 Python Sphinx
 
 1. **从 Python Docutils 到 TypeScript MyST AST 的彻底重写**：Jupyter Book v2 不再把 Markdown 翻译成 reStructuredText / Docutils 节点喂给 Sphinx，而是用 TypeScript 原生实现了统一的 **MyST Specification AST**，单一 `myst.yml` 即可取代 v1 分裂的 `_config.yml` + `_toc.yml`。
 2. **现代交互式学术阅读体验（Hover Cross-Reference Popovers）**：每个章节、公式（`#eq-...`）、图表与代码清单均编译为结构化 JSON 数据载荷（`.json`），读者将鼠标悬停在交叉引用链接上即可直接弹出公式或段落浮窗预览，无需跳离当前阅读上下文。
-3. **纯静态导出（`--html`）的体积与路径代价**：由于前端采用 React / Remix 架构水合整站主题，执行 `jupyter-book build --html` 纯静态导出时需显式注入 `BASE_URL=/jupyter-book-v2`，且整站 JS 载荷显著大于传统静态模板派系。
+3. **实测发现：纯静态导出（`--html`）的三处路由与零外链细节**：
+   - **自动剥离文件名数字排序前缀**：`mystmd` 在生成路由 Slug 时会强制抹除文件名前导序号（例如物理文件 `01-annotations.md` 输出路由固定为 `/annotations/` 而非 `/01-annotations/`），跨框架基准评测与反向代理映射时必须留意；
+   - **检索索引命名与体积特征**：构建期产出的离线全文索引文件名为点号分隔的 `myst.search.json`（而非早期文档提及的连字符 `myst-search.json`），且因整站携带 React / Remix 与科学计算交互组件，JS 原始体积达 `23.6 MB`（Gzip `7.09 MB`）；
+   - **主题默认外链字体清理**：`@myst-theme/book` 静态模板默认内嵌 `fonts.googleapis.com`（`Inter`）样式表链接，遵循 `strictZeroCdn` 发布时须在构建后置脚本剥离外链字体标签以确保全区域离线秒开。
+

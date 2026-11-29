@@ -88,11 +88,13 @@ pip install -r requirements.txt && sphinx-build -b dirhtml . _build/dirhtml
 bundle install && bundle exec jekyll build
 ```
 
-## 5. 四大底层高亮引擎能力对照小结
+## 5. 五大底层高亮与交互沙盒引擎能力对照小结
 
-| 高亮引擎代表 | 典型采用框架 | 构建期零运行时 JS | 原生行号 / 行高亮 | 保留词法着色的 Diff |
+| 高亮 / 沙盒引擎代表 | 典型采用框架 | 构建期零运行时 JS | 原生行号 / 行高亮 | 保留词法着色的 Diff / 特色能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Shiki / Expressive Code** | VitePress、Starlight、Fumadocs、Nextra、Rspress、Nuxt、Quartz | ✅ 纯静态内联样式 | ✅ `{1,3-5}` / `[!code highlight]` | ✅ `// [!code ++]` |
+| **Shiki / Expressive Code / Twoslash** | VitePress、Starlight、Fumadocs、Nextra、Rspress、**Vocs**、**SveltePress**、Jupyter Book v2 | ✅ 纯静态内联样式 | ✅ `{1,3-5}` / `[!code hl]` / `[svp! hl]` | ✅ `// [!code ++]`；Vocs 内置 `@vocs/twoslash-rust` 静态类型悬浮推导 |
+| **交互式组件沙盒 (Live Code)** | **dumi** (React/Umi)、**SveltePress** (`svelte live`) | ⚡ 按需水合交互岛 | ✅ 内置源码展开面板 | ⚡ dumi 默认将 `tsx` 编译为实时组件（纯静态展示反而须加 `\| pure`）；SveltePress 直接运行 `$state` |
 | **Prism.js** | Docusaurus、VuePress、Eleventy (plugin)、Gatsby | ✅ 静态 Token 类名 | ✅ `{1,3-5}` / 魔法注释 | ⚠️ 需配 diff-highlight 插件 |
-| **Pygments / Rouge** | MkDocs Material、Sphinx、Pelican、Jekyll | ✅ Python/Ruby 编译直出 | ✅ `hl_lines` / `emphasize-lines` | ⚠️ 仅标准 `diff` 块红绿 |
-| **Chroma / Giallo / hljs** | Hugo (Go Chroma)、Zola (Rust Giallo)、mdBook (hljs) | ✅ (mdBook 为客户端 hljs) | ✅ Hugo/Zola 原生 `hl_lines` | ⚠️ 仅标准 `diff` 块红绿 |
+| **Pygments / Rouge / Skylighting** | MkDocs Material、**Zensical**、Sphinx、Jupyter Book v1、Pelican、Jekyll、**Quarto** | ✅ 编译期静态直出 | ✅ `hl_lines` / `emphasize-lines` | ⚠️ 仅标准 `diff` 块红绿 |
+| **Chroma / Giallo / Syntect / hljs** | Hugo (Chroma)、Zola (Giallo)、**Shiroa** (Typst `syntect` + `zebraw`)、**Antora** / mdBook (hljs) | ✅ (mdBook/Antora 为 hljs) | ✅ `zebraw` `hl: (3, 7)` / Antora `<1>` 气泡 | ✅ Shiroa `@preview/zebraw` 纯 Typst 保留词法着色 Diff；Antora 原生 `<1>` 行尾气泡注解 |
+

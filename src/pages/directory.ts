@@ -287,7 +287,7 @@ function renderWizardInnerHtml(): string {
     </div>
 
     <div class="wizard-results-head">
-      <span class="mono" style="font-size:0.78rem;color:var(--text-secondary);">基于 26 份独立 JSON 档案与实测 <code>benchmark</code> 数据实时打分推荐（自动排除 EOL 停更框架）：</span>
+      <span class="mono" style="font-size:0.78rem;color:var(--text-secondary);">基于 ${dataset.landscapeRows.length} 份独立 JSON 档案与实测 <code>benchmark</code> 数据实时打分推荐（自动排除 EOL 停更框架）：</span>
       ${
         mountedTop.length >= 2
           ? `<a class="hero-cta primary" style="padding:0.38rem 0.85rem;font-size:0.78rem;" id="wiz-compare-top2-link" href="${comparePairHref}">⚡ 一键将 Top 1 (${escapeHtml(mountedTop[0].row.name)}) ↔ Top 2 (${escapeHtml(mountedTop[1].row.name)}) 送入分屏对比 →</a>`

@@ -592,9 +592,9 @@ function renderObservatoryPanelHtml(): string {
       </article>
       <article class="dialect-card">
         <div>
-          <span class="dialect-layer-tag mono">Layer 3B · remark + MDX 派</span>
-          <h3 class="dialect-name">指令方括号容器 + JSX</h3>
-          <p class="dialect-desc">代表：<strong>Astro Starlight / Docusaurus / Fumadocs / Nextra</strong>。遵循 <code>remark-directive</code> 或 JSX <code>&lt;Callout&gt;</code>；MDX 严格拒绝裸 <code>{var}</code>。</p>
+          <span class="dialect-layer-tag mono">Layer 3B · remark + MDX / Svelte 5</span>
+          <h3 class="dialect-name">指令方括号 + JSX / Svelte Runes</h3>
+          <p class="dialect-desc">代表：<strong>Starlight / Docusaurus / Vocs / SveltePress</strong>。遵循 <code>:::caution[标题]</code>；MDX 与 Svelte 5 均将裸 <code>{...}</code> 视为表达式（KaTeX 注释需转义）。</p>
         </div>
         <pre class="dialect-snippet mono">:::caution[升级注意]
 &lt;Callout type="warn"&gt;请先备份配置。&lt;/Callout&gt;</pre>
@@ -602,8 +602,8 @@ function renderObservatoryPanelHtml(): string {
       <article class="dialect-card">
         <div>
           <span class="dialect-layer-tag mono">Layer 4 · 缩进与模板组件派</span>
-          <h3 class="dialect-name">MkDocs / Hugo / Zola 0.23</h3>
-          <p class="dialect-desc">MkDocs 用 <code>!!!</code> 加 4 空格缩进；Hugo 用 Go Shortcode；Zola 0.23 Tera v2 改用卫生组件 <code>{% &lt;callout&gt; %}</code>。</p>
+          <h3 class="dialect-name">MkDocs / Zensical / Hugo / Zola</h3>
+          <p class="dialect-desc">MkDocs 与 Rust 继任者 <strong>Zensical</strong> 用 <code>!!!</code> 缩进（Zensical 兼通 GFM Alert）；Hugo 用 Shortcode；Zola 0.23 用 <code>{% &lt;callout&gt; %}</code>。</p>
         </div>
         <pre class="dialect-snippet mono">!!! warning "升级注意"
 {{&lt; callout type="warning" &gt;}}
@@ -611,13 +611,13 @@ function renderObservatoryPanelHtml(): string {
       </article>
       <article class="dialect-card">
         <div>
-          <span class="dialect-layer-tag mono">Layer 5 · MDC / 双链 / MyST / AsciiDoc</span>
-          <h3 class="dialect-name">Nuxt / Quartz / Sphinx / Antora</h3>
-          <p class="dialect-desc">Nuxt 独创双冒号 <code>::callout</code>；Quartz 原生兼容 <code>[[双链]]</code>；Sphinx 采用 <code>\`\`\`{warning}</code> MyST；Antora 彻底转向 <code>*.adoc</code>。</p>
+          <span class="dialect-layer-tag mono">Layer 5 · 学术出版与非 MD 异构派</span>
+          <h3 class="dialect-name">Quarto / MyST / Antora / Typst</h3>
+          <p class="dialect-desc">Quarto 用 Pandoc <code>.qmd</code>；Sphinx/JB 用 MyST；<strong>Antora</strong> 转向 <code>*.adoc</code>；<strong>Shiroa</strong> 采用纯函数 <code>*.typ</code>（零反斜杠矢量公式）。</p>
         </div>
-        <pre class="dialect-snippet mono">::callout{type="warning"}
-[[01-order-and-url|嵌套子页]]
-\`\`\`{warning} 升级注意</pre>
+        <pre class="dialect-snippet mono">:::{.callout-warning title="升级注意"}
+[WARNING] / \`\`\`{warning} 升级注意
+#callout(kind: "warning")[请先备份配置。]</pre>
       </article>
     </div>
   `

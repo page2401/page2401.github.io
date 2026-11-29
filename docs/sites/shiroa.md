@@ -64,8 +64,9 @@ description: "实测子模块 sites/shiroa：基于 Rust 新一代排版引擎 T
 | `2026` | 22 | 745 | **767** | `█████████░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
-## 3. 核心差异化特色与选型边界
+## 3. 核心差异化特色与实测工程发现（自描述）
 
-1. **彻底告别 LaTeX 反斜杠地狱的数学排版**：在 Markdown 各派系还在为 `\\` 被解析器吞噬而打补丁时，Typst 语言层原生设计了人类可读的数学语法（如 `integral_(-infinity)^(+infinity)`、`mat(delim: "[")`、`<eq-id>` 与 `@eq-id` 引用），并在 Rust 编译期直接排版为内联矢量图形，客户端零数学 JS 开销。
-2. **用轻量纯函数 `#let` 取代碎片化指令扩展**：无需等待框架内置 `:::`、`!!!` 或 MDX 插件，在 `templates/` 中用十几行 Typst 函数即可自行定义 `#callout`、`#code-window` 与 `#code-tabs`，具备完备的编译期参数校验。
-3. **非 Markdown 语法迁移门槛**：与 `antora`（AsciiDoc）一样属于彻底跳出 Markdown 体系的异构方案（一级标题写作 `=`、链接写作 `#link(...)`、强调写作 `*粗体*` / `_斜体_`），适合科研讲义、数学密集型手册及追求 PDF/网页同源的团队。
+1. **彻底告别 LaTeX 反斜杠地狱，并以 `--mode static-html` 创下极低首屏传输记录（`67.6 KB` / `5` 请求 / `168 ms` FCP）**：在 Markdown 各派系还在为多行公式换行符 `\\` 被解析器吞噬或花括号 `{}` 触发模板报错而打补丁时，Typst 语言层原生设计了零反斜杠数学语法（如 `integral_(-infinity)^(+infinity)`、`mat(delim: "[")`、`<eq-id>` 与 `@eq-id` 引用）。在 `--mode static-html` 模式下，正文散文编译为语义化原生 HTML，复杂公式在 Rust 编译期直接输出为深浅双色自适应的内联矢量 `<svg>`（客户端数学 JS 与 Webfont 请求严格为 `0`），配合仅在 `02-diagrams.html` 按需挂载的本地 `mermaid@12.3.0`，单页 Gzip 总传输仅 `67.6 KB`。
+2. **实测发现一：用十几行 `#let` 纯函数 + `@preview/zebraw:0.6.1` 终结插件碎片化**：无需安装任何 Node.js 插件，直接在 `templates/` 中用强类型 Typst 函数即可定义 `#callout`、`#details-box`（底层调用 Typst 0.15 `html.elem("details")`）与多语言纯 CSS `#code-tabs`；搭配内置 Rust `syntect` 词法器与纯 Typst 包 `@preview/zebraw:0.6.1`，编译期直出带文件名顶栏、`hl: (3, 7, 8, 9)` 行聚焦及保留语法着色的行级 Diff。
+3. **实测发现二：无头 Linux CI 容器编译矢量公式帧的系统字体契约**：由于 Typst 将块级数学公式渲染为精确度量的内联 `<svg>`（`html.frame`），若公式中包含中文注释或特殊数学符号，构建宿主必须预装完备的开源中文字体（如 Ubuntu `fonts-noto-cjk`）与内置数学字体，否则编译期度量阶段会出现字形缺失回退；同时既有 `.md` 迁入需完整改写为 `*.typ` 语法（`=` 标题、`*粗体*`、`#link`）。
+

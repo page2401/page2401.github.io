@@ -67,8 +67,12 @@ description: "实测子模块 sites/zensical：Material for MkDocs 原班团队�
 | `2026` | 526 | 89 | **615** | `███████░░░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
-## 3. 核心差异化特色与 `MkDocs Material` -> `Zensical` 跨代跃迁
+## 3. 核心差异化特色与实测工程发现（自描述）
 
-1. **用类型安全的 `zensical.toml` 终结 `!!python/name:` 顽疾**：在传统 `mkdocs.yml` 中，接入 Mermaid 自定义围栏必须书写 `format: !!python/name:pymdownx.superfences.fence_code_format` 这类非标准 Python 对象反序列化标签（导致常规 YAML 解析器报错且存在安全隐患）；Zensical 改用纯正 TOML 字符串声明，彻底实现了配置数据化。
-2. **Rust 引擎驱动的亚秒级构建与全新 `search.json` 架构**：摆脱了传统 MkDocs 插件链繁重的串行 I/O 开销，6 章基准站点空缓存冷构建从秒级压缩至亚秒级，并直接输出紧凑的根级 `search.json` 索引。
-3. **零迁移阵痛继承 `!!!` 与 `===` 内容资产**：既有 `docs/*.md` 中的 `!!! warning` 缩进提示框、`???` 折叠块、`hl_lines="3 7-9"` 行高亮与 `=== "Tab"` 代码组无需重写正文即可平滑迁入（同样需在 `[project.theme]` 中显式设置 `font = false` 以关闭默认 Google Fonts 外链）。
+1. **用类型安全的 `zensical.toml` 终结 `!!python/name:` 顽疾，并以 Rust 内核实现亚秒级冷构建（`718 ms`）**：在传统 `mkdocs.yml` 中，接入自定义围栏必须书写 `format: !!python/name:pymdownx.superfences.fence_code_format` 这类非标准 Python 对象反序列化标签（导致常规 YAML 解析器报错且存在安全隐患）；Zensical 改用纯正 TOML 字符串声明，并将路由发现、MiniJinja 渲染、断链检查与根级 `site/search.json` 索引构建全部下沉至 Rust 原生扩展。
+2. **实测发现一：开启 `pymdownx.quotes.callouts = true` 后原生打通母版 GFM Alerts**：在姊妹站 `mkdocs-material@9.8.2` 默认配置下，只认 `!!! note` + 4 空格缩进而会将母版未改动的 `> [!NOTE]` / `> [!CAUTION]` 退化为普通引用块；而在 Zensical 中不仅 100% 零阵痛继承既有 `!!!`、`???`、`hl_lines` 与 `=== "Tab"` 内容资产，只需启用内置 `pymdownx.quotes.callouts = true` 即可零第三方插件原生渲染全五类 GitHub 引用警报。
+3. **实测发现二：达成 100% 零外部 CDN 与零 Google Fonts（`strictZeroCdn`）的三处必配开关**：
+   - **阻断 Google Fonts**：默认主题会自动注入 `fonts.googleapis.com`（拉取 `Inter` 与 `JetBrains Mono`），必须在 `[project.theme]` 显式设置 `font = false`；
+   - **绕开内置 Mermaid 的 `unpkg.com` 硬编码与闭合 Shadow DOM**：`zensical-ui` 的客户端 `bundle.js` 检测到默认 `.mermaid` 容器时，会主动请求 `https://unpkg.com/mermaid@12/...` 并渲染进外部样式无法穿透的 closed Shadow DOM；离线同源部署时须在 `superfences` 中将自定义围栏输出类名改为 `zensical-mermaid`，由本地托管的 `mermaid@12.3.0` 在 Light DOM 接管并订阅 `document$` 即时导航重绘；
+   - **静默页头 GitHub API 运行时轮询**：配置 `repo_url` 后，默认顶栏会通过 `data-md-component="source"` 在读者浏览器端向 `api.github.com` 发起实时仓库统计请求，需通过 `overrides/partials/source.html` 覆写为纯静态仓库链接。
+

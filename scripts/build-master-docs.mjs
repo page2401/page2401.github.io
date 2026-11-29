@@ -41,7 +41,7 @@ function parseFrontmatter(raw) {
 
 function preprocessMath(md) {
   const codeBlocks = []
-  let out = md.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => {
+  let out = md.replace(/(`{3,})[\s\S]*?\1|(`+)[^`\n]+?\2/g, (m) => {
     codeBlocks.push(m)
     return `@@MASTER_CODE_${codeBlocks.length - 1}@@`
   })

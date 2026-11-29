@@ -75,4 +75,5 @@ description: "实测子模块 sites/antora：彻底跳出 Markdown 方言碎片�
 
 1. **彻底终结 Markdown 方言碎片化**：AsciiDoc 在语言规范层原生内置五类警示块（`[NOTE]` / `[TIP]` / `[IMPORTANT]` / `[WARNING]` / `[CAUTION]`）、`[%collapsible]` 折叠块、`<1>` 代码行号气泡标注、跨行合并表格与 `include::` 文件片段复用，零三方补丁冲突。
 2. **严格的四层多仓库工程拓扑**：强制采用 `antora-playbook.yml` + `antora.yml` + `modules/ROOT/pages/*.adoc` + `nav.adoc` 架构，搭配 `xref:04-directory/nested/01-order-and-url.adoc[]` 强语义交叉引用，专为跨十余个 Git 仓库、多版本并行的企业文档而生。
-3. **非 Markdown 语法迁移门槛**：既有 `.md` 知识库迁入时须将标题（`=` 替代 `#`）、链接（`link:url[text]`）、代码块（`[source,ts]` + `----`）全部改写为 `.adoc` 语法（可通过本站 `/converter/` 方言互转工具预览转换效果）。
+3. **实测工程细节（`@node-rs/jieba` 构建期预分词与 UI Bundle 零外链改造）**：① 启用 `@antora/lunr-extension` 并配置 `languages: [en, zh]` + `@node-rs/jieba` 后，中文词条会在构建期直接预切分为离散词元（如 `["数学公式"`）写入 `search-index.js`，无需向浏览器下发沉重的中文分词词典即可实现精准 CJK 离线召回；② 官方默认 `ui-bundle.zip` 内含 Google Fonts（`Roboto`）外链引用，遵循 `strictZeroCdn` 部署时需通过 `supplemental-ui` 覆写 `head-styles.hbs` 与本地 KaTeX / Mermaid 静态资源；③ 既有 `.md` 迁入须完整重写为 `.adoc` 语法。
+

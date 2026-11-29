@@ -5,7 +5,7 @@ description: "标准 GFM 母版：使用 $...$ 与 $$...$$ 测试行内基线对
 
 # 03. 数学公式排版（母版 LaTeX Math 基准）
 
-本母版采用当今主流平台（含 GitHub 原生 Markdown 渲染器）通用的 `$...$` 行内定界符与 `$$...$$` 块级定界符。所有 7 个子模块的公式算例均严格派生自本母版，用于直观对比 **MathJax 3 构建期矢量 SVG**、**KaTeX 构建期 HTML + Webfont** 与 **Docsify 客户端实时渲染** 的排版细节差异。
+本母版采用当今主流平台（含 GitHub 原生 Markdown 渲染器）通用的 `$...$` 行内定界符与 `$$...$$` 块级定界符。全部 34 座实测子模块的公式算例均严格派生自本母版，用于直观对比 **MathJax 3 构建期矢量 SVG**、**KaTeX 构建期 HTML + 本地 `.woff2` 字体**（含 Vocs/Rspress/Fumadocs 绕开内置 `rehypeShiki` 抢占、SveltePress 转义 `<annotation>` 花括号防 Svelte 5 模板报错）、**Docsify 客户端实时渲染** 以及 **Shiroa（Typst）零反斜杠编译期双色 SVG** 的真实表现。
 
 ## 1. 行内公式与中英文混排基线对齐
 

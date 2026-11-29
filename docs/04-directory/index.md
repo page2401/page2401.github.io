@@ -13,6 +13,9 @@ description: "标准 GFM 母版多级目录结构：检验派生至不同框架�
    - 派生至 **VitePress v2**：保留 `docs/` 但需将静态资源迁入 `docs/public/`，若启用 `rewrites` 抹除 `01-` 前缀则会破坏离线 `.md` 相对链接；
    - 派生至 **VuePress (v1 / v2)**：必须将目录入口 `index.md` 改名为 `README.md`，链接后缀改为 `.html`；
    - 派生至 **Astro Starlight**：整体深迁入 3 层前置目录 `src/content/docs/`，去掉 `01-` 文件名前缀改由 Frontmatter `order` 排序（导致物理文件树字母乱序，且 `autogenerate` 直接暴露英文目录名 `nested`）；
+   - 派生至 **SveltePress (SvelteKit 3)**：彻底废除 `svelte.config.js` 内聚至 `vite.config.ts`，但每篇文档强制独占一个子目录并命名为 `src/routes/<slug>/+page.md`；
+   - 派生至 **Jupyter Book v2 (`mystmd`) / Zensical / Vocs**：`mystmd` 单一 `myst.yml` 会强制抹除文件名前导数字序号（`01-annotations.md` 映射为 `/annotations/`）；Zensical 以纯正 `zensical.toml` 取代 `mkdocs.yml`；Vocs 迁入 `src/pages/*.mdx` 并自动导出平行 `.md` 与 `llms.txt`；
+   - 派生至 **Antora / Shiroa (异构契约派)**：Antora 强制采用 `modules/ROOT/pages/*.adoc` + `nav.adoc` 四层企业拓扑；Shiroa 由根级 `book.typ` 编程式挂载 `*.typ` 章节，天然隔离根 `README.md`；
    - 派生至 **Docsify (v4 / v5)**：需额外创建 `_sidebar.md` 索引文件并强绑定 `.nojekyll`。
 
 ## 母版嵌套子文档入口

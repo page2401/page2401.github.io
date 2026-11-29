@@ -63,8 +63,11 @@ description: "实测子模块 sites/sveltepress：基于 Svelte 5 Runes + Svelte
 | `2026` | 531 | 1,673 | **2,204** | `████████████████` |
 <!-- GITHUB_API_TABLE_END -->
 
-## 3. 核心差异化特色与三大前端框架（Vue / React / Svelte）文档流派对照
+## 3. 核心差异化特色与实测工程发现（自描述）
 
-1. **Markdown 即 Svelte 5 组件（Runes 原生内嵌）**：与 VitePress 将 `.md` 编译为 Vue SFC、Docusaurus 将 `.mdx` 编译为 React JSX 并列，SveltePress 将每篇 `+page.md` 直接编译为无虚拟 DOM 开销的 Svelte 5 组件，支持直接在文档 `<script>` 块中声明 `let count = $state(0)` 响应式状态。
-2. **SvelteKit `+page.md` 独占目录路由约定**：由于完全复用 SvelteKit 文件系统路由器，任何单篇文档都不能写成平铺的 `01-annotations.md`，而必须建立文件夹 `src/routes/01-annotations/+page.md`——虽然带来了与服务端 Hooks / API 路由打通的全栈能力，但也显著增加了纯散文仓库的目录层级深度。
-3. **花括号 `{ }` 模板插值边界**：与 MDX 类似，正文中裸露的 `{` 在非代码块区域会被 Svelte 编译器视为表达式插值（特别是 LaTeX 公式若不在 AST 阶段妥善转义花括号，极易触发 Svelte 编译报错）。
+1. **Markdown 即 Svelte 5 组件（补齐 Vue / React / Svelte 三大前端框架拼图）**：与 VitePress 将 `.md` 编译为 Vue SFC、Docusaurus 将 `.mdx` 编译为 React JSX 并列，SveltePress 将每篇 `+page.md` 直接编译为无虚拟 DOM 开销的 Svelte 5 组件，原生支持 ```` ```svelte live ```` 交互式响应式沙盒（直接在代码块中运行 `let count = $state(0)`）以及 `[svp! hl]` / `[svp! ++]` 专属代码行指令。
+2. **实测发现一：SvelteKit 3 彻底废除 `svelte.config.js` 的单文件配置契约（`assertNoSvelteConfigFile`）**：升级至 `@sveltejs/kit@3.4.1` + `@sveltepress/vite@1.10.0` 后，框架在启动期显式执行 `assertNoSvelteConfigFile`（若项目根目录残留传统 `svelte.config.js` 会直接抛出致命错误）并移除了旧版嵌套 `kit` 命名空间；所有 `paths.base`、`@sveltejs/adapter-static` 与预渲染开关均须扁平收敛至单一 `vite.config.ts` 的 `sveltepress({ svelteKitOptions })` 中，同时严格遵循 SvelteKit 每篇文档独占子目录 `src/routes/<slug>/+page.md` 的文件系统路由约定。
+3. **实测发现二：KaTeX `<annotation>` 原始花括号与行内反引号 `${` 触发 Svelte 5 模板编译报错**：由于 `+page.md` 经 Unified（Remark/Rehype）转成 HTML 后仍会被送入 Svelte 5 编译器做组件编译，实测暴露出两处隐蔽边界：
+   - `rehype-katex` 在 MathML `<annotation encoding="application/x-tex">` 节点中保留了原始 LaTeX 源码（如 `e^{i\pi}`、`\mathcal{O}`），其中的 `{...}` 会被 Svelte 5 当作 JavaScript 表达式求值而直接报语法错误；需挂载后置 HAST 插件 `rehypeSvelteSafeHtml` 将 `.katex` 子树内的 `{` / `}` 统一转义为 `&#123;` / `&#125;` 方可实现母版公式零改动直通。
+   - `@sveltepress/vite` 在编译行内反引号代码时会包裹为 Svelte 模板字面量 `` <code>{`...`}</code> ``，若反引号内出现未转义的 `${` 同样会触发插值解析，需在 AST 层一并防护。
+

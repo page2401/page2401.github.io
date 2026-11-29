@@ -60,8 +60,11 @@ description: "实测子模块 sites/vocs：wevm 团队出品的 Agent-First 极�
 | `2026` | 221 | 476 | **697** | `█████████████░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
-## 3. 核心差异化特色与选型边界
+## 3. 核心差异化特色与实测工程发现（自描述）
 
-1. **在 React 19 生态跳出 Next.js 重型锁定的清新路线（Vite 8 + Waku RSC）**：对比 `fumadocs` 与 `nextra` 强绑定整套 Next.js App Router 编译管线，Vocs v2 选用了极简的 **Waku** 作为 React Server Components 底座并直连 Vite 8 Rolldown，兼具 RSC 能力与轻快构建体验。
-2. **一等公民级 AI Agent 友好设计（`llms.txt` + `.md` 镜像）**：无需外挂脚本，开箱原生面向大模型爬虫与编码 Agent 生成标准化的 `/llms.txt`、`/llms-full.txt` 与纯 Markdown 页面镜像，成为开源界对标商业平台 Mintlify 的标杆特性。
-3. **Rust 加速的静态类型推导（`@vocs/twoslash-rust`）与克制美学**：高信噪比黑白极简排版深受底层 SDK 与工具链开发者喜爱，非常适合 API / CLI / TypeScript 库文档。
+1. **在 React 19 生态跳出 Next.js 重型锁定的清新路线（Vite 8 + Waku RSC）**：对比 `fumadocs` 与 `nextra` 强绑定整套 Next.js App Router 编译管线，Vocs v2 选用了极简的 **Waku (`1.0.0-rc.5`)** 作为 React Server Components 底座并直连 Vite 8 Rolldown，兼具 RSC 编译期组件下沉能力与克制的极简工程美学（内置 `@vocs/twoslash-rust` 静态类型推导）。
+2. **实测发现一：内置 `ondine@0.0.3`（Rust Wasm）构建期直出 Mermaid SVG，客户端图表 JS 严格为 `0 B`**：绝大多数 SSG 必须在浏览器端加载约 `1.5 MB`（未压缩超 `5 MB`）的 `mermaid.min.js` 才能异步绘图；而 `vocs@2.14.1` 默认集成 wevm 自研的 `ondine`，在构建期直接将一字未改的 ```` ```mermaid ```` 围栏编译为绑定 `--ondine-bg` / `--ondine-fg` CSS 变量的内联 `<svg class="ondine">`。实测图表就绪耗时与正文首屏完全重合（`diagramReadyMs == proseReadyMs == 506 ms`），且导出 `/llms-full.txt` 时自动还原为原始 Mermaid 代码块。
+3. **实测发现二：内置 `rehypeShiki` 优先级抢占数学围栏，以及 AI Agent 双生语料导出细节**：
+   - **公式 AST 抢占机制**：Vocs 内置的 `rehypeShiki`（设置了 `fallbackLanguage: 'plaintext'`）固定排在用户 `markdown.rehypePlugins` 之前执行——若直接挂载 `remark-math` + `rehype-katex`，块级 `$$...$$` 生成的 `<pre><code class="language-math math-display">` 会被 Shiki 当作普通文本代码块提前消费而导致公式渲染失效；必须在 `remarkMath` 之后追加轻量 Remark AST 转换预先标记为 `<div class="math math-display">` 方可绕过抢占。
+   - **一等公民 `llms.txt` 与子路径静态落盘**：开启 `renderStrategy: 'full-static'` 后，构建期零配置原生生成 `/llms.txt`、`/llms-full.txt`、`markdown-manifest.json`（含 SHA-256 摘要）及每页平行 `.md` 镜像；唯在配置非根路径 `basePath: '/vocs'` 时，Waku 静态预渲染器会将根路由落盘至父级路径，需在 `postbuild.mjs` 中对齐回 `dist/public/index.html`。
+

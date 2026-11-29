@@ -66,4 +66,5 @@ description: "实测子模块 sites/quarto：Posit 出品的 Pandoc AST 科研�
 
 1. **超越普通 Markdown 的 Pandoc 统一语法（`.qmd`）**：原生统一了 `:::{.callout-warning collapse="true"}` 折叠提示框、`:::{.panel-tabset}` 多语言代码标签组、`$$...$$ {#eq-id}` 公式编号与 `@eq-id` 跨章节学术引用。
 2. **一份源码横跨网页、PDF 与学术期刊**：依托内置 Haskell Pandoc 与 Typst / LaTeX 管线，无需重写语法即可将同一套 `.qmd` 编译为静态网站、PDF 论文与 Word 报告。
-3. **单目录自包含发行包但体积较重**：内置 Deno 运行时、Pandoc 二进制与 Bootstrap 5 主题，虽免去了 `node_modules` 依赖地狱，但构建期 Sass 编译与默认运行时资源开销高于 Go / Rust 纯粹派生成器。
+3. **单目录自包含发行包与 Bootswatch 默认外链字体陷阱**：内置 Deno 运行时、Pandoc 二进制与 Bootstrap 5 主题虽免去了 `node_modules` 依赖地狱，但需注意两点实测细节：① Quarto 内置的 `cosmo` 等 Bootswatch 主题在 Sass 编译期默认向 CSS 注入 `fonts.googleapis.com`（`Source Sans Pro`），离线或区域无障碍部署时必须挂载自定义 SCSS 覆写 `$web-font-path: false` 并声明 `html-math-method: katex` 本地资源路径；② 页面默认注入 20 余个 Bootstrap / Quarto 交互脚本，静态体积重于 Go / Rust 纯粹派生成器。
+

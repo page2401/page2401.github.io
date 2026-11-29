@@ -25,16 +25,17 @@
 - **打包构建**：`vite@8.3.8`（底层基于 Rolldown，生产编译耗时约 `0.3s`）
 - **前端实现**：**原生 TypeScript + Vanilla CSS**（CSS 变量驱动深浅色主题，并通过同源 `<iframe>` 联动母版预览与各子站主题切换）
 - **母版参考渲染器**：Node.js 构建脚本 [`scripts/build-master-docs.mjs`](./scripts/build-master-docs.mjs)（基于 `marked@18.2.1` + `katex@0.19.1` + `mermaid@12.3.0` 将 `docs/*.md` 与 `docs/sites/*.json` 输出至 `dist/master/`）
-- **独立站点 JSON 与性能基准同步**：[`scripts/fetch-github-activity.mjs`](./scripts/fetch-github-activity.mjs) + [`scripts/measure-benchmarks.mjs`](./scripts/measure-benchmarks.mjs) + [`scripts/sync-github-tables.mjs`](./scripts/sync-github-tables.mjs)（`npm run sync:github` 刷新 `github` API 历年提交节点；`npm run sync:benchmarks` 空缓存实测全部子站冷构建耗时与产物体积并写入 `benchmark` 节点）
-- **构建期数据抽取**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动扫描母版 `docs/` 与各子模块 `sites/*` 的物理目录树、解析多语言锁定版本清单并提取真实 `*.md` 原文
-- **本地同源联调**：基于 `node:http` 的零依赖服务 [`scripts/preview-all.mjs`](./scripts/preview-all.mjs)，单端口模拟 `/`、`/directory/`、`/workbench/`、`/observatory/`、`/architecture/`、`/master/` 与全部子路径挂载
+- **独立站点 JSON 与四维自动化基准同步**：[`scripts/fetch-github-activity.mjs`](./scripts/fetch-github-activity.mjs) + [`scripts/measure-benchmarks.mjs`](./scripts/measure-benchmarks.mjs) + [`scripts/measure-render-benchmarks.py`](./scripts/measure-render-benchmarks.py) + [`scripts/measure-search-matrix.mjs`](./scripts/measure-search-matrix.mjs) + [`scripts/sync-github-tables.mjs`](./scripts/sync-github-tables.mjs)（涵盖 `2008–2026` GitHub 历年提交、空缓存冷构建、Playwright 无头浏览器首屏/切页/图表渲染遥测，以及中英文离线检索召回审计）
+- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 34 座实测子站彻底剔除 `fonts.googleapis.com` / `jsdelivr` / `unpkg` 等跨源请求，确保离线内网与跨境受限地区无阻塞秒开（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
+- **构建期数据抽取**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动扫描母版 `docs/` 与各子模块 `sites/*` 的物理目录树、解析五大类多语言锁定版本清单并生成按需分片源码对比包
+- **本地同源联调**：基于 `node:http` 的零依赖服务 [`scripts/preview-all.mjs`](./scripts/preview-all.mjs)，单端口模拟 `/`、`/directory/`、`/workbench/`、`/observatory/`、`/architecture/`、`/converter/`、`/master/` 与全部子路径挂载
 - **分支与自动部署**：`main` 分支仅保留纯源代码与母版 `docs/*.md`；GitHub Actions 构建后将静态产物与 `CNAME` 强制推送至孤儿分支 `page`
 
 ---
 
-## 由母版派生的 25 个跨语言独立版本子模块（全景图谱共收录 26 款）
+## 由母版派生的 34 个跨语言独立版本子模块（全景图谱共收录 36 款）
 
-统一命名约定：每个子模块标识 `<id>` 同时对应本地子模块目录 `sites/<id>`、独立元数据 [`docs/sites/<id>.json`](./docs/sites/index.md)、独立仓库 `page2401/<id>` 以及线上访问路径 `https://page.2401.xyz/<id>/`（各自独立拥有 `main` 源码分支与 `page` 产物分支）。另有已转为闭源云端 SaaS 的 `gitbook` 保留在 `docs/sites/gitbook.json` 作为历史对照档案。
+统一命名约定：每个子模块标识 `<id>` 同时对应本地子模块目录 `sites/<id>`、独立元数据 [`docs/sites/<id>.json`](./docs/sites/index.md)、独立仓库 `page2401/<id>` 以及线上访问路径 `https://page.2401.xyz/<id>/`（各自独立拥有 `main` 源码分支与 `page` 产物分支）。另有两款纯云端商业托管 SaaS（`gitbook` 与 `mintlify`）保留在 `docs/sites/` 作为生态对照档案。
 
 | 子模块（点击直达线上预览） | 语言 / 架构派系 | 核心精确锁定版本 | 相对母版的典型派生特征与实测边界 |
 | :--- | :--- | :--- | :--- |
@@ -48,12 +49,12 @@
 | [**`docusaurus-v3`**](https://page.2401.xyz/docusaurus-v3/)（[源码](https://github.com/page2401/docusaurus-v3)） | Node · React 19 + MDX 3 | `@docusaurus/core@3.10.2` · `katex@0.19.1` · `mermaid@12.3.0` | 子目录 `_category_.json` 优雅指定中文分组名；MDX 3 严拒裸 `<` 与 `{}`；Webpack 双端编译较重 |
 | [**`rspress`**](https://page.2401.xyz/rspress/)（[源码](https://github.com/page2401/rspress)） | Rust Rspack + React | `@rspress/core@2.1.4` · `katex@0.19.1` · `mermaid@12.3.0` | 空缓存构建仅 `11.8s`（比 Docusaurus 快 **13×**）；`_meta.json` 编排目录；自动产出 `llms.txt` |
 | [**`hugo`**](https://page.2401.xyz/hugo/)（[源码](https://github.com/page2401/hugo)） | Go 单二进制 + Goldmark | `hugo@0.170.1` · `katex@0.19.1` · `mermaid@12.3.0` | `266ms` 毫秒级构建；区分 `_index.md`（分支章节）与 `index.md`；Goldmark 渲染钩子原生接管 GFM Alert |
-| [**`mkdocs-material`**](https://page.2401.xyz/mkdocs-material/)（[源码](https://github.com/page2401/mkdocs-material)） | Python + `pymdownx` | `mkdocs-material==9.8.2` · `pymdown-extensions==10.21.2` | 单文件 `mkdocs.yml` 总控导航；独创 `!!!` / `???` + **4 空格缩进**警示与折叠语法 |
+| [**`mkdocs-material`**](https://page.2401.xyz/mkdocs-material/)（[源码](https://github.com/page2401/mkdocs-material)） | Python + `pymdownx` | `mkdocs-material==9.8.2` · `pymdown-extensions==10.21.2` | 单文件 `mkdocs.yml` 总控导航；独创 `!!!` / `???` + **4 空格缩进**警示与折叠语法；须设 `font: false` |
 | [**`mdbook`**](https://page.2401.xyz/mdbook/)（[源码](https://github.com/page2401/mdbook)） | Rust 单二进制电子书 | `mdbook@0.5.4` · `katex@0.19.1` · `mermaid@12.3.0` | `168ms` 最速构建；`src/SUMMARY.md` 驱动全书目录；**不支持 YAML 头（须剔除）**；v0.5 原生支持 GFM Alerts |
 | [**`zola`**](https://page.2401.xyz/zola/)（[源码](https://github.com/page2401/zola)） | Rust 单二进制 + Tera v2 | `zola@0.23.6` · `katex@0.19.1` · `mermaid@12.3.0` | `173ms` 闪电构建 + `@/` 编译期死链检查；`+++` TOML 头；**v0.23 Tera v2 改用 `{% <callout> %}` 组件** |
 | [**`fumadocs`**](https://page.2401.xyz/fumadocs/)（[源码](https://github.com/page2401/fumadocs)） | Node · Next.js 16 + MDX | `fumadocs-ui@16.19.7` · `next@16.4.6` · `mermaid@12.3.0` | 源码级 Tailwind v4 定制 + 分层级 `meta.json`；前置函数注入 `rehype-katex` 绕过内置 Shiki 抢占 |
 | [**`nextra`**](https://page.2401.xyz/nextra/)（[源码](https://github.com/page2401/nextra)） | Node · Next.js 15 + RSC | `nextra@4.6.1` · `next@15.5.29` · `pagefind@1.6.0` | v4 废除 `_meta.json` 仅认 `_meta.js`；需锁 `zod@4.1.12` 规避 strictObject 回归；内置 Pagefind 索引 |
-| [**`quartz`**](https://page.2401.xyz/quartz/)（[源码](https://github.com/page2401/quartz)） | Node · Preact + Unified | `@jackyzha0/quartz@4.5.2` · `d3@7.9.0` · `pixi.js@8.15.0` | 原生 Obsidian `[[Wikilinks]]` 双向链接、反向链接与交互关系图谱；`6.2s` 构建含 FlexSearch 全文索引 |
+| [**`quartz`**](https://page.2401.xyz/quartz/)（[源码](https://github.com/page2401/quartz)） | Node · Preact + Unified | `@jackyzha0/quartz@4.5.2` · `d3@7.9.0` · `pixi.js@8.15.0` | 原生 Obsidian `[[Wikilinks]]` 双向链接、反向链接与交互关系图谱；须设 `fontOrigin: "local"` 禁 Google 字体 |
 | [**`nuxt-content`**](https://page.2401.xyz/nuxt-content/)（[源码](https://github.com/page2401/nuxt-content)） | Node · Nuxt 4 + SQLite | `@nuxt/content@3.17.0` · `nuxt@4.7.0` · `vue@3.5.46` | 独创双冒号 `::callout` MDC 组件语法；Frontmatter 编译为 SQLite 强类型表 + `.navigation.yml` 中文分组 |
 | [**`eleventy`**](https://page.2401.xyz/eleventy/)（[源码](https://github.com/page2401/eleventy)） | Node · 11ty v3 零 JS | `@11ty/eleventy@3.1.8` · `markdown-it@15.0.3` · `katex@0.19.1` | `1.2s` 全量构建；**正文页 `0` 个 `<script>` 纯静态 HTML**；`*.11tydata.json` 数据级联 + 自动重写 `.md` 相对链接 |
 | [**`sphinx`**](https://page.2401.xyz/sphinx/)（[源码](https://github.com/page2401/sphinx)） | Python · Sphinx 9 + MyST | `sphinx==9.1.1` · `myst-parser==5.2.0` · `furo==2025.12.19` | 分布式 `{toctree}` 零孤岛强契约 + `{eq}` 自动公式编号交叉引用；MyST 5.2 原生支持 GFM Alerts |
@@ -63,6 +64,15 @@
 | [**`hexo`**](https://page.2401.xyz/hexo/)（[源码](https://github.com/page2401/hexo)） | Node · EJS + Warehouse | `hexo@8.1.2` · `hexo-renderer-marked@7.0.1` | `{% note %}` 标签插件 + Warehouse 内存库；正文页 **0 客户端 JS**，需配 `<slug>/index.md` 保干净路由 |
 | [**`pelican`**](https://page.2401.xyz/pelican/)（[源码](https://github.com/page2401/pelican)） | Python · Jinja2 经典派 | `pelican==4.12.0` · `markdown==3.11.3` | `1.1s` 极速编译；MultiMarkdown 无引号键值头 + `{filename}` 编译期路由重写 |
 | [**`gatsby`**](https://page.2401.xyz/gatsby/)（[源码](https://github.com/page2401/gatsby)） | Node · React 18 + GraphQL | `gatsby@5.16.1` · `gatsby-plugin-mdx@5.16.0` | GraphQL `allMdx` 统一节点图谱；空缓存构建 `179.3s`（26.4 MB），直观印证重型打包器时代更迭 |
+| [**`quarto`**](https://page.2401.xyz/quarto/)（[源码](https://github.com/page2401/quarto)） | Deno + Pandoc AST (`.qmd`) | `quarto@1.11.9` · `pandoc@3.10.0` · `katex@0.19.1` | 统一 `:::{.callout-*}`、`#eq-` 交叉引用与网页/PDF 同源出版；须覆写 `$web-font-path: false` 禁 Google 字体 |
+| [**`antora`**](https://page.2401.xyz/antora/)（[源码](https://github.com/page2401/antora)） | Node · AsciiDoc (`*.adoc`) | `@antora/site-generator@3.2.3` · `asciidoctor@2.2.8` | 彻底跳出 Markdown 方言分裂；四层多仓库工程拓扑 + `xref:` 强校验 + `@node-rs/jieba` 构建期中文预分词 |
+| [**`dumi`**](https://page.2401.xyz/dumi/)（[源码](https://github.com/page2401/dumi)） | Node · Umi 4 + React 18 | `dumi@2.4.57` · `react@18.3.1` · `katex@0.19.1` | 组件库研发向：代码块默认编译为实时 React Demo（纯静态展示须加 `\| pure`）；内置 Unicode 异步分片中英检索 |
+| [**`jupyter-book-v1`**](https://page.2401.xyz/jupyter-book-v1/)（[源码](https://github.com/page2401/jupyter-book-v1)） | Python · Sphinx 7 + MyST-NB | `jupyter-book==1.0.4.post1` · `sphinx==7.4.7` | 集中式 `_toc.yml` 解耦 Sphinx `{toctree}`；被锁死在 `sphinx<8`，官方已由 v2 `mystmd` 断代接替 |
+| [**`jupyter-book-v2`**](https://page.2401.xyz/jupyter-book-v2/)（[源码](https://github.com/page2401/jupyter-book-v2)） | Node · `mystmd` AST + React | `jupyter-book@2.2.0` · `mystmd@1.14.0` · `katex@0.19.1` | TypeScript 重写 MyST AST + 鼠标悬停公式/章节预览卡片；自动剥离 `01-` 文件名前缀并产出 `myst.search.json` |
+| [**`zensical`**](https://page.2401.xyz/zensical/)（[源码](https://github.com/page2401/zensical)） | Rust Core · `zensical.toml` | `zensical==0.1.4` · `zensical-ui==0.0.44` | MkDocs Material 团队 Rust 继任引擎：`718ms` 构建、终结 `!!python/name:` 标签，`callouts = true` 原生通吃 GFM Alerts |
+| [**`sveltepress`**](https://page.2401.xyz/sveltepress/)（[源码](https://github.com/page2401/sveltepress)） | Node · Svelte 5 + SvelteKit 3 | `@sveltepress/vite@1.10.0` · `svelte@5.59.2` · `vite@8.4.0` | `+page.md` 直编为 Svelte 5 Runes 组件；SvelteKit 3 禁 `svelte.config.js`，需 HAST 转义 KaTeX `<annotation>` 花括号 |
+| [**`shiroa`**](https://page.2401.xyz/shiroa/)（[源码](https://github.com/page2401/shiroa)） | Rust 单二进制 · 纯 Typst `*.typ` | `shiroa@0.4.0-rc2` · `typst@0.15.1` · `zebraw@0.6.1` | 零反斜杠数学公式直出双色矢量 `<svg>` + `#let` 纯函数组件；创下 **`67.6 KB` / `5` 请求 / `168ms` FCP** 最低传输记录 |
+| [**`vocs`**](https://page.2401.xyz/vocs/)（[源码](https://github.com/page2401/vocs)） | Node · Vite 8 + Waku React 19 RSC | `vocs@2.14.1` · `waku@1.0.0-rc.5` · `ondine@0.0.3` | Agent-First 原生直出 `llms.txt` 与 `.md` 镜像；内置 Rust Wasm `ondine` **构建期编译 Mermaid SVG（客户端 `0 B` 图表 JS）** |
 
 ---
 
