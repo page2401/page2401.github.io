@@ -61,12 +61,13 @@ npm run sync:github        # 每周 Cron 自动保鲜</pre>
         </div>
 
         <div class="arch-card">
-          <h3>阶梯三：五大运行时清单统一适配（Polyglot Manifest）</h3>
-          <p>主仓数据抽取器 <code>generate-comparison-data.mjs</code> 支持五大类跨语言依赖清单，使主站构建只需读取纯文本清单，极速完成打包。</p>
+          <h3>阶梯三：六大运行时清单统一适配（Polyglot Manifest）</h3>
+          <p>主仓数据抽取器 <code>generate-comparison-data.mjs</code> 支持六大类跨语言依赖清单，使主站构建只需读取纯文本清单，极速完成打包。</p>
           <pre class="arch-pre mono">manifestType: "npm"     -&gt; package.json      (Node)
 manifestType: "deno"    -&gt; deno.json         (Deno 2)
 manifestType: "python"  -&gt; requirements.txt  (Python)
-manifestType: "binary"  -&gt; ssg-lock.json     (Go/Rust)
+manifestType: "julia"   -&gt; Project.toml      (Julia)
+manifestType: "binary"  -&gt; ssg-lock.json     (Go/Rust/Haskell)
 manifestType: "ruby"    -&gt; Gemfile           (Ruby)</pre>
         </div>
       </div>

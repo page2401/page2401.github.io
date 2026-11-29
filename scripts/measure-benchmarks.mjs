@@ -38,6 +38,8 @@ const CACHE_DIRS = [
   '.vocs',
   '.waku',
   '.jekyll-cache',
+  '.bridgetown-cache',
+  '_cache',
   '.sass-cache',
   'db.json',
   'cache',
@@ -58,7 +60,11 @@ function detectOfflineSearch(relFiles, site) {
     return {
       hasOfflineSearch: true,
       offlineSearchKind:
-        site?.id === 'zensical' ? 'Zensical 内置索引 (search.json)' : 'Quarto Fuse.js 静态索引'
+        site?.id === 'zensical'
+          ? 'Zensical 内置索引 (search.json)'
+          : site?.id === 'markdoc'
+            ? 'Markdoc 静态索引 (search.json)'
+            : 'Quarto Fuse.js 静态索引'
     }
   }
   if (
@@ -75,6 +81,9 @@ function detectOfflineSearch(relFiles, site) {
   if (relFiles.some((f) => f === 'search-index.js')) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Antora Lunr 静态索引' }
   }
+  if (relFiles.some((f) => f === 'search_index.js')) {
+    return { hasOfflineSearch: true, offlineSearchKind: 'Documenter.jl 静态索引' }
+  }
   if (relFiles.some((f) => f.endsWith('contentIndex.json'))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'FlexSearch (contentIndex)' }
   }
@@ -85,7 +94,14 @@ function detectOfflineSearch(relFiles, site) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Sphinx 静态分词索引' }
   }
   if (relFiles.some((f) => f.endsWith('search_index.json'))) {
+    if (site?.id === 'hakyll') return { hasOfflineSearch: true, offlineSearchKind: 'Hakyll Rules 静态索引' }
+    if (site?.id === 'bridgetown') return { hasOfflineSearch: true, offlineSearchKind: 'Bridgetown SiteBuilder 索引' }
+    if (site?.id === 'middleman') return { hasOfflineSearch: true, offlineSearchKind: 'Middleman Sitemap 索引' }
+    if (site?.id === 'cobalt') return { hasOfflineSearch: true, offlineSearchKind: 'Cobalt Liquid 静态索引' }
     return { hasOfflineSearch: true, offlineSearchKind: 'Lunr.js 静态索引' }
+  }
+  if (site?.id === 'storybook' && relFiles.some((f) => f === 'index.json')) {
+    return { hasOfflineSearch: true, offlineSearchKind: 'Storybook CSF 树索引 (index.json)' }
   }
   if (relFiles.some((f) => /search_index\.[a-z]+\.js$/i.test(f))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Zola 内置索引' }
@@ -246,6 +262,7 @@ for (const site of config.sites) {
   existingDoc.benchmark = {
     measuredAt,
     buildCommand: cmd
+      .replace(/^\/home\/antigravity\/\.local\/[^/\s]+\//, '')
       .replace(/^\/home\/antigravity\/[^\s]+\/bin\//, '')
       .replace(/^\.venv\/bin\/python\s+-m\s+/, '')
       .replace(/\s*&&\s*mkdir\b.*$/, '')

@@ -801,13 +801,20 @@ function renderWorkbenchPage(): void {
           <span class="nav-divider" role="separator"></span>
           <span class="preset-label">跨流派焦点：</span>
           ${[
+            ['markdoc', 'docusaurus-v3', 'Markdoc (反MDX Schema) ↔ Docusaurus (MDX 3)'],
+            ['dumi', 'storybook', 'dumi ↔ Storybook (组件车间双雄)'],
+            ['vocs', 'rspress', 'Vocs (Agent极简) ↔ Rspress'],
+            ['vocs', 'fumadocs', 'Vocs (Waku RSC) ↔ Fumadocs (Next)'],
+            ['documenter-jl', 'sphinx', 'Documenter.jl (Julia) ↔ Sphinx (Py)'],
+            ['hakyll', 'quarto', 'Hakyll (Haskell DSL) ↔ Quarto (Pandoc)'],
+            ['jekyll', 'bridgetown', 'Jekyll ↔ Bridgetown (Ruby现代进化)'],
+            ['jekyll', 'middleman', 'Jekyll ↔ Middleman (Ruby经典双雄)'],
+            ['cobalt', 'zola', 'Cobalt (Liquid) ↔ Zola (Tera)'],
             ['mkdocs-material', 'zensical', 'MkDocs Material (Py) ↔ Zensical (Rust)'],
             ['sveltepress', 'vitepress-v2', 'SveltePress (Svelte 5) ↔ VitePress v2'],
             ['shiroa', 'quarto', 'Shiroa (Typst) ↔ Quarto (.qmd)'],
-            ['vocs', 'fumadocs', 'Vocs (Waku RSC) ↔ Fumadocs (Next)'],
             ['quarto', 'jupyter-book-v2', 'Quarto (.qmd) ↔ Jupyter Book v2'],
             ['antora', 'sphinx', 'Antora (AsciiDoc) ↔ Sphinx'],
-            ['dumi', 'rspress', 'dumi (组件库) ↔ Rspress'],
             ['fumadocs', 'nextra', 'Fumadocs ↔ Nextra'],
             ['docusaurus-v3', 'rspress', 'Docusaurus ↔ Rspress'],
             ['gatsby', 'docusaurus-v3', 'Gatsby (GraphQL) ↔ Docusaurus'],
@@ -815,9 +822,7 @@ function renderWorkbenchPage(): void {
             ['quartz', 'hugo', 'Quartz (双链) ↔ Hugo'],
             ['hugo', 'zola', 'Hugo (Go) ↔ Zola (Rust)'],
             ['lume', 'eleventy', 'Lume (Deno) ↔ 11ty (Node)'],
-            ['jekyll', 'hexo', 'Jekyll (Ruby) ↔ Hexo'],
             ['honkit', 'mdbook', 'HonKit ↔ mdBook'],
-            ['sphinx', 'mkdocs-material', 'Sphinx (MyST) ↔ MkDocs'],
             ['pelican', 'sphinx', 'Pelican ↔ Sphinx']
           ]
             .filter(

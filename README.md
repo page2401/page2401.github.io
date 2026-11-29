@@ -26,16 +26,16 @@
 - **前端实现**：**原生 TypeScript + Vanilla CSS**（CSS 变量驱动深浅色主题，并通过同源 `<iframe>` 联动母版预览与各子站主题切换）
 - **母版参考渲染器**：Node.js 构建脚本 [`scripts/build-master-docs.mjs`](./scripts/build-master-docs.mjs)（基于 `marked@18.2.1` + `katex@0.19.1` + `mermaid@12.3.0` 将 `docs/*.md` 与 `docs/sites/*.json` 输出至 `dist/master/`）
 - **独立站点 JSON 与四维自动化基准同步**：[`scripts/fetch-github-activity.mjs`](./scripts/fetch-github-activity.mjs) + [`scripts/measure-benchmarks.mjs`](./scripts/measure-benchmarks.mjs) + [`scripts/measure-render-benchmarks.py`](./scripts/measure-render-benchmarks.py) + [`scripts/measure-search-matrix.mjs`](./scripts/measure-search-matrix.mjs) + [`scripts/sync-github-tables.mjs`](./scripts/sync-github-tables.mjs)（涵盖 `2008–2026` GitHub 历年提交、空缓存冷构建、Playwright 无头浏览器首屏/切页/图表渲染遥测，以及中英文离线检索召回审计）
-- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 34 座实测子站彻底剔除 `fonts.googleapis.com` / `jsdelivr` / `unpkg` 等跨源请求，确保离线内网与跨境受限地区无阻塞秒开（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
-- **构建期数据抽取**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动扫描母版 `docs/` 与各子模块 `sites/*` 的物理目录树、解析五大类多语言锁定版本清单并生成按需分片源码对比包
+- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 41 座实测子站彻底剔除 `fonts.googleapis.com` / `cdnjs` / `jsdelivr` / `unpkg` 等跨源请求，确保离线内网与跨境受限地区无阻塞秒开（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
+- **构建期数据抽取**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动扫描母版 `docs/` 与各子模块 `sites/*` 的物理目录树、解析六大类多语言锁定版本清单并生成按需分片源码对比包
 - **本地同源联调**：基于 `node:http` 的零依赖服务 [`scripts/preview-all.mjs`](./scripts/preview-all.mjs)，单端口模拟 `/`、`/directory/`、`/workbench/`、`/observatory/`、`/architecture/`、`/converter/`、`/master/` 与全部子路径挂载
 - **分支与自动部署**：`main` 分支仅保留纯源代码与母版 `docs/*.md`；GitHub Actions 构建后将静态产物与 `CNAME` 强制推送至孤儿分支 `page`
 
 ---
 
-## 由母版派生的 34 个跨语言独立版本子模块（全景图谱共收录 36 款）
+## 由母版派生的 41 个跨语言独立版本子模块（全景图谱共收录 46 款）
 
-统一命名约定：每个子模块标识 `<id>` 同时对应本地子模块目录 `sites/<id>`、独立元数据 [`docs/sites/<id>.json`](./docs/sites/index.md)、独立仓库 `page2401/<id>` 以及线上访问路径 `https://page.2401.xyz/<id>/`（各自独立拥有 `main` 源码分支与 `page` 产物分支）。另有两款纯云端商业托管 SaaS（`gitbook` 与 `mintlify`）保留在 `docs/sites/` 作为生态对照档案。
+统一命名约定：每个子模块标识 `<id>` 同时对应本地子模块目录 `sites/<id>`、独立元数据 [`docs/sites/<id>.json`](./docs/sites/index.md)、独立仓库 `page2401/<id>` 以及线上访问路径 `https://page.2401.xyz/<id>/`（各自独立拥有 `main` 源码分支与 `page` 产物分支）。另有 5 款商业托管 SaaS 与 OpenAPI 接口参考平台（`gitbook`、`mintlify`、`fern`、`scalar`、`redoc`）收录在 `docs/sites/` 作为生态对照档案。
 
 | 子模块（点击直达线上预览） | 语言 / 架构派系 | 核心精确锁定版本 | 相对母版的典型派生特征与实测边界 |
 | :--- | :--- | :--- | :--- |
@@ -73,6 +73,13 @@
 | [**`sveltepress`**](https://page.2401.xyz/sveltepress/)（[源码](https://github.com/page2401/sveltepress)） | Node · Svelte 5 + SvelteKit 3 | `@sveltepress/vite@1.10.0` · `svelte@5.59.2` · `vite@8.4.0` | `+page.md` 直编为 Svelte 5 Runes 组件；SvelteKit 3 禁 `svelte.config.js`，需 HAST 转义 KaTeX `<annotation>` 花括号 |
 | [**`shiroa`**](https://page.2401.xyz/shiroa/)（[源码](https://github.com/page2401/shiroa)） | Rust 单二进制 · 纯 Typst `*.typ` | `shiroa@0.4.0-rc2` · `typst@0.15.1` · `zebraw@0.6.1` | 零反斜杠数学公式直出双色矢量 `<svg>` + `#let` 纯函数组件；创下 **`67.6 KB` / `5` 请求 / `168ms` FCP** 最低传输记录 |
 | [**`vocs`**](https://page.2401.xyz/vocs/)（[源码](https://github.com/page2401/vocs)） | Node · Vite 8 + Waku React 19 RSC | `vocs@2.14.1` · `waku@1.0.0-rc.5` · `ondine@0.0.3` | Agent-First 原生直出 `llms.txt` 与 `.md` 镜像；内置 Rust Wasm `ondine` **构建期编译 Mermaid SVG（客户端 `0 B` 图表 JS）** |
+| [**`markdoc`**](https://page.2401.xyz/markdoc/)（[源码](https://github.com/page2401/markdoc)） | Node · Stripe Markdoc Schema | `@markdoc/markdoc@0.5.14` · `shiki@3.23.0` · `katex@0.19.1` | 反 MDX“反图灵完备”治理：严禁 `.md` 写 JS，`Markdoc.validate` 强校验 `{% callout %}` 并默认剥离裸 `<details>` |
+| [**`storybook`**](https://page.2401.xyz/storybook/)（[源码](https://github.com/page2401/storybook)） | Node · Storybook 10 + Addon Docs | `storybook@10.6.9` · `@storybook/addon-docs@10.6.9` · `vite@8.4.0` | 与 `dumi` 双雄对照：Manager + `iframe.html` 双帧隔离 CSS、`<Meta title>` 虚拟化目录，双阶段 MDX 解析拒裸 `{}` |
+| [**`documenter-jl`**](https://page.2401.xyz/documenter-jl/)（[源码](https://github.com/page2401/documenter-jl)） | Julia 1.11 · `Documenter.jl` | `Documenter.jl@1.20.0` · `julia@1.11.5` · `katex@0.19.1` | Julia 官方科研引擎：偶数反引号 ```` ``...`` ```` 公式 + `!!!` 缩进提示；需重写 `cdnjs` 外链保零 CDN |
+| [**`hakyll`**](https://page.2401.xyz/hakyll/)（[源码](https://github.com/page2401/hakyll)） | Haskell GHC · Monad DSL + Pandoc | `hakyll@4.16.2.0` · `ghc@9.4.7` · `pandoc@3.1.3` | 纯函数式 `site.hs` 消灭配置文件，内存直调 `Text.Pandoc` + `relativizeUrls` 纯函数免疫二级子路径 |
+| [**`bridgetown`**](https://page.2401.xyz/bridgetown/)（[源码](https://github.com/page2401/bridgetown)） | Ruby 3.3+ · Serbea + Kramdown | `bridgetown@2.2.2` · `serbea` · `kramdown@2.6.1` | Jekyll 现代化分叉进化：内容收拢至 `src/`、输出至 `output/`，以 Serbea `{%= %}` 组件与 Ruby 3.3+ 告别旧包袱 |
+| [**`middleman`**](https://page.2401.xyz/middleman/)（[源码](https://github.com/page2401/middleman)） | Ruby 3.2 · ERB + Sinatra/Rack | `middleman@4.6.3` · `middleman-syntax@3.6.2` · `rouge@4.7.0` | Ruby 经典工程派对手：`.html.md.erb` vs `.html.md` 多重后缀链避免全局模板误伤，`relative_assets` 原生自适应 |
+| [**`cobalt`**](https://page.2401.xyz/cobalt/)（[源码](https://github.com/page2401/cobalt)） | Rust 单二进制 · Liquid + `syntect` | `cobalt@0.20.4` · `liquid@0.26.9` · `pulldown-cmark@0.12.2` | 与 Zola (Tera) 对照的 Rust Liquid 派：Serde 强校验 YAML 头 + 冒号 `include`，`templated: false` 按页豁免插值 |
 
 ---
 

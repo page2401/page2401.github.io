@@ -65,12 +65,12 @@ export type ActiveChannel =
 
 export const ECOSYSTEM_LABELS: Record<string, string> = {
   gfm: '★ 基准母版 (Pure GFM)',
-  vue: 'Vue 生态文档派',
-  'react-astro': 'React / Astro / MDX 派',
-  native: 'Go / Rust 单二进制派',
+  vue: 'Vue 生态与现代 API 派',
+  'react-astro': 'React / Astro / MDX / 组件车间派',
+  native: 'Go / Rust / Deno 单二进制派',
   runtime: '零预编译 SPA 运行时派',
-  'python-classic': 'Python 科研与经典博客派',
-  'hetero-adoc': '异构与科研出版 (MyST / Pandoc / AsciiDoc / Typst)'
+  'python-classic': 'Python / Ruby 经典模板派',
+  'hetero-adoc': '异构方言与函数式科研派 (Markdoc / Julia / Haskell / Pandoc / AsciiDoc / Typst)'
 }
 
 export function formatCompactNum(n: number): string {

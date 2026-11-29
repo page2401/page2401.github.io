@@ -134,3 +134,31 @@
 	path = sites/vocs
 	url = https://github.com/page2401/vocs.git
 	branch = main
+[submodule "sites/markdoc"]
+	path = sites/markdoc
+	url = https://github.com/page2401/markdoc.git
+	branch = main
+[submodule "sites/storybook"]
+	path = sites/storybook
+	url = https://github.com/page2401/storybook.git
+	branch = main
+[submodule "sites/hakyll"]
+	path = sites/hakyll
+	url = https://github.com/page2401/hakyll.git
+	branch = main
+[submodule "sites/bridgetown"]
+	path = sites/bridgetown
+	url = https://github.com/page2401/bridgetown.git
+	branch = main
+[submodule "sites/middleman"]
+	path = sites/middleman
+	url = https://github.com/page2401/middleman.git
+	branch = main
+[submodule "sites/cobalt"]
+	path = sites/cobalt
+	url = https://github.com/page2401/cobalt.git
+	branch = main
+[submodule "sites/documenter-jl"]
+	path = sites/documenter-jl
+	url = https://github.com/page2401/documenter-jl.git
+	branch = main

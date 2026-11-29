@@ -92,9 +92,9 @@ bundle install && bundle exec jekyll build
 
 | 高亮 / 沙盒引擎代表 | 典型采用框架 | 构建期零运行时 JS | 原生行号 / 行高亮 | 保留词法着色的 Diff / 特色能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Shiki / Expressive Code / Twoslash** | VitePress、Starlight、Fumadocs、Nextra、Rspress、**Vocs**、**SveltePress**、Jupyter Book v2 | ✅ 纯静态内联样式 | ✅ `{1,3-5}` / `[!code hl]` / `[svp! hl]` | ✅ `// [!code ++]`；Vocs 内置 `@vocs/twoslash-rust` 静态类型悬浮推导 |
-| **交互式组件沙盒 (Live Code)** | **dumi** (React/Umi)、**SveltePress** (`svelte live`) | ⚡ 按需水合交互岛 | ✅ 内置源码展开面板 | ⚡ dumi 默认将 `tsx` 编译为实时组件（纯静态展示反而须加 `\| pure`）；SveltePress 直接运行 `$state` |
+| **Shiki / Expressive Code / Twoslash** | VitePress、Starlight、Fumadocs、Nextra、Rspress、**Vocs**、**SveltePress**、**Markdoc**、Jupyter Book v2 | ✅ 纯静态内联样式 | ✅ `{1,3-5}` / `[!code hl]` / `{% highlight="3,7-9" %}` | ✅ `// [!code ++]`；Markdoc 围栏属性接受 Schema 强校验；Vocs 内置 `@vocs/twoslash-rust` |
+| **交互式组件沙盒 (Live Workshop)** | **dumi** (React/Umi)、**Storybook** (Addon Docs `<Canvas>`)、**SveltePress** (`svelte live`) | ⚡ 按需水合 / 双帧沙盒 | ✅ 内置源码展开面板 | ⚡ dumi 默认实时渲染 `tsx`（静态须加 `\| pure`）；Storybook 以 `iframe.html` 物理隔离组件 CSS |
 | **Prism.js** | Docusaurus、VuePress、Eleventy (plugin)、Gatsby | ✅ 静态 Token 类名 | ✅ `{1,3-5}` / 魔法注释 | ⚠️ 需配 diff-highlight 插件 |
-| **Pygments / Rouge / Skylighting** | MkDocs Material、**Zensical**、Sphinx、Jupyter Book v1、Pelican、Jekyll、**Quarto** | ✅ 编译期静态直出 | ✅ `hl_lines` / `emphasize-lines` | ⚠️ 仅标准 `diff` 块红绿 |
-| **Chroma / Giallo / Syntect / hljs** | Hugo (Chroma)、Zola (Giallo)、**Shiroa** (Typst `syntect` + `zebraw`)、**Antora** / mdBook (hljs) | ✅ (mdBook/Antora 为 hljs) | ✅ `zebraw` `hl: (3, 7)` / Antora `<1>` 气泡 | ✅ Shiroa `@preview/zebraw` 纯 Typst 保留词法着色 Diff；Antora 原生 `<1>` 行尾气泡注解 |
+| **Pygments / Rouge / Skylighting** | MkDocs Material、**Zensical**、Sphinx、Jupyter Book v1、Pelican、Jekyll、**Bridgetown**、**Middleman**、**Quarto**、**Hakyll** | ✅ 编译期静态直出 | ✅ `hl_lines` / `emphasize-lines` / `.numberLines` | ⚠️ 标准 `diff` 块红绿；Hakyll 在 Haskell 内存中直调 Skylighting |
+| **Chroma / Giallo / Syntect / hljs** | Hugo (Chroma)、Zola (Giallo)、**Cobalt** (`syntect`)、**Shiroa** (`syntect` + `zebraw`)、**Documenter.jl** / **Antora** / mdBook (hljs) | ✅ (hljs 系为客户端) | ✅ `zebraw` `hl: (3, 7)` / Antora `<1>` 气泡 | ✅ Shiroa `@preview/zebraw` 保留词法着色 Diff；Cobalt 内置 Sublime `syntect` 主题 |
 

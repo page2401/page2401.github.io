@@ -133,10 +133,17 @@ function syncPinnedPackages(siteId) {
       const m = line.trim().match(/^([a-zA-Z0-9_.-]+)==([^\s#]+)/)
       if (m) all[m[1]] = m[2]
     }
-  } else if (manifestType === 'binary') {
+  } else if (manifestType === 'binary' || manifestType === 'julia') {
     const lockFile = path.join(subAbs, 'ssg-lock.json')
     if (!fs.existsSync(lockFile)) return null
     all = JSON.parse(fs.readFileSync(lockFile, 'utf-8')).packages || {}
+  } else if (manifestType === 'ruby') {
+    const gemFile = path.join(subAbs, 'Gemfile')
+    if (!fs.existsSync(gemFile)) return null
+    for (const line of fs.readFileSync(gemFile, 'utf-8').split('\n')) {
+      const m = line.match(/gem\s+['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]/)
+      if (m) all[m[1]] = m[2].replace(/^~>\s*|^=\s*/, '')
+    }
   } else {
     const pkgFile = path.join(subAbs, 'package.json')
     if (!fs.existsSync(pkgFile)) return null

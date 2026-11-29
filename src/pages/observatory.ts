@@ -592,30 +592,30 @@ function renderObservatoryPanelHtml(): string {
       </article>
       <article class="dialect-card">
         <div>
-          <span class="dialect-layer-tag mono">Layer 3B · remark + MDX / Svelte 5</span>
-          <h3 class="dialect-name">指令方括号 + JSX / Svelte Runes</h3>
-          <p class="dialect-desc">代表：<strong>Starlight / Docusaurus / Vocs / SveltePress</strong>。遵循 <code>:::caution[标题]</code>；MDX 与 Svelte 5 均将裸 <code>{...}</code> 视为表达式（KaTeX 注释需转义）。</p>
+          <span class="dialect-layer-tag mono">Layer 3B · MDX / Svelte 5 vs 反 MDX</span>
+          <h3 class="dialect-name">JSX 组件车间 vs Markdoc Schema</h3>
+          <p class="dialect-desc"><strong>Starlight / Docusaurus / Vocs / Storybook / dumi</strong> 拥抱 JSX；而 Stripe <strong>Markdoc</strong> 严禁任意 JS，强制 <code>{% callout %}</code> 接受静态 Schema 校验。</p>
         </div>
-        <pre class="dialect-snippet mono">:::caution[升级注意]
-&lt;Callout type="warn"&gt;请先备份配置。&lt;/Callout&gt;</pre>
+        <pre class="dialect-snippet mono">:::caution[升级注意] / &lt;Callout&gt;
+{% callout type="warning" title="升级注意" %}</pre>
       </article>
       <article class="dialect-card">
         <div>
-          <span class="dialect-layer-tag mono">Layer 4 · 缩进与模板组件派</span>
-          <h3 class="dialect-name">MkDocs / Zensical / Hugo / Zola</h3>
-          <p class="dialect-desc">MkDocs 与 Rust 继任者 <strong>Zensical</strong> 用 <code>!!!</code> 缩进（Zensical 兼通 GFM Alert）；Hugo 用 Shortcode；Zola 0.23 用 <code>{% &lt;callout&gt; %}</code>。</p>
+          <span class="dialect-layer-tag mono">Layer 4 · 缩进与多语言经典模板派</span>
+          <h3 class="dialect-name">MkDocs / Julia / Rust / Ruby 双轨</h3>
+          <p class="dialect-desc"><strong>MkDocs / Zensical / Documenter.jl</strong> 用 <code>!!!</code> 缩进；Rust <strong>Zola</strong> (Tera) 对照 <strong>Cobalt</strong> (Liquid)；Ruby 演化出 Liquid / ERB / Serbea 三代。</p>
         </div>
         <pre class="dialect-snippet mono">!!! warning "升级注意"
-{{&lt; callout type="warning" &gt;}}
-{% &lt;callout type="warning"&gt; %}</pre>
+{% &lt;callout&gt; %} vs {% include "callout.liquid" %}
+{%= render Callout.new(type: "warning") %}</pre>
       </article>
       <article class="dialect-card">
         <div>
-          <span class="dialect-layer-tag mono">Layer 5 · 学术出版与非 MD 异构派</span>
-          <h3 class="dialect-name">Quarto / MyST / Antora / Typst</h3>
-          <p class="dialect-desc">Quarto 用 Pandoc <code>.qmd</code>；Sphinx/JB 用 MyST；<strong>Antora</strong> 转向 <code>*.adoc</code>；<strong>Shiroa</strong> 采用纯函数 <code>*.typ</code>（零反斜杠矢量公式）。</p>
+          <span class="dialect-layer-tag mono">Layer 5 · 函数式编译与非 MD 异构派</span>
+          <h3 class="dialect-name">Hakyll / Quarto / MyST / Antora / Typst</h3>
+          <p class="dialect-desc"><strong>Hakyll</strong> 以 Haskell EDSL 直连 Pandoc；<strong>Quarto</strong> 用 <code>.qmd</code>；Sphinx/JB 用 MyST；<strong>Antora</strong> 用 <code>*.adoc</code>；<strong>Shiroa</strong> 用纯正 <code>*.typ</code>。</p>
         </div>
-        <pre class="dialect-snippet mono">:::{.callout-warning title="升级注意"}
+        <pre class="dialect-snippet mono">::: {.callout .callout-warning}
 [WARNING] / \`\`\`{warning} 升级注意
 #callout(kind: "warning")[请先备份配置。]</pre>
       </article>

@@ -1,11 +1,11 @@
 ---
-title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（36 款）"
-description: "与 sites/<id> 严格 1:1 对齐的 36 组 <id>.md + <id>.json（涵盖 34 个跨语言实测挂载子站 + 2 个纯云端 SaaS 对照档案位 gitbook / mintlify，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
+title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（46 款）"
+description: "与 sites/<id> 严格 1:1 对齐的 46 组 <id>.md + <id>.json（涵盖 41 个跨语言实测挂载子站 + 5 个云端 SaaS / OpenAPI 参考对照档案位 gitbook / mintlify / fern / scalar / redoc，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
 ---
 
-# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（36 款）
+# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（46 款）
 
-本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **36 款主流静态网站生成器 / 大版本**（包含 **34 个跨语言同源实测子站** 与 **2 个纯云端 SaaS 对照档案位 `gitbook`、`mintlify`**），每个站点均成对维护两份文件：
+本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **46 款主流静态网站生成器 / 大版本与 API 平台**（包含 **41 个跨语言同源实测子站** 与 **5 个商业云托管 / OpenAPI 参考对照档案位 `gitbook`、`mintlify`、`fern`、`scalar`、`redoc`**），每个站点均成对维护两份文件：
 
 1. **结构化元数据与实测数据文件 `docs/sites/<id>.json`**：
    - **站点自身元数据**：`websiteUrl`（官方网站）、`githubUrl`（GitHub 源码地址）、`packageUrl`（包仓库地址）、`tags`（特性与流派标签数组）、`lifecycle`（开始 / 活跃 / 废弃时间）、`libs`（运行时、打包器、UI 框架、Markdown 引擎、代码高亮、全文检索、公式与图表库及 `coreLibs` / `pinnedPackages`）；
@@ -18,7 +18,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 36 组 <id>.md + <id>.json（�
 ## 1. 上游 GitHub 仓库历年提交数全景表（2008–2026）
 
 <!-- GITHUB_API_INDEX_START -->
-> 数据聚合自本目录下 36 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
+> 数据聚合自本目录下 46 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
 
 | 上游 GitHub 仓库 | 1:1 关联档案 & JSON | 立项月份 | Stars | 总提交 | `08-15`累计 | `16年` | `17年` | `18年` | `19年` | `20年` | `21年` | `22年` | `23年` | `24年` | `25年` | `26年` |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -67,11 +67,23 @@ description: "与 sites/<id> 严格 1:1 对齐的 36 组 <id>.md + <id>.json（�
 | [`mintlify/starter`](https://github.com/mintlify/starter) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-12` | ★ 1,946 | 169 | · | · | · | · | · | · | · | 25 | 40 | 15 | 36 | **53** |
 | [`mintlify/mdx`](https://github.com/mintlify/mdx) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2024-01` | ★ 210 | 187 | · | · | · | · | · | · | · | · | · | 72 | **81** | 34 |
 | [`mintlify/components`](https://github.com/mintlify/components) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-08` | ★ 116 | 298 | · | · | · | · | · | · | · | **118** | 48 | 0 | 25 | 107 |
+| [`markdoc/markdoc`](https://github.com/markdoc/markdoc) | [`markdoc`](./markdoc.md)([json](./markdoc.json)) | `2022-05` | ★ 8,534 | 212 | · | · | · | · | · | · | · | **96** | 31 | 5 | 11 | 69 |
+| [`storybookjs/storybook`](https://github.com/storybookjs/storybook) | [`storybook`](./storybook.md)([json](./storybook.json)) | `2016-03` | ★ 91,770 | 92,290 | · | 2401 | 5196 | 7661 | 8908 | 7847 | 6338 | 8936 | 10144 | 9271 | 10703 | **14874** |
+| [`JuliaDocs/Documenter.jl`](https://github.com/JuliaDocs/Documenter.jl) | [`documenter-jl`](./documenter-jl.md)([json](./documenter-jl.json)) | `2016-01` | ★ 924 | 2,021 | · | **520** | 155 | 207 | 177 | 131 | 111 | 173 | 175 | 104 | 161 | 107 |
+| [`jaspervdj/hakyll`](https://github.com/jaspervdj/hakyll) | [`hakyll`](./hakyll.md)([json](./hakyll.json)) | `2009-12` | ★ 2,878 | 2,134 | 1,509 | 166 | 73 | 50 | 42 | 52 | 62 | 32 | 42 | 48 | 35 | 23 |
+| [`jgm/pandoc`](https://github.com/jgm/pandoc) | [`hakyll`](./hakyll.md)([json](./hakyll.json)) | `2010-03` | ★ 47,125 | 19,906 | 6,236 | 912 | **2142** | 1726 | 1135 | 917 | 1101 | 1133 | 917 | 831 | 729 | 1248 |
+| [`bridgetownrb/bridgetown`](https://github.com/bridgetownrb/bridgetown) | [`bridgetown`](./bridgetown.md)([json](./bridgetown.json)) | `2020-04` | ★ 1,382 | 1,343 | · | · | · | · | · | **418** | 248 | 225 | 94 | 140 | 113 | 105 |
+| [`middleman/middleman`](https://github.com/middleman/middleman) | [`middleman`](./middleman.md)([json](./middleman.json)) | `2009-07` | ★ 7,110 | 3,502 | 2,964 | 209 | 4 | 10 | 29 | 21 | 10 | 13 | 26 | 80 | 101 | 35 |
+| [`cobalt-org/cobalt.rs`](https://github.com/cobalt-org/cobalt.rs) | [`cobalt`](./cobalt.md)([json](./cobalt.json)) | `2014-10` | ★ 1,539 | 2,363 | 148 | 168 | **390** | 319 | 167 | 158 | 139 | 198 | 140 | 184 | 163 | 189 |
+| [`fern-api/fern`](https://github.com/fern-api/fern) | [`fern`](./fern.md)([json](./fern.json)) | `2022-04` | ★ 3,844 | 18,604 | · | · | · | · | · | · | · | 1744 | 2294 | 2376 | 4527 | **7663** |
+| [`scalar/scalar`](https://github.com/scalar/scalar) | [`scalar`](./scalar.md)([json](./scalar.json)) | `2023-08` | ★ 16,474 | 8,337 | · | · | · | · | · | · | · | · | 1203 | 2436 | 2081 | **2617** |
+| [`Redocly/redoc`](https://github.com/Redocly/redoc) | [`redoc`](./redoc.md)([json](./redoc.json)) | `2015-10` | ★ 26,035 | 2,685 | 246 | **674** | 372 | 490 | 218 | 165 | 141 | 206 | 53 | 35 | 33 | 52 |
+| [`Redocly/redocly-cli`](https://github.com/Redocly/redocly-cli) | [`redoc`](./redoc.md)([json](./redoc.json)) | `2019-09` | ★ 1,564 | 2,593 | · | · | · | · | 80 | 357 | 284 | 314 | 221 | 260 | 376 | **701** |
 <!-- GITHUB_API_INDEX_END -->
 
 ---
 
-## 2. 已挂载跨语言实测子站（34 个 · 与 `sites/<id>` 1:1 对应）
+## 2. 已挂载跨语言实测子站（41 个 · 与 `sites/<id>` 1:1 对应）
 
 | 站点 ID (`sites/<id>`) | 档案与独立 JSON | 底层语言 / 管线 | 线上实测路径 | 开始时间 | 活跃 / EOL 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -109,12 +121,22 @@ description: "与 sites/<id> 严格 1:1 对齐的 36 组 <id>.md + <id>.json（�
 | `sites/sveltepress` | [`sveltepress.md`](./sveltepress.md) · [`json`](./sveltepress.json) | Node · Svelte 5 + SvelteKit 3 | [`/sveltepress/`](/sveltepress/) | `2022-12-23` | Svelte 5 Runes + Vite 8 前沿活跃 |
 | `sites/shiroa` | [`shiroa.md`](./shiroa.md) · [`json`](./shiroa.json) | Rust 单二进制 · 纯 Typst `*.typ` | [`/shiroa/`](/shiroa/) | `2023-08-22` | 新一代 Typst 在线学术电子书代表 |
 | `sites/vocs` | [`vocs.md`](./vocs.md) · [`json`](./vocs.json) | Node · Vite 8 + Waku React 19 RSC | [`/vocs/`](/vocs/) | `2023-10-31` | Agent-First (`llms.txt` + `ondine`) 高频活跃 |
+| `sites/markdoc` | [`markdoc.md`](./markdoc.md) · [`json`](./markdoc.json) | Node · Stripe Markdoc Schema AST | [`/markdoc/`](/markdoc/) | `2022-05-05` | 反 MDX“反图灵完备”受控企业方言标杆 |
+| `sites/storybook` | [`storybook.md`](./storybook.md) · [`json`](./storybook.json) | Node · Storybook 10 + Addon Docs MDX | [`/storybook/`](/storybook/) | `2016-03-18` | 全球组件研发车间统治者（与 `dumi` 对照） |
+| `sites/documenter-jl` | [`documenter-jl.md`](./documenter-jl.md) · [`json`](./documenter-jl.json) | Julia 1.11 · `Documenter.jl` AST | [`/documenter-jl/`](/documenter-jl/) | `2016-02-23` | Julia 官方科研计算文档标准 |
+| `sites/hakyll` | [`hakyll.md`](./hakyll.md) · [`json`](./hakyll.json) | Haskell GHC · Monad DSL + Pandoc | [`/hakyll/`](/hakyll/) | `2009-11-29` | 纯函数式 EDSL 编译器长青经典 |
+| `sites/bridgetown` | [`bridgetown.md`](./bridgetown.md) · [`json`](./bridgetown.json) | Ruby 3.3 · Serbea + Kramdown | [`/bridgetown/`](/bridgetown/) | `2020-03-19` | Ruby 继 Jekyll 之后的现代进化分支 |
+| `sites/middleman` | [`middleman.md`](./middleman.md) · [`json`](./middleman.json) | Ruby 3.2 · ERB + Sinatra/Rack | [`/middleman/`](/middleman/) | `2010-01-31` | Ruby 经典工程派对手（Slate 底层引擎） |
+| `sites/cobalt` | [`cobalt.md`](./cobalt.md) · [`json`](./cobalt.json) | Rust 单二进制 · Liquid + `syntect` | [`/cobalt/`](/cobalt/) | `2014-11-16` | Rust 生态 Liquid 派先驱（与 `zola` 对照） |
 
 ---
 
-## 3. 云端 SaaS 对照档案位（2 个 · 无本地纯静态导出开源引擎）
+## 3. 云端商业 SaaS 与 OpenAPI 接口参考对照档案（5 个）
 
-| 档案 ID | 档案与独立 JSON | 官网地址 | 上游 GitHub 仓库 | 开始时间 | 状态说明 |
+| 档案 ID | 档案与独立 JSON | 官网地址 | 上游 GitHub 仓库 | 开始时间 | 状态与对照说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `sites/gitbook` | [`gitbook.md`](./gitbook.md) · [`json`](./gitbook.json) | [gitbook.com](https://www.gitbook.com/) | `GitbookIO/gitbook` | `2014-03-31` | 旧本地 CLI 已彻底废弃（由上方 `sites/honkit` 接力）；现为商业云端协同平台 |
 | `sites/mintlify` | [`mintlify.md`](./mintlify.md) · [`json`](./mintlify.json) | [mintlify.com](https://mintlify.com/) | `mintlify/starter` | `2021-12-01` | AI 独角兽青睐的商业托管文档 SaaS（推进 `llms.txt`），核心编译端闭源无法离线导出静态包 |
+| `sites/fern` | [`fern.md`](./fern.md) · [`json`](./fern.json) | [buildwithfern.com](https://buildwithfern.com/) | `fern-api/fern` | `2022-05-15` | 与 Mintlify 并列的商业 API 文档与多语言强类型 SDK 同源生成平台（云端托管构建） |
+| `sites/scalar` | [`scalar.md`](./scalar.md) · [`json`](./scalar.json) | [scalar.com](https://scalar.com/) | `scalar/scalar` | `2023-09-29` | 新一代交互式 OpenAPI 3.1 参考文档与内置 API Client 调试台标杆（常嵌入 VitePress/Starlight） |
+| `sites/redoc` | [`redoc.md`](./redoc.md) · [`json`](./redoc.json) | [redocly.com/redoc](https://redocly.com/redoc) | `Redocly/redoc` | `2015-09-21` | 开创三栏式 OpenAPI 参考排版的 26k Star 经典标杆（商业版 Redocly Realm 采用 Markdoc 方言） |

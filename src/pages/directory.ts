@@ -69,7 +69,7 @@ function computeWizardRecommendations(): ScoredCandidate[] {
   const candidates: ScoredCandidate[] = []
 
   for (const row of dataset.landscapeRows) {
-    if (row.id === 'gitbook' || row.id === 'mintlify') continue // Cloud SaaS without local static export CLI
+    if (!row.mounted) continue // Cloud SaaS & pure OpenAPI viewers without general Markdown SSG static export
     let score = 40
     const reasons: string[] = []
 
@@ -637,16 +637,16 @@ function renderDirectoryPage(): void {
         <div class="explorer-row">
           <div class="matrix-filters" role="tablist" aria-label="生态目录筛选">
             <button type="button" class="preset-pill" data-dir-filter="all">全部 (${totalSites})</button>
-            <button type="button" class="preset-pill" data-dir-filter="mounted">★ 已挂载 (${mountedCount})</button>
-            <button type="button" class="preset-pill" data-dir-filter="catalog">📦 待挂载 (${catalogCount})</button>
+            <button type="button" class="preset-pill" data-dir-filter="mounted">★ 实测子站 (${mountedCount})</button>
+            <button type="button" class="preset-pill" data-dir-filter="catalog">📚 SaaS / API 图鉴 (${catalogCount})</button>
             <button type="button" class="preset-pill" data-dir-filter="active">🟢 活跃 (${activeCount})</button>
             <button type="button" class="preset-pill" data-dir-filter="eol">⚠️ 停滞/EOL (${eolCount})</button>
-            <button type="button" class="preset-pill" data-dir-filter="vue">Vue 生态</button>
-            <button type="button" class="preset-pill" data-dir-filter="react-astro">React / Astro / MDX</button>
+            <button type="button" class="preset-pill" data-dir-filter="vue">Vue / OpenAPI</button>
+            <button type="button" class="preset-pill" data-dir-filter="react-astro">React / Astro / 组件</button>
             <button type="button" class="preset-pill" data-dir-filter="native">Go / Rust / Deno</button>
             <button type="button" class="preset-pill" data-dir-filter="runtime">零编译 / 电子书</button>
-            <button type="button" class="preset-pill" data-dir-filter="python-classic">Python / 经典</button>
-            <button type="button" class="preset-pill" data-dir-filter="hetero-adoc">异构 / 科研出版</button>
+            <button type="button" class="preset-pill" data-dir-filter="python-classic">Python / Ruby 经典</button>
+            <button type="button" class="preset-pill" data-dir-filter="hetero-adoc">异构方言 / 函数式科研</button>
           </div>
 
           <div class="explorer-controls-right">

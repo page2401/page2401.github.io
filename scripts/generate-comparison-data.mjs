@@ -28,6 +28,7 @@ const IGNORED_NAMES = new Set([
   '.waku',
   '.docusaurus',
   'doc_build',
+  'storybook-static',
   '.next',
   '.source',
   '.nuxt',
@@ -36,14 +37,17 @@ const IGNORED_NAMES = new Set([
   '.quartz-cache',
   '_site',
   '_build',
+  '_cache',
   '_book',
   'output',
   'vendor',
   '.bundle',
   '.jekyll-cache',
+  '.bridgetown-cache',
   '.sass-cache',
   'db.json',
   'Gemfile.lock',
+  'Manifest.toml',
   'deno.lock',
   'cache',
   '.temp',
@@ -53,9 +57,25 @@ const IGNORED_NAMES = new Set([
   '.hugo_build.lock'
 ])
 
-// Polyglot manifest reader supporting npm (package.json), python (requirements.txt), ruby (Gemfile), deno (deno.json), and binary (ssg-lock.json)
+// Polyglot manifest reader supporting npm (package.json), python (requirements.txt), ruby (Gemfile), deno (deno.json), julia (Project.toml), and binary (ssg-lock.json)
 function readSubmoduleManifest(submoduleAbs, site) {
   const manifestType = site.manifestType || 'npm'
+
+  if (manifestType === 'julia') {
+    const projPath = path.join(submoduleAbs, 'Project.toml')
+    const raw = fs.existsSync(projPath) ? fs.readFileSync(projPath, 'utf-8') : ''
+    const deps = {}
+    const lockPath = path.join(submoduleAbs, 'ssg-lock.json')
+    if (fs.existsSync(lockPath)) {
+      const lockParsed = JSON.parse(fs.readFileSync(lockPath, 'utf-8'))
+      Object.assign(deps, lockParsed.packages || {})
+    }
+    return {
+      allDeps: deps,
+      manifestShortPath: 'Project.toml',
+      manifestRaw: raw || JSON.stringify(deps, null, 2)
+    }
+  }
 
   if (manifestType === 'deno') {
     const denoPath = path.join(submoduleAbs, 'deno.json')
@@ -161,7 +181,7 @@ function computeContentRoute(site, innerRel) {
   const rewrites = site.rewrites || {}
   const effectiveRel = rewrites[innerRel] || innerRel
   const style = site.routeStyle || 'clean'
-  const withoutExt = effectiveRel.replace(/\.(md|mdx|qmd|adoc|typ)$/, '')
+  const withoutExt = effectiveRel.replace(/\.(html\.md\.erb|html\.md|md|mdx|qmd|adoc|typ)$/, '')
 
   if (style === 'hash') {
     if (withoutExt === 'README' || withoutExt === 'index') return `${base}#/`
@@ -227,6 +247,8 @@ function scanSubmoduleTree(submoduleAbs, site) {
         ent.name.endsWith('.woff2') ||
         ent.name.endsWith('.ttf') ||
         ent.name.endsWith('.zip') ||
+        ent.name.endsWith('.hi') ||
+        ent.name.endsWith('.o') ||
         rel === '.bin'
       ) {
         return false
@@ -261,6 +283,9 @@ function scanSubmoduleTree(submoduleAbs, site) {
           else if (site.id === 'jupyter-book-v2') dirNote = '由 myst.yml project.toc children 控制层级'
           else if (site.id === 'antora') dirNote = '由 modules/ROOT/nav.adoc 星号缩进控制层级'
           else if (site.id === 'shiroa') dirNote = '由 book.typ #chapter 函数缩进控制层级'
+          else if (site.id === 'storybook') dirNote = '由 .mdx 内 <Meta title="A/B/C" /> 斜杠路径虚拟化层级'
+          else if (site.id === 'documenter-jl') dirNote = '由 make.jl pages 嵌套数组控制层级'
+          else if (site.id === 'hakyll') dirNote = '由 site.hs match 规则与 customRoute 映射'
           else if (site.routeStyle === 'hash') dirNote = '由 _sidebar.md 控制分组'
           else if (site.isMaster) dirNote = '纯自然子目录'
           else dirNote = '需在配置文件手写注册子分组'
@@ -281,7 +306,7 @@ function scanSubmoduleTree(submoduleAbs, site) {
         let note = null
 
         const isMarkdown =
-          /\.(md|mdx|qmd|adoc|typ)$/.test(ent.name) &&
+          /\.(html\.md\.erb|html\.md|md|mdx|qmd|adoc|typ)$/.test(ent.name) &&
           ent.name !== 'nav.adoc' &&
           ent.name !== 'book.typ' &&
           !relPath.startsWith('templates/')
@@ -330,6 +355,7 @@ function scanSubmoduleTree(submoduleAbs, site) {
           ent.name === 'package.json' ||
           ent.name === 'deno.json' ||
           ent.name === 'requirements.txt' ||
+          ent.name === 'Project.toml' ||
           ent.name === 'ssg-lock.json' ||
           ent.name === 'Gemfile'
         ) {

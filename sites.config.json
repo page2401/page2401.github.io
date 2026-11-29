@@ -2942,6 +2942,591 @@
           "file": "src/pages/05-code-blocks.mdx"
         }
       }
+    },
+    {
+      "id": "markdoc",
+      "family": "Markdoc",
+      "versionSeries": "v0.5 (Stripe 反图灵完备 Schema 方言)",
+      "tagline": "Stripe 官方反 MDX 安全方言：严禁 .md 写 JS，Markdoc.validate 编译期强校验 {% callout %} 与围栏属性",
+      "repo": "page2401/markdoc",
+      "basePath": "/markdoc/",
+      "submoduleDir": "sites/markdoc",
+      "distDir": "sites/markdoc/dist",
+      "buildCommand": "npm run build",
+      "routeStyle": "clean",
+      "primaryPackage": "@markdoc/markdoc",
+      "trackedPackages": [
+        "@markdoc/markdoc",
+        "shiki",
+        "katex",
+        "mermaid",
+        "js-yaml"
+      ],
+      "configFiles": [
+        "markdoc.schema.mjs",
+        "scripts/build.mjs",
+        "package.json"
+      ],
+      "directoryProfile": {
+        "contentRoot": "docs/ (纯净受控 .md 目录 + 根级 markdoc.schema.mjs 治理契约)",
+        "contentPrefix": "docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "01- 文件名前缀 + build.mjs 导航映射",
+        "sidebarMechanism": "构建管线读取受控 Frontmatter 与章节拓扑生成统一三栏文档壳层",
+        "pros": [
+          "反图灵完备的企业级安全边界：禁止在 .md 中 import 或编写任意 JS 表达式，100% 保证全仓文档可做静态 AST 分析与跨端多目标渲染",
+          "编译期 Schema 强类型拦截：通过 Markdoc.validate(ast, schema) 严格校验标签名与枚举属性（如写错 callout type 立即报错阻断构建）",
+          "原生结构化代码块注解：支持 ```ts {% title=\"...\" highlight=\"3,7-9\" %} 直接解析为 AST 属性，配合 Shiki 与 KaTeX SSR 实现正文页零数学脚本"
+        ],
+        "cons": [
+          "默认剥离一切裸 HTML 标签（html: false）：母版原生 <details><summary> 会被转义失效，必须显式注册 {% details summary=\"...\" %} 受控标签",
+          "未内置 GitHub GFM Alert 转换：原始 > [!NOTE] 退化为普通 blockquote，须改写为 {% callout %} 方言",
+          "@markdoc/markdoc 仅提供核心 AST 编译器而非全家桶脚手架，路由壳层、样式与离线检索需宿主工程自行组装"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "docs/ 内容目录与根级 README.md、markdoc.schema.mjs、scripts/build.mjs 彻底隔离",
+        "dirRoutingSidebar": "干净目录路由 (/01-annotations/) + 受控 AST 抽取生成 34.9 KB 结构化 search.json",
+        "frontmatter": "js-yaml 解析 ast.attributes.frontmatter 并注入 Markdoc variables 上下文",
+        "callouts": "受 Schema 枚举强校验的声明式标签：{% callout type=\"warning\" title=\"...\" %} ... {% /callout %}",
+        "details": "安全模型默认禁用裸 <details> HTML，改由受控 {% details summary=\"...\" %} 标签承载折叠内容与内嵌公式",
+        "gfmAlerts": "原样 > [!NOTE] 退化为普通引用块，直观体现受控 Schema 与隐式语法糖的取舍",
+        "mermaid": "自定义 fence 节点识别 mermaid 语言输出容器，仅在 02-diagrams 按需挂载本地 mermaid@12.3.0",
+        "math": "预词法标记为受控 {% math %} 节点，构建期调用 katex.renderToString 直出静态 HTML（0 B 客户端数学 JS）",
+        "buildArtifact": "Node 22 空缓存冷构建仅约 0.8s，100% 零外部 CDN 请求"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "docs/index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "docs/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "docs/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "docs/03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "docs/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "docs/05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "storybook",
+      "family": "Storybook",
+      "versionSeries": "v10.6 (Vite 8 + Addon Docs MDX 3)",
+      "tagline": "全球 91.7k Star 前端组件车间统治者：Manager + iframe.html 双帧样式隔离与 <Canvas> 交互画布（对照 dumi）",
+      "repo": "page2401/storybook",
+      "basePath": "/storybook/",
+      "submoduleDir": "sites/storybook",
+      "distDir": "sites/storybook/storybook-static",
+      "buildCommand": "npm run build",
+      "routeStyle": "clean",
+      "primaryPackage": "storybook",
+      "trackedPackages": [
+        "storybook",
+        "@storybook/react-vite",
+        "@storybook/addon-docs",
+        "react",
+        "vite",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        ".storybook/main.ts",
+        ".storybook/preview.tsx",
+        ".storybook/preview-head.html",
+        ".storybook/manager-head.html",
+        "scripts/postbuild.mjs"
+      ],
+      "directoryProfile": {
+        "contentRoot": "src/docs/*.mdx + src/components/*.stories.tsx (CSF 3 组件车间模型)",
+        "contentPrefix": "src/docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": ".mdx 内 <Meta title=\"Benchmark/01. ...\" /> 斜杠字符串虚拟化排序",
+        "sidebarMechanism": "构建期扫描 glob 汇总为 index.json (v5)，由外层 Manager SPA 渲染组件与文档混合树",
+        "pros": [
+          "业界最彻底的组件样式沙盒隔离：Manager 导航壳层与 iframe.html 预览画布双帧物理隔离，组件 CSS Reset 绝不污染文档外壳",
+          "CSF 3 + MDX 深度联动：通过 <Canvas of={CalloutStories.Warning} /> 一键将真实组件测试用例嵌入文档并提供源码检视",
+          "Storybook 10 接入 Vite 8 Rolldown 构建管线并内置自托管字体，冷构建缩减至约 12.7s"
+        ],
+        "cons": [
+          "双端独立打包体积庞大：Manager 外壳 (5.15 MB) + Preview 画布 (9.10 MB) 合计约 14.7 MB，接近一体式 dumi 的 1.74 倍",
+          "双阶段 MDX 解析断层：阶段一 analyze-mdx.ts 硬编码原生 Acorn 解析忽略 remark-math，含花括号的行内 $e^{i\\pi}$ 会直接触发编译报错",
+          "查询参数路由 (?path=/docs/...) 不利于传统 SEO，且侧栏搜索仅过滤 index.json 标题树而不检索正文代码符号"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "按 .storybook/main.ts stories glob 精准匹配 src/**/*.mdx 与 *.stories.tsx，天然忽略根 README.md",
+        "dirRoutingSidebar": "完全解耦物理目录层级，由 <Meta title=\"A/B/C\" /> 虚拟化侧栏并映射为 ?path=/docs/... 查询路由",
+        "frontmatter": "弃用 YAML 头，统一采用 JSX 声明式 <Meta title=\"...\" /> 组件注册文档节点",
+        "callouts": "设计系统自研 <Callout> React 组件 + <Canvas of={...} /> 实时组件画布展示",
+        "details": "MDX 3 支持标准 HTML <details><summary> 折叠块及内部组件嵌套",
+        "gfmAlerts": "未内置 GFM Alert 插件，原样 > [!NOTE] 退化为普通 blockquote",
+        "mermaid": "通过 parameters.docs.components.code 拦截 language-mermaid 围栏交由本地 mermaid@12.3.0 渲染",
+        "math": "避开 Stage 1 Acorn 花括号冲突后，由 Stage 2 rehype-katex + 本地 KaTeX 0.19 WOFF2 静态渲染",
+        "buildArtifact": "Vite 8 双管线输出至 storybook-static/（disableTelemetry + postbuild 零外链审计）"
+      },
+      "docs": {
+        "index": {
+          "route": "?path=/docs/benchmark-00-%E5%9F%BA%E5%87%86%E6%80%BB%E8%A7%88--docs",
+          "file": "src/docs/00-Overview.mdx"
+        },
+        "01-annotations": {
+          "route": "?path=/docs/benchmark-01-%E4%B8%93%E5%B1%9E%E6%A0%87%E6%B3%A8%E4%B8%8E%E5%85%83%E6%95%B0%E6%8D%AE--docs",
+          "file": "src/docs/01-Annotations.mdx"
+        },
+        "02-diagrams": {
+          "route": "?path=/docs/benchmark-02-%E6%B5%81%E7%A8%8B%E5%9B%BE%E4%B8%8E%E6%97%B6%E5%BA%8F%E5%9B%BE--docs",
+          "file": "src/docs/02-Diagrams.mdx"
+        },
+        "03-math": {
+          "route": "?path=/docs/benchmark-03-%E6%95%B0%E5%AD%A6%E5%85%AC%E5%BC%8F%E6%8E%92%E7%89%88--docs",
+          "file": "src/docs/03-Math.mdx"
+        },
+        "04-directory": {
+          "route": "?path=/docs/benchmark-04-%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84%E4%B8%8E%E8%B7%AF%E7%94%B1%E5%8F%96%E8%88%8D--docs",
+          "file": "src/docs/04-Directory.mdx"
+        },
+        "05-code-blocks": {
+          "route": "?path=/docs/benchmark-05-%E9%AB%98%E9%98%B6%E4%BB%A3%E7%A0%81%E5%9D%97%E4%B8%8E%E8%AF%AD%E6%B3%95%E9%AB%98%E4%BA%AE--docs",
+          "file": "src/docs/05-CodeBlocks.mdx"
+        }
+      }
+    },
+    {
+      "id": "hakyll",
+      "family": "Hakyll",
+      "versionSeries": "v4.16 (Haskell Monad DSL + Pandoc)",
+      "tagline": "跨越 17 年的纯函数式静态编译器经典：以 GHC 强类型 site.hs Monad 规则消灭配置文件，内存直调 Pandoc AST",
+      "repo": "page2401/hakyll",
+      "basePath": "/hakyll/",
+      "submoduleDir": "sites/hakyll",
+      "distDir": "sites/hakyll/_site",
+      "manifestType": "binary",
+      "buildCommand": "bash scripts/build.sh",
+      "routeStyle": "clean",
+      "primaryPackage": "hakyll",
+      "trackedPackages": [
+        "hakyll",
+        "ghc",
+        "pandoc",
+        "skylighting",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "site.hs",
+        "hakyll-benchmark.cabal",
+        "templates/default.html",
+        "css/style.css"
+      ],
+      "directoryProfile": {
+        "contentRoot": "docs/ (由 site.hs match \"docs/**\" 纯函数规则驱动)",
+        "contentPrefix": "docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "01- 文件名前缀 + site.hs / templates 显式导航结构",
+        "sidebarMechanism": "templates/default.html 结合 Hakyll >>= relativizeUrls 编译器组合子自动重写全站任意层级链接",
+        "pros": [
+          "配置即强类型 Haskell 代码：通过 Rules 与 Compiler Monad 编排路由、Pandoc 变换与 JSON 索引汇总，GHC 编译期杜绝配置拼写错误",
+          "同进程直连 Pandoc 与 Skylighting 库：无需启动外部子进程，二进制预热后多线程增量/全量重建仅需约 0.77s",
+          "招牌 >>= relativizeUrls 纯函数组合子：根据输出目录深度自动将根相对路径改写为 ./ 或 ../../，天然免疫二级子路径部署"
+        ],
+        "cons": [
+          "GHC 工具链与函数式门槛高：首次安装 ghc + libghc-hakyll-dev 依赖树体积较大，定制规则需熟悉 Haskell Monad 组合子",
+          "发行版 Pandoc 版本滞后边界：Ubuntu 24.04 捆绑的 pandoc 3.1.3 尚未合入 Ext_alerts（3.2+ 引入），原样 > [!NOTE] 需改用 ::: {.callout} Fenced Divs",
+          "无开箱即用文档主题生态：侧边栏、本页目录、代码组切换与离线搜索 UI 均需在 templates/ 中手工构建"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "site.hs 精确声明 match \"docs/**\"，根级 README.md、site.hs 与 .cabal 天然隔离",
+        "dirRoutingSidebar": "customRoute 纯函数映射干净目录 URL + relativizeUrls 自动适配 /hakyll/ 子路径",
+        "frontmatter": "Pandoc Ext_yaml_metadata_block 原生解析 YAML 头并注入 Hakyll Context ($title$, $description$)",
+        "callouts": "直接复用 Pandoc 原生 Fenced Divs 属性语法：::: {.callout .callout-warning}",
+        "details": "开启 Ext_markdown_in_html_blocks 后原生 <details> 内部代码块与 $f(x)$ 公式均正常编译",
+        "gfmAlerts": "实测 pandoc 3.1.3 尚无 Ext_alerts 构造器（Pandoc 3.2 新增），原始 > [!NOTE] 退化为普通引用块",
+        "mermaid": "Pandoc 输出 <pre class=\"mermaid\">，由本地 mermaid@12.3.0 随深浅色主题渲染 SVG",
+        "math": "Pandoc Ext_tex_math_dollars 编译期精准切分 .math.inline/.display 并还原 \\$ 转义，配合本地 KaTeX 0.19",
+        "buildArtifact": "GHC -O2 -threaded 原生机器码执行（含纯 Haskell Data.Aeson 生成的 24.1 KB search_index.json）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "docs/index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "docs/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "docs/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "docs/03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "docs/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "docs/05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "bridgetown",
+      "family": "Bridgetown",
+      "versionSeries": "v2.2 (Ruby 3.3+ · Serbea + Kramdown)",
+      "tagline": "Ruby 生态继 Jekyll 之后的现代化进化分支：src/ 源码隔离、Zeitwerk 组件加载与 Serbea 管道模板（约 0.32s 构建）",
+      "repo": "page2401/bridgetown",
+      "basePath": "/bridgetown/",
+      "submoduleDir": "sites/bridgetown",
+      "distDir": "sites/bridgetown/output",
+      "manifestType": "ruby",
+      "buildCommand": "/home/antigravity/.local/ruby33-bin/bundle exec bridgetown build",
+      "routeStyle": "clean",
+      "primaryPackage": "bridgetown",
+      "trackedPackages": [
+        "bridgetown",
+        "bridgetown-core",
+        "serbea",
+        "kramdown",
+        "kramdown-parser-gfm",
+        "rouge",
+        "liquid",
+        "roda",
+        "zeitwerk"
+      ],
+      "configFiles": [
+        "config/initializers.rb",
+        "plugins/builders/search_index_builder.rb",
+        "plugins/builders/code_highlight_builder.rb",
+        "src/_data/nav.yml",
+        "src/_layouts/default.serb",
+        "src/_components/callout.rb",
+        "src/_components/callout.serb"
+      ],
+      "directoryProfile": {
+        "contentRoot": "src/ (彻底终结 Jekyll 根级混居包袱 → 输出至无下划线 output/)",
+        "contentPrefix": "src/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "01- 文件名前缀 + src/_data/nav.yml 数据驱动",
+        "sidebarMechanism": "default.serb 遍历 site.data.nav + base_path 自动前缀注入",
+        "pros": [
+          "彻底根治 Jekyll 目录历史包袱：源码收敛进 src/、产物输出至 output/，无需在配置里手写 exclude 屏蔽 README.md 与 Gemfile",
+          "Serbea (.serb) 管道模板 + Zeitwerk 自动加载 Ruby 组件：支持 {%= render Callout.new(...) %} 与 Ruby Range 行高亮 [3, 7..9]",
+          "拥抱现代 Ruby 3.3+ 运行时：全站冷构建仅需约 0.32s，并支持按需开启 Roda 动态全栈路由"
+        ],
+        "cons": [
+          "激进版本门槛：bridgetown 2.2 强制要求 Ruby >= 3.3.0（Ubuntu 24.04 默认 apt Ruby 3.2 无法直接安装）",
+          "全局 Serbea 模板预解析碰撞：默认将 .md 先过 Serbea，正文中含 {{ 的代码或公式须设 template_engine: none 豁免",
+          "底层 Markdown 仍沿用停更于 2019 年的 kramdown-parser-gfm@1.1.0，原始 > [!NOTE] 仍退化为普通 blockquote"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "src/ 内容源目录天然隔离根 README.md、Gemfile、Rakefile 与 plugins/，零 exclude 维护成本",
+        "dirRoutingSidebar": "config/initializers.rb 设置 base_path \"/bridgetown\" 自动为 relative_url 注入前缀并保持扁平 output/",
+        "frontmatter": "YAML Frontmatter + 支持单页声明 template_engine: none 精准关闭模板插值",
+        "callouts": "Zeitwerk 加载 Bridgetown::Component ({%@ Callout %} / {%= render Callout.new %}) + Kramdown {: .callout}",
+        "details": "Kramdown <details markdown=\"1\"> 原生支持折叠块内嵌 Rouge 高亮与公式，内置 ==高亮文本== 扩展",
+        "gfmAlerts": "沿用 kramdown-parser-gfm@1.1.0，原始 > [!NOTE] 退化为普通引用块",
+        "mermaid": "保留标准 ```mermaid 围栏由本地 mermaid@12.3.0 随 data-theme 深浅色重绘",
+        "math": "03-math.md 启用 template_engine: none 避开双花括号冲突，配合本地 KaTeX 0.19 渲染",
+        "buildArtifact": "Ruby 3.3.6 极速编译至 output/（SiteBuilder 插件同步生成 27.3 KB search_index.json）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "src/index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "src/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "src/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "src/03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "src/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "src/05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "middleman",
+      "family": "Middleman",
+      "versionSeries": "v4.6 (Ruby 经典对手 · ERB + Rack)",
+      "tagline": "Ruby 黄金时代与 Jekyll 分庭抗礼的工程派劲敌（Slate 底层引擎）：Tilt 多重后缀链（.html.md.erb）与 relative_assets",
+      "repo": "page2401/middleman",
+      "basePath": "/middleman/",
+      "submoduleDir": "sites/middleman",
+      "distDir": "sites/middleman/build",
+      "manifestType": "ruby",
+      "buildCommand": "bundle exec middleman build",
+      "routeStyle": "clean",
+      "primaryPackage": "middleman",
+      "trackedPackages": [
+        "middleman",
+        "middleman-syntax",
+        "kramdown",
+        "kramdown-parser-gfm",
+        "rouge",
+        "erubi",
+        "tilt",
+        "padrino-helpers",
+        "rack"
+      ],
+      "configFiles": [
+        "config.rb",
+        "data/nav.yml",
+        "source/layouts/layout.erb",
+        "source/search_index.json.erb",
+        "source/stylesheets/site.css",
+        "source/javascripts/site.js"
+      ],
+      "directoryProfile": {
+        "contentRoot": "source/ (Rails/Sinatra 风格源目录隔离 + Tilt 多后缀编译链)",
+        "contentPrefix": "source/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "01- 文件名前缀 + data/nav.yml 声明式导航",
+        "sidebarMechanism": "layout.erb 结合 link_to + relative_links 按页面目录深度自动计算相对路径",
+        "pros": [
+          "精妙的 Tilt 多重后缀显式编译链：仅 .html.md.erb 经过 ERB 预解析，纯 .html.md 完全跳过模板层，从根源杜绝代码与公式花括号/标签误伤",
+          "原生 activate :relative_assets 与 relative_links：无需硬编码 baseurl 即可使同一份 build/ 产物自适应根路径与 /middleman/ 多级子路径",
+          "强大的 config.rb Ruby 可编程性：十余行代码即可串联 Rouge::Formatters::HTMLLineHighlighter 实现自定义行高亮"
+        ],
+        "cons": [
+          "历史依赖老化：middleman-core 4.6 仍强依赖已废弃的 C++ sassc (~> 2.0)，且 Ruby 3.2+ 须手动在 Gemfile 补齐 ostruct/bigdecimal/csv 等标准库",
+          "Padrino 块级 Helper 陷阱：<% callout do %> 不可写成 Rails 习惯的 <%= callout do %>，否则直接抛出 Ruby SyntaxError",
+          "middleman-syntax 默认将未知语言围栏回退为 plaintext 抹除 language-mermaid 类名，须在 config.rb 显式放行 mermaid"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "source/ 源目录物理隔离根 README.md、Gemfile 与 config.rb，after_build 钩子自动守护 build/.nojekyll",
+        "dirRoutingSidebar": "activate :directory_indexes 干净路由 + relative_links 基于 Sitemap 资源路径自动换算相对层级",
+        "frontmatter": "YAML Frontmatter（current_page.data 访问标题与描述）",
+        "callouts": "Padrino 风格 ERB 块级 Helper：<% callout \"warning\", \"标题\" do %> ... <% end %> + Kramdown {: .callout}",
+        "details": "Kramdown <details markdown=\"1\"> 支持折叠容器内嵌语法高亮与数学公式",
+        "gfmAlerts": "底层同为 kramdown-parser-gfm@1.1.0，原始 > [!NOTE] 退化为普通 blockquote",
+        "mermaid": "config.rb 拦截保护 mermaid 围栏免遭 Rouge 降级，由本地 mermaid@12.3.0 渲染",
+        "math": "03-math.html.md 不带 .erb 后缀零模板干扰直通 Kramdown + 本地 KaTeX 0.19",
+        "buildArtifact": "Middleman Sitemap 编译输出至 build/（含 search_index.json.erb 生成的 27.4 KB 离线索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "source/index.html.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "source/01-annotations.html.md.erb"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "source/02-diagrams.html.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "source/03-math.html.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "source/04-directory/index.html.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "source/05-code-blocks.html.md.erb"
+        }
+      }
+    },
+    {
+      "id": "cobalt",
+      "family": "Cobalt",
+      "versionSeries": "v0.20 (Rust 单二进制 · Liquid + syntect)",
+      "tagline": "Rust 生态最早期的静态生成器先驱：以 YAML + Shopify 标准 Liquid 对标 Zola 的 TOML + Tera（约 0.41s 构建）",
+      "repo": "page2401/cobalt",
+      "basePath": "/cobalt/",
+      "submoduleDir": "sites/cobalt",
+      "distDir": "sites/cobalt/_site",
+      "manifestType": "binary",
+      "buildCommand": "/home/antigravity/.local/bin/cobalt build",
+      "routeStyle": "clean",
+      "primaryPackage": "cobalt",
+      "trackedPackages": [
+        "cobalt",
+        "pulldown-cmark",
+        "liquid",
+        "syntect",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "_cobalt.yml",
+        "_layouts/default.liquid",
+        "_includes/callout.liquid",
+        "_data/nav.yml",
+        "_syntaxes/TypeScript.sublime-syntax"
+      ],
+      "directoryProfile": {
+        "contentRoot": "/ (_cobalt.yml + _layouts / _includes / _data 类 Jekyll 亲和目录模型)",
+        "contentPrefix": "",
+        "excludedContentFiles": [
+          "README.md"
+        ],
+        "orderingMechanism": "01- 文件名前缀 + _data/nav.yml 集中维护侧边栏",
+        "sidebarMechanism": "_layouts/default.liquid 遍历 site.data.nav 渲染多级目录",
+        "pros": [
+          "零语言运行时依赖的 Rust 原生速度：单二进制空缓存冷构建仅约 413ms，比传统 Ruby Jekyll 快一个数量级",
+          "保留 YAML Frontmatter 与标准 index.md 直觉：无需像 Zola 那样全仓改写 +++ TOML 头与强制 _index.md 分支契约",
+          "精准页级模板开关 templated: false：既支持在需组件页调用 Liquid {% include %}，又能让代码/公式页一键关闭模板预解析"
+        ],
+        "cons": [
+          "Serde 严格拒绝未知顶层 Frontmatter 字段（#[serde(deny_unknown_fields)]）：自定义元数据必须嵌套在 data: 键下，否则直接阻断编译",
+          "liquid-rust 严格执行 Shopify 冒号语法（type: \"warning\"），直接粘贴 Jekyll 等号语法（type=\"warning\"）会触发解析报错",
+          "v0.20 未开启 pulldown-cmark 的 GFM Alert 与 Math 扩展：> [!NOTE] 退化为普通引用块，块级公式换行 \\\\ 需双写转义，且需向 _syntaxes/ 补充 TS 语法文件"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "根级平铺配合 _cobalt.yml ignore 清单隔离 README.md 与 ssg-lock.json，下划线目录存放模板与语法扩展",
+        "dirRoutingSidebar": "pages.default.permalink 配置干净目录路由 + _data/nav.yml 驱动侧栏",
+        "frontmatter": "Serde 强类型校验的 16 个标准 YAML 顶层字段（自定义扩展归入 data:，模板开关为 templated: false）",
+        "callouts": "Shopify 标准 Liquid 冒号包含：{% include \"callout.liquid\" type: \"warning\", title: \"...\" %}",
+        "details": "pulldown-cmark 直通原生 HTML <details><summary> 容器",
+        "gfmAlerts": "Cobalt 0.20 未启用 pulldown-cmark ENABLE_GFM，原始 > [!NOTE] 退化为普通 blockquote",
+        "mermaid": "syntect 默认剥离未知围栏语言类名，客户端按图表语法特征自动挂载本地 mermaid@12.3.0",
+        "math": "启用 templated: false 配合双反斜杠保护换行，由本地 KaTeX 0.19 零外链渲染",
+        "buildArtifact": "Rust 单二进制约 0.41s 输出至 _site/（含 _syntaxes/ TS 词法着色与 search_index.json）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "documenter-jl",
+      "family": "Documenter.jl",
+      "versionSeries": "v1.20 (Julia 1.11 科研计算文档标准)",
+      "tagline": "Julia 科学计算官方钦定文档引擎：偶数反引号 ``...`` 公式、```@meta 块与 prerender 构建期高亮（对照 Sphinx / Quarto）",
+      "repo": "page2401/documenter-jl",
+      "basePath": "/documenter-jl/",
+      "submoduleDir": "sites/documenter-jl",
+      "distDir": "sites/documenter-jl/build",
+      "manifestType": "julia",
+      "buildCommand": "/home/antigravity/.local/bin/julia --project=. make.jl",
+      "routeStyle": "clean",
+      "primaryPackage": "Documenter.jl",
+      "trackedPackages": [
+        "Documenter.jl",
+        "julia",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "make.jl",
+        "Project.toml",
+        "ssg-lock.json",
+        "src/assets/documenter.js",
+        "src/assets/init.css"
+      ],
+      "directoryProfile": {
+        "contentRoot": "src/ (由根级 make.jl makedocs pages 嵌套数组驱动 → 输出至 build/)",
+        "contentPrefix": "src/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "make.jl pages = [...] 有序嵌套数组显式编排",
+        "sidebarMechanism": "makedocs 自动生成层级侧栏与上下章跳转（含数字序号标题须写为 \"04\\\\. ...\" 防 Markdown 列表报错）",
+        "pros": [
+          "Julia 科研生态原生一等公民：Project.toml + Manifest.toml 锁死精确哈希复现，支持 @example 编译期实时求值与 Doctest",
+          "巧妙避开字符串插值冲突的数学语法：偶数个反引号 ``E = mc^2`` 解析为 LaTeX 行内公式，奇数个反引号解析为代码，彻底告别反斜杠双重转义",
+          "开启 Documenter.HTML(prerender = true) 后在构建期预渲染静态 .hljs-* 词法着色，同时产出 search_index.js 与 Intersphinx objects.inv"
+        ],
+        "cons": [
+          "不兼容 YAML Frontmatter 与块级 $$...$$：开篇 --- 会被解析为 <hr> 分割线（须改用 ```@meta 块），$$...$$ 会触发 Julia $ 插值报错（须改用 ```math 围栏）",
+          "默认重度依赖 cdnjs 外链：原生模板注入 6 个 Cloudflare CDN 样式与 RequireJS 动态拉取脚本，离线环境须在 make.jl 后置剥离本地化",
+          "上游默认 search.js 存在非 ASCII 剥离缺陷（纯中文查询被正则清空），需自定义轻量检索适配器直接消费 documenterSearchIndex"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "src/ 存放全部基准文档，根级 make.jl、Project.toml 与 README.md 天然隔离",
+        "dirRoutingSidebar": "prettyurls = true 干净目录路由 + make.jl pages 数组驱动多级侧栏",
+        "frontmatter": "不支持 YAML --- 头（会渲染为 <hr>），原生地道写法为 ```@meta Description = \"...\" ``` 块",
+        "callouts": "Julia Markdown 标准库原生支持 !!! note / !!! tip \"标题\" / !!! warning / !!! danger 四空格缩进提示块",
+        "details": "默认转义内联 HTML，原生 <details><summary> 必须包裹在 ```@raw html ... ``` 围栏内",
+        "gfmAlerts": "未内置 GitHub [!NOTE] 解析扩展，原始 > [!NOTE] 退化为普通 blockquote",
+        "mermaid": "本地挂载 mermaid@12.3.0 并联动 theme--documenter-dark / data-theme 深浅色重绘",
+        "math": "双反引号 ``...`` 行内公式 + ```math 块级公式，配合本地 KaTeX 0.19 WOFF2 零外链渲染",
+        "buildArtifact": "Julia 1.11 JIT 编译输出至 build/（prerender 静态高亮 + 26 KB search_index.js）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "src/index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "src/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "src/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "src/03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "src/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "src/05-code-blocks.md"
+        }
+      }
     }
   ]
 }

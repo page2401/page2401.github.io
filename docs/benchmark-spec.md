@@ -33,15 +33,15 @@ description: "从主仓 docs/*.md 母版派生适配新静态网站生成器子�
 
 ## 3. 派生接入新版本子模块的标准 4 步流程
 
-例如将图鉴中的候选生成器升级为实测子模块（当前已挂载 **34 座**跨语言独立子模块仓库，全景档案共 **36 款**）：
+例如将图鉴中的候选生成器升级为实测子模块（当前已挂载 **41 座**跨语言独立子模块仓库，全景档案共 **46 款**）：
 
-1. **创建带版本号的独立仓库**：在 `page2401` 组织下创建公开仓库 `page2401/<ssg-version>`，补齐仓库 `Description` 与 `Website`（`https://page.2401.xyz/<ssg-version>/`）；`main` 分支仅存放纯工程源码、由 `docs/*.md`（或 `.mdx` / `.qmd` / `.adoc` / `.typ`）派生适配的文档及 `.github/workflows/deploy-page.yml`（构建输出必须包含 `.nojekyll` 并推送到孤儿分支 `page`）。
+1. **创建带版本号的独立仓库**：在 `page2401` 组织下创建公开仓库 `page2401/<ssg-version>`，补齐仓库 `Description` 与 `Website`（`https://page.2401.xyz/<ssg-version>/`）；`main` 分支仅存放纯工程源码、由 `docs/*.md`（或 `.mdx` / `.qmd` / `.adoc` / `.typ` / `.html.md.erb`）派生适配的文档及 `.github/workflows/deploy-page.yml`（构建输出必须包含 `.nojekyll` 并推送到孤儿分支 `page`）。
 2. **启用子仓库 GitHub Pages**：将 `page2401/<ssg-version>` 的 GitHub Pages 发布源设为 `page` 分支 `/`，即可自动通过 `https://page.2401.xyz/<ssg-version>/` 同源访问。
 3. **挂载 Git Submodule**：在主仓库执行：
    ```bash
    git submodule add -b main https://github.com/page2401/<ssg-version>.git sites/<ssg-version>
    ```
-4. **注册到 `sites.config.json` 并维护 `docs/sites/<ssg-version>.json`**：在主仓库 `sites.config.json` 的 `sites` 数组追加该子模块目录、`manifestType`（`npm` / `python` / `deno` / `ruby` / `binary`）、精确跟踪包名与 6 篇基准章节映射，并在 [`docs/sites/`](./sites/index.md) 维护同名 `<ssg-version>.json` 与 `<ssg-version>.md`，运行实测与同步脚本后推送即可生效。
+4. **注册到 `sites.config.json` 并维护 `docs/sites/<ssg-version>.json`**：在主仓库 `sites.config.json` 的 `sites` 数组追加该子模块目录、`manifestType`（`npm` / `python` / `julia` / `deno` / `ruby` / `binary`）、精确跟踪包名与 6 篇基准章节映射，并在 [`docs/sites/`](./sites/index.md) 维护同名 `<ssg-version>.json` 与 `<ssg-version>.md`，运行实测与同步脚本后推送即可生效。
 
 ---
 
@@ -49,12 +49,14 @@ description: "从主仓 docs/*.md 母版派生适配新静态网站生成器子�
 
 在真实生产环境中，许多主流静态网站生成器默认向页面注入 `fonts.googleapis.com` / `fonts.gstatic.com`、`cdn.jsdelivr.net`、`unpkg.com`、`cdnjs.cloudflare.com` 甚至运行时 `api.github.com` 请求——这不仅在离线内网或部分跨境网络受限地区会导致**长达数秒的白屏阻塞（FOIT）乃至公式/图表彻底瘫痪**，还会引入第三方 CDN 版本漂移污染性能基准。
 
-因此，对比总站自身及全部 34 座实测子站强制执行 **`strictZeroCdn: true`** 铁律：**Headless Chromium 打开任意章节时，跨源外部 HTTP 请求数必须严格为 `0`**。实测总结出的高频框架默认外链陷阱与自描述解法如下：
+因此，对比总站自身及全部 41 座实测子站强制执行 **`strictZeroCdn: true`** 铁律：**Headless Chromium 打开任意章节时，跨源外部 HTTP 请求数必须严格为 `0`**。实测总结出的高频框架默认外链陷阱与自描述解法如下：
 
 | 框架 / 主题 | 默认隐藏的外部请求源 | 零外链（`strictZeroCdn`）标准关闭或本地化方案 |
 | :--- | :--- | :--- |
 | **主站门户 (`page2401.github.io`)** | 网页端习惯引入 Google Fonts | 全站 CSS 统一采用系统级无衬线与等宽字体栈（`system-ui` / `"Noto Sans SC"` / `ui-monospace`），零外部字体请求 |
 | **`mkdocs-material` / `zensical`** | 默认拉取 Google Fonts (`Roboto` / `Inter`)；Zensical 默认 `.mermaid` 拉取 `unpkg.com` 且顶栏轮询 `api.github.com` | 显式声明 `font: false`（或 `[project.theme] font = false`）；自定义 `zensical-mermaid` 围栏挂载本地 `mermaid@12.3.0`；覆写 `partials/source.html` |
+| **`documenter-jl` (`Documenter.HTML`)** | 默认向 `cdnjs.cloudflare.com` 请求 RequireJS、KaTeX、highlight.js、FontAwesome，并加载 `fonts.googleapis.com` (`Lato` / `Roboto Mono`) | 在 `make.jl` 构建后置阶段统一剥离 `cdnjs` / Google Fonts `<link>` 与 `<script>`，替换为同源 `assets/vendor/` 本地静态资产 |
+| **`storybook` (`@storybook/react-vite`)** | 默认开启 CLI/浏览器匿名遥测；旧版主题常引用 Google Fonts `Nunito Sans`（v10.6 已自托管 `.woff2`，但仍会重复拷贝根级字体） | 在 `.storybook/main.ts` 声明 `core: { disableTelemetry: true }`，并通过 `postbuild.mjs` 扫描清零任何潜在跨源字体引用 |
 | **`quarto` (Bootswatch 主题)** | `cosmo` 等内置主题在 Sass 编译期硬编码 `@import url("https://fonts.googleapis.com/...")` | 挂载自定义 SCSS 文件声明 `/*-- scss:defaults --*/ $web-font-path: false;` 并打包本地 KaTeX 资源 |
 | **`quartz` v4** | `Plugin.CustomOgImages` / 排版插件默认从 Google Fonts 拉取字体 | 在 `quartz.config.ts` 的 `theme` 中显式设置 `fontOrigin: "local"` |
 | **`antora` 默认 UI Bundle** | 官方 `ui-bundle.zip` 样式表内含 Google Fonts `Roboto` 引用 | 通过 `supplemental-ui/partials/head-styles.hbs` 剔除外链并注入本地 KaTeX + Mermaid 静态资产 |

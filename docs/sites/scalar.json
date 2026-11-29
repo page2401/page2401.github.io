@@ -1,0 +1,129 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "scalar",
+  "order": 45,
+  "name": "Scalar",
+  "versionNote": "Modern OpenAPI Reference & Interactive Client (Vue 3 / Universal)",
+  "mounted": false,
+  "sitePath": "sites/scalar",
+  "websiteUrl": "https://scalar.com/",
+  "githubUrl": "https://github.com/scalar/scalar",
+  "companionGithubUrls": [],
+  "packageUrl": "https://www.npmjs.com/package/@scalar/api-reference",
+  "ecosystem": "vue",
+  "tags": [
+    "openapi",
+    "api-reference",
+    "vue3",
+    "interactive-playground",
+    "llms-txt",
+    "ai-native",
+    "saas-docs"
+  ],
+  "lifecycle": {
+    "startedAt": "2023-09-29",
+    "activePeriod": "2023–至今爆发式增长（迅速成为 FastAPI / Hono / Elysia / NestJS / Nitro 现代后端框架内置或首选的 Swagger UI 替代标杆）",
+    "deprecatedAt": "开源核心专注于 OpenAPI 3.x 交互参考界面（@scalar/api-reference），完整多章节 Markdown 知识库托管属于 Scalar Guides 商业云服务",
+    "isEol": false,
+    "summary": "始于 2023-09 · 新一代高颜值交互式 OpenAPI 参考文档与内置 HTTP 调试台标杆"
+  },
+  "libs": {
+    "runtime": "Universal Browser / Node.js / Edge（单 HTML 挂载或嵌入 Vue / React / Astro / VitePress）",
+    "bundler": "Vite + Turbo Monorepo (@scalar/api-reference 独立打包或 Scalar Cloud 托管)",
+    "uiFramework": "Vue 3 (组合式 API 构建核心渲染层，并提供 @scalar/api-reference-react 跨框架封装)",
+    "markdownEngine": "OpenAPI 3.0 / 3.1 JSON/YAML Schema 驱动 + 内嵌 GFM 描述解析",
+    "codeHighlight": "CodeMirror 6 + Shiki / Prism 多语言请求片段生成 (@scalar/snippetz)",
+    "searchEngine": "内置客户端 Fuse.js 端点/Schema 模态检索 (⌘K) + llms.txt 导出",
+    "mathLib": "聚焦 API Schema 字段约束展示（非科研公式引擎）",
+    "diagramLib": "OpenAPI 数据模型层级树（Markdown 描述块需宿主框架负责图表）",
+    "coreLibs": [
+      "@scalar/api-reference",
+      "@scalar/api-client",
+      "@scalar/openapi-parser",
+      "@scalar/snippetz",
+      "vue"
+    ]
+  },
+  "matrix": {
+    "tagline": "终结陈旧 Swagger UI 的现代开源标杆：三栏式高密度交互布局 + 开箱即用离线 API Client 调试器 + 25+ 语言代码生成",
+    "stack": "OpenAPI 3.1 Spec + @scalar/api-reference (Vue 3 内核) + @scalar/api-client",
+    "directoryModel": "以 openapi.yaml / openapi.json 的 tags 与 paths 自动派生左侧树状分组，而非传统文件夹 *.md 路由",
+    "calloutDialect": "主要通过 OpenAPI description 字段内的标准 Markdown 及 x-scalar-* 扩展字段表达接口契约告警",
+    "diagramAndMath": "专精 REST / OpenAPI 交互沙盒与请求代码拼装，工程实践中常作为插件嵌入 VitePress、Starlight、Docusaurus 或 Fumadocs"
+  },
+  "github": {
+    "fetchedAt": "2026-11-29T13:19:02.908Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "scalar/scalar",
+    "url": "https://github.com/scalar/scalar",
+    "role": "",
+    "description": "Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2023-08-16T13:42:32Z",
+    "createdYear": 2023,
+    "pushedAt": "2026-11-29T05:41:39Z",
+    "updatedAt": "2026-11-29T12:56:41Z",
+    "stars": 16474,
+    "forks": 982,
+    "openIssues": 3,
+    "totalCommits": 8337,
+    "peakYear": 2026,
+    "peakCommits": 2617,
+    "latestRelease": {
+      "tagName": "release-2026-11-26-b4a8e17",
+      "publishedAt": "2026-11-26T17:03:28Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "release-2026-11-26-b4a8e17",
+        "publishedAt": "2026-11-26T17:03:28Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-25-2f1bf7b",
+        "publishedAt": "2026-11-25T11:35:11Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-22-d43558d",
+        "publishedAt": "2026-11-22T22:42:19Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-20-6cc3db1",
+        "publishedAt": "2026-11-20T05:35:06Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-19-8abbb53",
+        "publishedAt": "2026-11-19T22:22:40Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 1203,
+      "2024": 2436,
+      "2025": 2081,
+      "2026": 2617
+    }
+  }
+}

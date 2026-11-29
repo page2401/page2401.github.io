@@ -1,0 +1,182 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "cobalt",
+  "order": 43,
+  "name": "Cobalt",
+  "versionNote": "v0.20 (Rust 单二进制 · Liquid + pulldown-cmark)",
+  "mounted": true,
+  "sitePath": "sites/cobalt",
+  "subsiteRepoUrl": "https://github.com/page2401/cobalt",
+  "previewUrl": "https://page.2401.xyz/cobalt/",
+  "websiteUrl": "https://cobalt-org.github.io/",
+  "githubUrl": "https://github.com/cobalt-org/cobalt.rs",
+  "companionGithubUrls": [],
+  "packageUrl": "https://crates.io/crates/cobalt-bin",
+  "ecosystem": "native",
+  "tags": [
+    "ssg",
+    "rust",
+    "single-binary",
+    "liquid",
+    "pulldown-cmark",
+    "syntect",
+    "fast-build"
+  ],
+  "lifecycle": {
+    "startedAt": "2014-11-16",
+    "activePeriod": "2014–至今稳健维护（Rust 生态最早期的静态网站生成器先驱之一，由 Cargo 核心维护者 Ed Page 长期主导维护 `cobalt.rs` 与 `liquid-rust`）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2014-11 · Rust 单二进制 Liquid 模板派代表（与 Zola 的 Tera 模板形成 Rust 双星对照）"
+  },
+  "libs": {
+    "runtime": "Rust 原生单二进制 (零外部运行时依赖)",
+    "bundler": "cobalt build 单体并行静态编译器",
+    "uiFramework": "liquid-rust 强校验模板引擎 (_layouts/*.liquid + _includes/*.liquid)",
+    "markdownEngine": "pulldown-cmark (Rust 官方级 CommonMark/GFM 解析器)",
+    "codeHighlight": "syntect (基于 Sublime Text 语法定义的服务端词法着色)",
+    "searchEngine": "Liquid 模板遍历 collections.pages.pages 编译期直出 search_index.json",
+    "mathLib": "本地 KaTeX 0.19 渲染",
+    "diagramLib": "本地 Mermaid 12.3 图表渲染",
+    "coreLibs": [
+      "cobalt-bin",
+      "liquid",
+      "pulldown-cmark",
+      "syntect",
+      "katex",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "cobalt": "0.20.4",
+      "pulldown-cmark": "0.12.2",
+      "liquid": "0.26.9",
+      "syntect": "5.2.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "把 Jekyll 的 YAML + Liquid 亲切心智装进百毫秒级 Rust 单二进制：无需学习 TOML 与 `_index.md` 严苛契约，直接享受原生机器码速度",
+    "stack": "Cobalt 0.20 + liquid-rust + pulldown-cmark + syntect",
+    "directoryModel": "`_cobalt.yml` + `_layouts/` + `_includes/` + `_data/` 经典下划线系统目录约定，天然对标 Jekyll 迁移路径",
+    "calloutDialect": "Shopify 标准 Liquid 冒号局部包含：`{% include \"callout.liquid\" type: \"warning\", title: \"...\" %}`（配合 `templated: false` 按页豁免插值）",
+    "diagramAndMath": "Serde 严格校验 Frontmatter 未知字段；默认对 `.md` 执行 `liquid-rust` 预解析，含复杂代码或公式页设 `templated: false` 即可零冲突直通"
+  },
+  "github": {
+    "fetchedAt": "2026-11-29T13:45:47.126Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "cobalt-org/cobalt.rs",
+    "url": "https://github.com/cobalt-org/cobalt.rs",
+    "role": "",
+    "description": "Static site generator written in Rust",
+    "primaryLanguage": "Rust",
+    "license": "Apache-2.0",
+    "defaultBranch": "master",
+    "isArchived": false,
+    "createdAt": "2014-10-28T16:04:40Z",
+    "createdYear": 2014,
+    "pushedAt": "2026-11-28T03:06:42Z",
+    "updatedAt": "2026-11-23T17:28:47Z",
+    "stars": 1539,
+    "forks": 112,
+    "openIssues": 73,
+    "totalCommits": 2363,
+    "peakYear": 2017,
+    "peakCommits": 390,
+    "latestRelease": {
+      "tagName": "v0.20.4",
+      "publishedAt": "2026-02-19T19:00:35Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v0.20.4",
+        "publishedAt": "2026-02-19T19:00:35Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.20.3",
+        "publishedAt": "2026-02-02T18:37:12Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.20.0",
+        "publishedAt": "2025-04-10T21:59:35Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.19.12",
+        "publishedAt": "2025-04-10T21:19:52Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.19.8",
+        "publishedAt": "2025-03-04T19:48:14Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 64,
+      "2015": 84,
+      "2016": 168,
+      "2017": 390,
+      "2018": 319,
+      "2019": 167,
+      "2020": 158,
+      "2021": 139,
+      "2022": 198,
+      "2023": 140,
+      "2024": 184,
+      "2025": 163,
+      "2026": 189
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T13:40:11.023Z",
+    "buildCommand": "cobalt build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 442,
+    "totalFiles": 35,
+    "totalBytes": 6208458,
+    "htmlFiles": 8,
+    "htmlBytes": 82335,
+    "jsFiles": 4,
+    "jsBytes": 5824782,
+    "jsGzipBytes": 1673608,
+    "cssFiles": 2,
+    "cssBytes": 37507,
+    "cssGzipBytes": 6391,
+    "otherBytes": 263834,
+    "entryHtmlBytes": 13284,
+    "proseScriptCount": 5,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Cobalt Liquid 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Cobalt Liquid 静态索引 (search_index.json)",
+      "indexBytes": 4042,
+      "indexFiles": 1,
+      "cjkStrategy": "构建期全站快照导出 + 客户端中英子串即时匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "利用编译器构建期规则（Haskell Rules / Ruby SiteBuilder / Sitemap / Liquid）直接输出全站 JSON 快照，客户端中英子串匹配无分词死角"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 428,
+      "proseReadyMs": 888,
+      "warmNavMs": 186,
+      "diagramReadyMs": 1734,
+      "proseTransferBytes": 1693502,
+      "proseRequests": 7
+    }
+  }
+}

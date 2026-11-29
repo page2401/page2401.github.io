@@ -117,6 +117,23 @@ function auditSubsiteSearch(site) {
       note: 'Zensical 取代旧版 MkDocs search_index.json，由 Rust 内核极速导出紧凑 search.json 供客户端即时检索'
     }
   }
+  if (rootSearchJson && site.id === 'markdoc') {
+    const raw = fs.readFileSync(rootSearchJson.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Markdoc AST 静态检索 (search.json)',
+      indexBytes: rootSearchJson.size,
+      indexFiles: 1,
+      cjkStrategy: '受控 AST 纯文本抽取 + 客户端中英子串匹配',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'Markdoc AST 无任意 JSX 噪声，构建期可直接从已校验节点树零失真提取章节标题、正文与代码块构建 search.json'
+    }
+  }
 
   // 2b. Jupyter Book v2 / mystmd (myst.search.json)
   const mystSearch = files.find(
@@ -328,11 +345,32 @@ function auditSubsiteSearch(site) {
       // ignore
     }
     if (Array.isArray(parsed.docs)) {
-      // MkDocs Material format
       const langs = parsed.config?.lang || ['en']
       const hasZh = langs.some((l) => l === 'zh' || l === 'ja')
-      const joinedText = parsed.docs.map((d) => `${d.title} ${d.text}`).join('\n')
-      const hasCode = /resolveRoute|nojekyll/i.test(joinedText)
+      const joinedText = parsed.docs
+        .map((d) => `${d.title || ''} ${d.text || ''} ${d.content || ''} ${d.body || ''}`)
+        .join('\n')
+      const hasCjk = joinedText.includes('数学公式') || joinedText.includes('代码块')
+      const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(joinedText)
+      if (site.id !== 'mkdocs-material') {
+        const customEngineLabels = {
+          hakyll: 'Hakyll Rules 静态索引 (search_index.json)',
+          bridgetown: 'Bridgetown SiteBuilder 索引 (search_index.json)',
+          middleman: 'Middleman Sitemap 索引 (search_index.json)',
+          cobalt: 'Cobalt Liquid 静态索引 (search_index.json)'
+        }
+        return {
+          supported: true,
+          engine: customEngineLabels[site.id] || '构建期 JSON 静态索引 (search_index.json)',
+          indexBytes: lunrJson.size,
+          indexFiles: 1,
+          cjkStrategy: '构建期全站快照导出 + 客户端中英子串即时匹配',
+          cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+          mixedQueryRecall: 'full',
+          codeSymbolRecall: hasCode ? 'full' : 'partial',
+          note: '利用编译器构建期规则（Haskell Rules / Ruby SiteBuilder / Sitemap / Liquid）直接输出全站 JSON 快照，客户端中英子串匹配无分词死角'
+        }
+      }
       return {
         supported: true,
         engine: 'MkDocs Material Lunr 索引',
@@ -362,6 +400,81 @@ function auditSubsiteSearch(site) {
         codeSymbolRecall: hasCode ? 'full' : 'partial',
         note: 'HonKit 内置 honkit-plugin-lunr 生成预编译 trie 树，英文与 API 名命中率高，但连续中文长句不拆词'
       }
+    }
+    const items = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed.pages)
+        ? parsed.pages
+        : Array.isArray(parsed.entries)
+          ? parsed.entries
+          : Array.isArray(parsed.items)
+            ? parsed.items
+            : null
+    if (items) {
+      const joined = JSON.stringify(items)
+      const hasCjk = joined.includes('数学公式') || joined.includes('代码块')
+      const hasMixed = /katex|mermaid/i.test(joined)
+      const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(joined)
+      const engineLabels = {
+        hakyll: 'Hakyll Rules 静态索引 (search_index.json)',
+        bridgetown: 'Bridgetown SiteBuilder 索引 (search_index.json)',
+        middleman: 'Middleman Sitemap 索引 (search_index.json)',
+        cobalt: 'Cobalt Liquid 静态索引 (search_index.json)'
+      }
+      return {
+        supported: true,
+        engine: engineLabels[site.id] || '构建期 JSON 静态索引 (search_index.json)',
+        indexBytes: lunrJson.size,
+        indexFiles: 1,
+        cjkStrategy: '构建期全站快照导出 + 客户端中英子串即时匹配',
+        cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+        mixedQueryRecall: hasMixed ? 'full' : 'partial',
+        codeSymbolRecall: hasCode ? 'full' : 'partial',
+        note: '利用编译器构建期规则（Haskell Rules / Ruby SiteBuilder / Liquid 集合遍历）直接输出全站 JSON 快照，客户端中英子串匹配无分词死角'
+      }
+    }
+  }
+
+  // 9b. Julia Documenter.jl built-in search_index.js (documenterSearchIndex)
+  const documenterIdx = files.find((f) => f.rel === 'search_index.js')
+  if (documenterIdx) {
+    const raw = fs.readFileSync(documenterIdx.full, 'utf-8')
+    const docJs = files.find((f) => f.rel.endsWith('assets/documenter.js'))
+    const docJsRaw = docJs ? fs.readFileSync(docJs.full, 'utf-8') : ''
+    const hasCustomCjkAdapter = docJsRaw.includes('documenterSearchIndex')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Documenter.jl 内置离线索引 (search_index.js)',
+      indexBytes: documenterIdx.size,
+      indexFiles: 1,
+      cjkStrategy: hasCustomCjkAdapter
+        ? 'search_index.js UTF-8 全文分节载荷 + 本地 CJK 子串检索适配'
+        : '默认 search.js 正则剥离非 ASCII 字符 (纯中文查询会被清空)',
+      cjkPhraseRecall: hasCjk && hasCustomCjkAdapter ? 'full' : hasCjk ? 'partial' : 'none',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: '实测上游 search_index.js 完整导出了中文段落，但官方默认 search.js 正则 [^a-zA-Z0-9...] 会把纯中文词条清空；本子站在本地无外链适配器中直接读取 documenterSearchIndex 打通完整中英召回'
+    }
+  }
+
+  // 9c. Storybook CSF Story/Docs Index (index.json)
+  const sbIndex = site.id === 'storybook' ? files.find((f) => f.rel === 'index.json') : null
+  if (sbIndex) {
+    const raw = fs.readFileSync(sbIndex.full, 'utf-8')
+    const hasCjkTitle = raw.includes('数学公式') || raw.includes('代码块')
+    return {
+      supported: true,
+      engine: 'Storybook CSF 侧栏树索引 (index.json)',
+      indexBytes: sbIndex.size,
+      indexFiles: 1,
+      cjkStrategy: '仅索引 <Meta title> 组件/文档标题树（不含正文与代码块全文）',
+      cjkPhraseRecall: hasCjkTitle ? 'partial' : 'none',
+      mixedQueryRecall: 'partial',
+      codeSymbolRecall: 'none',
+      note: '与 dumi 全文段落索引不同，Storybook 搜索框仅过滤 index.json 中的组件与章节标题树，搜正文内代码符号（如 resolveRoute）无法命中'
     }
   }
 

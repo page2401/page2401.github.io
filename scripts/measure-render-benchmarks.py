@@ -35,20 +35,27 @@ PROFILE_LABEL = "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位
 JS_WAIT_PROSE_READY = """
 () => new Promise((resolve) => {
   const deadline = performance.now() + 8000;
+  const getDocs = () => {
+    const out = [document];
+    const sbFrame = document.querySelector('#storybook-preview-iframe');
+    if (sbFrame && sbFrame.contentDocument) out.push(sbFrame.contentDocument);
+    return out;
+  };
   const check = () => {
-    const h1s = Array.from(document.querySelectorAll('h1, h2'));
+    const docs = getDocs();
+    const h1s = docs.flatMap((d) => Array.from(d.querySelectorAll('h1, h2')));
     const hasArticleHeading = h1s.some((h) => {
       const t = (h.textContent || '').trim();
       return t.includes('05') || t.includes('代码块') || t.includes('语法高亮');
     });
-    const code = document.querySelector('pre, .code-table, .lntable, .giallo, .highlight');
+    const hasCodeBlock = docs.some((d) =>
+      Array.from(
+        d.querySelectorAll('pre, .code-table, .lntable, .giallo, .highlight, .docblock-source')
+      ).some((c) => c.textContent && c.textContent.trim().length >= 15)
+    );
     const paints = performance.getEntriesByType('paint');
     const fcpEntry = paints.find((p) => p.name === 'first-contentful-paint');
-    const hasContent =
-      hasArticleHeading &&
-      code &&
-      code.textContent &&
-      code.textContent.trim().length >= 15;
+    const hasContent = hasArticleHeading && hasCodeBlock;
 
     if ((hasContent && fcpEntry) || performance.now() >= deadline) {
       requestAnimationFrame(() => {
@@ -58,8 +65,17 @@ JS_WAIT_PROSE_READY = """
         const nav = performance.getEntriesByType('navigation')[0];
         const resources = performance.getEntriesByType('resource');
         let transferBytes = nav ? (nav.transferSize || nav.encodedBodySize || 0) : 0;
+        let reqCount = 1 + resources.length;
         for (const r of resources) {
           transferBytes += (r.transferSize || r.encodedBodySize || 0);
+        }
+        const sbFrame = document.querySelector('#storybook-preview-iframe');
+        if (sbFrame && sbFrame.contentWindow && sbFrame.contentWindow.performance) {
+          const subRes = sbFrame.contentWindow.performance.getEntriesByType('resource');
+          reqCount += subRes.length;
+          for (const r of subRes) {
+            transferBytes += (r.transferSize || r.encodedBodySize || 0);
+          }
         }
         resolve({
           fcpMs: fcp ? fcp.startTime : now,
@@ -67,7 +83,7 @@ JS_WAIT_PROSE_READY = """
             ? fcp.startTime
             : now,
           transferBytes,
-          requests: 1 + resources.length
+          requests: reqCount
         });
       });
       return;
@@ -82,7 +98,10 @@ JS_WAIT_DIAGRAM_READY = """
 () => new Promise((resolve) => {
   const deadline = performance.now() + 8000;
   const check = () => {
-    const svgs = Array.from(document.querySelectorAll('svg'));
+    const docs = [document];
+    const sbFrame = document.querySelector('#storybook-preview-iframe');
+    if (sbFrame && sbFrame.contentDocument) docs.push(sbFrame.contentDocument);
+    const svgs = docs.flatMap((d) => Array.from(d.querySelectorAll('svg')));
     const renderedSvg = svgs.some((s) => {
       const rect = s.getBoundingClientRect();
       return (rect.width >= 100 && rect.height >= 45) || s.id.includes('mermaid') || s.classList.contains('flowchart');
@@ -148,7 +167,7 @@ def measure_warm_navigation(page, base_url_prefix: str, target_route: str) -> fl
           const links = Array.from(document.querySelectorAll('a[href]'));
           const match = links.find((a) => {
             const h = a.getAttribute('href') || '';
-            return h.includes('01-annotations') || (needle && (h.endsWith('/' + needle) || h.endsWith('/' + needle + '/') || h === needle));
+            return h.includes('01-annotations') || h.includes('benchmark-01') || (needle && (h.endsWith('/' + needle) || h.endsWith('/' + needle + '/') || h === needle));
           });
           if (!match) return false;
           window.__navStartPerf = performance.now();
@@ -164,7 +183,10 @@ def measure_warm_navigation(page, base_url_prefix: str, target_route: str) -> fl
             try:
                 ready = page.evaluate(
                     """() => {
-                      const headings = Array.from(document.querySelectorAll('h1, h2'));
+                      const docs = [document];
+                      const sbFrame = document.querySelector('#storybook-preview-iframe');
+                      if (sbFrame && sbFrame.contentDocument) docs.push(sbFrame.contentDocument);
+                      const headings = docs.flatMap((d) => Array.from(d.querySelectorAll('h1, h2')));
                       const matched = headings.some((h) => {
                         const t = (h.textContent || '').trim();
                         return t.includes('01') || t.includes('专属标注');
@@ -188,7 +210,8 @@ def measure_warm_navigation(page, base_url_prefix: str, target_route: str) -> fl
     page.evaluate(
         """() => new Promise((r) => {
           const check = () => {
-            const h1 = document.querySelector('h1');
+            const sbFrame = document.querySelector('#storybook-preview-iframe');
+            const h1 = document.querySelector('h1') || (sbFrame && sbFrame.contentDocument && sbFrame.contentDocument.querySelector('h1'));
             if (h1 && h1.textContent && h1.textContent.trim().length > 1) {
               requestAnimationFrame(() => r(true));
             } else {
@@ -232,8 +255,15 @@ def measure_single_site(browser, site: dict, runs: int = 3) -> dict:
               const nav = performance.getEntriesByType('navigation')[0];
               const resources = performance.getEntriesByType('resource');
               let bytes = nav ? (nav.transferSize || nav.encodedBodySize || 0) : 0;
+              let reqs = 1 + resources.length;
               for (const r of resources) bytes += (r.transferSize || r.encodedBodySize || 0);
-              return { bytes, requests: 1 + resources.length };
+              const sbFrame = document.querySelector('#storybook-preview-iframe');
+              if (sbFrame && sbFrame.contentWindow && sbFrame.contentWindow.performance) {
+                const subRes = sbFrame.contentWindow.performance.getEntriesByType('resource');
+                reqs += subRes.length;
+                for (const r of subRes) bytes += (r.transferSize || r.encodedBodySize || 0);
+              }
+              return { bytes, requests: reqs };
             }"""
         )
 

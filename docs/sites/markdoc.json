@@ -1,0 +1,181 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "markdoc",
+  "order": 37,
+  "name": "Markdoc",
+  "versionNote": "v0.5 (Stripe 反图灵完备 Schema 方言)",
+  "mounted": true,
+  "sitePath": "sites/markdoc",
+  "subsiteRepoUrl": "https://github.com/page2401/markdoc",
+  "previewUrl": "https://page.2401.xyz/markdoc/",
+  "websiteUrl": "https://markdoc.dev/",
+  "githubUrl": "https://github.com/markdoc/markdoc",
+  "companionGithubUrls": [],
+  "packageUrl": "https://www.npmjs.com/package/@markdoc/markdoc",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "markdoc",
+    "schema-validated",
+    "anti-mdx",
+    "stripe",
+    "markdown-it",
+    "shiki",
+    "zero-client-js"
+  ],
+  "lifecycle": {
+    "startedAt": "2022-05-05",
+    "activePeriod": "2022–至今（Stripe 内部锤炼多年后于 2022 年开源，支撑 Stripe 官方文档、Astro Markdoc 官方集成及商业版 Redocly Realm）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2022-05 · Stripe 开源的“反图灵完备”受控 Schema 文档方言标杆"
+  },
+  "libs": {
+    "runtime": "Node.js >= 18",
+    "bundler": "@markdoc/markdoc AST Compiler (Markdoc.parse -> validate -> transform -> renderers.html)",
+    "uiFramework": "零客户端 UI 框架绑定（支持编译期直出纯 HTML 或渲染为 React 节点树）",
+    "markdownEngine": "markdown-it 词法底盘 + Markdoc 专属 {% tag %} 语法解析与静态 Schema 校验器",
+    "codeHighlight": "Shiki (构建期双主题 CSS 变量内联着色 + fence 属性解析)",
+    "searchEngine": "构建期导出结构化 search.json 本地全文索引",
+    "mathLib": "构建期 KaTeX 0.19 SSR 静态直出 (零客户端数学脚本)",
+    "diagramLib": "fence 节点转换为容器 + 按需加载本地 Mermaid 12.3",
+    "coreLibs": [
+      "@markdoc/markdoc",
+      "shiki",
+      "katex",
+      "mermaid",
+      "js-yaml"
+    ],
+    "pinnedPackages": {
+      "@markdoc/markdoc": "0.5.14",
+      "shiki": "3.23.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0",
+      "js-yaml": "4.1.0"
+    }
+  },
+  "matrix": {
+    "tagline": "Stripe 官方文档工程底座：刻意禁止在 .md 中 import 或写任意 JS/JSX 逻辑，以受 Schema 强类型校验的 {% callout %} 标签确立大规模多人协作安全边界",
+    "stack": "@markdoc/markdoc 0.5 + Markdoc Schema Validator + Shiki + KaTeX SSR",
+    "directoryModel": "docs/ 纯净内容目录 + 独立 markdoc.schema.mjs 集中定义允许出现的标签名、枚举属性与必填约束",
+    "calloutDialect": "受 Schema 强校验的花括号百分号标签：{% callout type=\"warning\" title=\"...\" %} ... {% /callout %}",
+    "diagramAndMath": "默认禁用裸 HTML 标签（原生 <details> 须改写为受控 {% details %} 标签），构建期静态校验阻断一切拼写错误的属性名"
+  },
+  "github": {
+    "fetchedAt": "2026-11-29T13:45:47.126Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "markdoc/markdoc",
+    "url": "https://github.com/markdoc/markdoc",
+    "role": "",
+    "description": "A powerful, flexible, Markdown-based authoring framework.",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2022-05-09T17:50:46Z",
+    "createdYear": 2022,
+    "pushedAt": "2026-11-26T18:26:19Z",
+    "updatedAt": "2026-11-28T14:58:48Z",
+    "stars": 8534,
+    "forks": 272,
+    "openIssues": 22,
+    "totalCommits": 212,
+    "peakYear": 2022,
+    "peakCommits": 96,
+    "latestRelease": {
+      "tagName": "@markdoc/markdoc@0.5.14",
+      "publishedAt": "2026-11-19T17:09:46Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "@markdoc/markdoc@0.5.14",
+        "publishedAt": "2026-11-19T17:09:46Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@markdoc/next.js@0.7.0",
+        "publishedAt": "2026-11-16T22:09:50Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@markdoc/next.js@0.6.2",
+        "publishedAt": "2026-11-13T18:38:16Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.5.12",
+        "publishedAt": "2026-11-10T16:10:42Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.5.11",
+        "publishedAt": "2026-10-26T20:50:36Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 96,
+      "2023": 31,
+      "2024": 5,
+      "2025": 11,
+      "2026": 69
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T13:40:11.023Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 1816,
+    "totalFiles": 33,
+    "totalBytes": 6046664,
+    "htmlFiles": 8,
+    "htmlBytes": 169766,
+    "jsFiles": 2,
+    "jsBytes": 5545528,
+    "jsGzipBytes": 1595182,
+    "cssFiles": 2,
+    "cssBytes": 36678,
+    "cssGzipBytes": 6607,
+    "otherBytes": 294692,
+    "entryHtmlBytes": 10085,
+    "proseScriptCount": 2,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Markdoc 静态索引 (search.json)",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Markdoc AST 静态检索 (search.json)",
+      "indexBytes": 34900,
+      "indexFiles": 1,
+      "cjkStrategy": "受控 AST 纯文本抽取 + 客户端中英子串匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Markdoc AST 无任意 JSX 噪声，构建期可直接从已校验节点树零失真提取章节标题、正文与代码块构建 search.json"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 240,
+      "proseReadyMs": 244,
+      "warmNavMs": 106,
+      "diagramReadyMs": 1766,
+      "proseTransferBytes": 16005,
+      "proseRequests": 4
+    }
+  }
+}

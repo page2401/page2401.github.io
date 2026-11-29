@@ -15,7 +15,8 @@ description: "标准 GFM 母版多级目录结构：检验派生至不同框架�
    - 派生至 **Astro Starlight**：整体深迁入 3 层前置目录 `src/content/docs/`，去掉 `01-` 文件名前缀改由 Frontmatter `order` 排序（导致物理文件树字母乱序，且 `autogenerate` 直接暴露英文目录名 `nested`）；
    - 派生至 **SveltePress (SvelteKit 3)**：彻底废除 `svelte.config.js` 内聚至 `vite.config.ts`，但每篇文档强制独占一个子目录并命名为 `src/routes/<slug>/+page.md`；
    - 派生至 **Jupyter Book v2 (`mystmd`) / Zensical / Vocs**：`mystmd` 单一 `myst.yml` 会强制抹除文件名前导数字序号（`01-annotations.md` 映射为 `/annotations/`）；Zensical 以纯正 `zensical.toml` 取代 `mkdocs.yml`；Vocs 迁入 `src/pages/*.mdx` 并自动导出平行 `.md` 与 `llms.txt`；
-   - 派生至 **Antora / Shiroa (异构契约派)**：Antora 强制采用 `modules/ROOT/pages/*.adoc` + `nav.adoc` 四层企业拓扑；Shiroa 由根级 `book.typ` 编程式挂载 `*.typ` 章节，天然隔离根 `README.md`；
+   - 派生至 **Antora / Shiroa / Hakyll / Documenter.jl (异构与编程契约派)**：Antora 强制采用 `modules/ROOT/pages/*.adoc` 四层企业拓扑；Shiroa 由根级 `book.typ` 编程式挂载 `*.typ`；Hakyll 由 Haskell `site.hs` `Rules` Monad 与 `relativizeUrls` 纯函数生成路由；Julia `Documenter.jl` 由 `make.jl` `pages` 数组驱动；
+   - 派生至 **Storybook Docs / Ruby 三代演进**：Storybook 完全解耦物理目录，靠 `.mdx` 内 `<Meta title="A/B/C" />` 字符串虚拟化侧边栏并输出查询参数路由；Ruby 阵营则清晰呈现了从 Jekyll 根级平铺混居到 Middleman `source/` 再到 Bridgetown `src/` 的结构净化历程；
    - 派生至 **Docsify (v4 / v5)**：需额外创建 `_sidebar.md` 索引文件并强绑定 `.nojekyll`。
 
 ## 母版嵌套子文档入口
