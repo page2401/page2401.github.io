@@ -19,7 +19,9 @@
     "sync:benchmarks": "node scripts/measure-benchmarks.mjs && node scripts/sync-github-tables.mjs",
     "sync:render": "python3 scripts/measure-render-benchmarks.py && node scripts/sync-github-tables.mjs",
     "sync:search": "node scripts/measure-search-matrix.mjs && node scripts/sync-github-tables.mjs",
-    "sync:github": "node scripts/fetch-github-activity.mjs && node scripts/sync-github-tables.mjs"
+    "sync:agent": "node scripts/measure-benchmarks.mjs --recompute-agent && node scripts/sync-github-tables.mjs",
+    "sync:github": "node scripts/fetch-github-activity.mjs && node scripts/sync-github-tables.mjs",
+    "verify:zero-cdn": "python3 scripts/verify-zero-cdn.py"
   },
   "devDependencies": {
     "katex": "0.19.1",

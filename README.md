@@ -25,10 +25,11 @@
 - **打包构建**：`vite@8.3.8`（底层基于 Rolldown，生产编译耗时约 `0.3s`）
 - **前端实现**：**原生 TypeScript + Vanilla CSS**（CSS 变量驱动深浅色主题，并通过同源 `<iframe>` 联动母版预览与各子站主题切换）
 - **母版参考渲染器**：Node.js 构建脚本 [`scripts/build-master-docs.mjs`](./scripts/build-master-docs.mjs)（基于 `marked@18.2.1` + `katex@0.19.1` + `mermaid@12.3.0` 将 `docs/*.md` 与 `docs/sites/*.json` 输出至 `dist/master/`）
-- **独立站点 JSON 与四维自动化基准同步**：[`scripts/fetch-github-activity.mjs`](./scripts/fetch-github-activity.mjs) + [`scripts/measure-benchmarks.mjs`](./scripts/measure-benchmarks.mjs) + [`scripts/measure-render-benchmarks.py`](./scripts/measure-render-benchmarks.py) + [`scripts/measure-search-matrix.mjs`](./scripts/measure-search-matrix.mjs) + [`scripts/sync-github-tables.mjs`](./scripts/sync-github-tables.mjs)（涵盖 `2008–2026` GitHub 历年提交、空缓存冷构建、Playwright 无头浏览器首屏/切页/图表渲染遥测，以及中英文离线检索召回审计）
-- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 41 座实测子站彻底剔除 `fonts.googleapis.com` / `cdnjs` / `jsdelivr` / `unpkg` 等跨源请求，确保离线内网与跨境受限地区无阻塞秒开（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
-- **构建期数据抽取**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动扫描母版 `docs/` 与各子模块 `sites/*` 的物理目录树、解析六大类多语言锁定版本清单并生成按需分片源码对比包
-- **本地同源联调**：基于 `node:http` 的零依赖服务 [`scripts/preview-all.mjs`](./scripts/preview-all.mjs)，单端口模拟 `/`、`/directory/`、`/workbench/`、`/observatory/`、`/architecture/`、`/converter/`、`/master/` 与全部子路径挂载
+- **独立站点 JSON 与五维自动化基准同步**：[`scripts/fetch-github-activity.mjs`](./scripts/fetch-github-activity.mjs) + [`scripts/measure-benchmarks.mjs`](./scripts/measure-benchmarks.mjs) + [`scripts/measure-render-benchmarks.py`](./scripts/measure-render-benchmarks.py) + [`scripts/measure-search-matrix.mjs`](./scripts/measure-search-matrix.mjs) + [`scripts/sync-github-tables.mjs`](./scripts/sync-github-tables.mjs)（涵盖 `2008–2026` GitHub 历年提交、空缓存冷构建、Playwright 无头浏览器首屏/切页/图表渲染遥测、中英文与代码符号离线检索召回审计 `/observatory/?tab=search`，以及 AI Agent 语料 HTML 膨胀率 `agentMetrics` 量化）
+- **交互式 10×10 跨方言双向迁移转换器（[`/converter/`](https://page.2401.xyz/converter/)）**：内置纯前端 AST/IR 中间表示层转换器（[`src/components/dialect-converter.ts`](./src/components/dialect-converter.ts)），支持 GFM、VitePress、Starlight、Docusaurus MDX、Markdoc、MkDocs Material、Nuxt MDC、Quarto、AsciiDoc、Typst 十大流派的 Frontmatter、提示框、折叠块、代码块与公式一键互转与实时 Unified Diff
+- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 41 座实测子站彻底剔除 `fonts.googleapis.com` / `cdnjs` / `jsdelivr` / `unpkg` 等跨源请求，并通过 [`scripts/verify-zero-cdn.py`](./scripts/verify-zero-cdn.py)（`npm run verify:zero-cdn`）执行 Playwright 无头浏览器零外链与路由健康门禁（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
+- **构建期按路由解耦数据分片**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动拆分为轻量核心索引（`core-data.json`）、分屏专属元数据（`workbench-sites.json`）、GitHub 历年热力图包（`github-activity.json`）与 42 个 `/data/sites/<id>.json` 按需懒加载源码分片
+- **本地同源联调**：基于 `node:http` 的零依赖服务 [`scripts/preview-all.mjs`](./scripts/preview-all.mjs)，单端口模拟 `/`、`/directory/`、`/workbench/`、`/observatory/`、`/converter/`、`/architecture/`、`/master/` 与全部子路径挂载
 - **分支与自动部署**：`main` 分支仅保留纯源代码与母版 `docs/*.md`；GitHub Actions 构建后将静态产物与 `CNAME` 强制推送至孤儿分支 `page`
 
 ---
@@ -91,6 +92,7 @@ cd page2401.github.io
 
 npm install
 npm run build:all
+npm run verify:zero-cdn
 npm run preview:all
 ```
 

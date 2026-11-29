@@ -65,12 +65,13 @@ description: "从主仓 docs/*.md 母版派生适配新静态网站生成器子�
 
 ---
 
-## 5. 四维自动化实测与审计流水线（自描述基准）
+## 5. 五维自动化实测与零外链门禁流水线（自描述基准）
 
-为杜绝主观印象打分，本仓库通过 `scripts/` 下的四套自动化脚本对每个实测子模块采集客观数据并回写至 `docs/sites/<id>.json`：
+为杜绝主观印象打分，本仓库通过 `scripts/` 下的自动化脚本对每个实测子模块采集客观数据并回写至 `docs/sites/<id>.json`：
 
-1. **空缓存冷构建与产物解构（[`scripts/measure-benchmarks.mjs`](../scripts/measure-benchmarks.mjs)）**：清理框架构建缓存（`.astro`、`.next`、`.svelte-kit`、`.vocs`、`.docusaurus` 等）后计时执行完整生产构建，逐文件统计 HTML / JS / CSS / Wasm / Font 原始体积、Gzip 传输体积与正文页 `<script>` 标签数量。
-2. **真实无头浏览器渲染遥测（[`scripts/measure-render-benchmarks.py`](../scripts/measure-render-benchmarks.py)）**：启动 Playwright Headless Chromium 在同源 HTTP 服务下实测首屏 FCP、正文就绪耗时（`proseReadyMs`）、站内路由切换耗时（`navSwitchMs`）以及 `02-diagrams` 图表 SVG 挂载完成耗时（`diagramReadyMs`，直观暴露客户端异步绘图与 Vocs `ondine` 构建期 `0 B` JS 直出的差距）。
-3. **离线全文检索与中文（CJK）分词召回审计（[`scripts/measure-search-matrix.mjs`](../scripts/measure-search-matrix.mjs)）**：解析各框架产出的静态索引文件（Pagefind Wasm 分片、MiniSearch JSON、Lunr + `@node-rs/jieba` 预分词词元、dumi Unicode 转义异步分片、`myst.search.json` 等），实测英文词条与连续中文词组（如 `数学公式`）的真实离线召回能力。
+1. **空缓存冷构建、产物解构与 AI 语料膨胀率（[`scripts/measure-benchmarks.mjs`](../scripts/measure-benchmarks.mjs)）**：清理框架构建缓存（`.astro`、`.next`、`.vocs`、`.docusaurus` 等）后计时执行完整生产构建，逐文件统计 HTML / JS / CSS / Wasm / Font 原始体积、Gzip 传输体积、正文页 `<script>` 标签数量，并以同源母版 Markdown（`23,288 B` / 约 `5.8K tokens`）为标尺量化整站 HTML 标记膨胀率（`agentMetrics.htmlToMdRatio`）与 `llms.txt` 原生直出能力。
+2. **真实无头浏览器渲染遥测（[`scripts/measure-render-benchmarks.py`](../scripts/measure-render-benchmarks.py)）**：启动 Playwright Headless Chromium 在同源 HTTP 服务下实测首屏 FCP、正文就绪耗时（`proseReadyMs`）、站内路由切换耗时（`warmNavMs`）以及 `02-diagrams` 图表 SVG 挂载完成耗时（`diagramReadyMs`，直观暴露客户端异步绘图与 Vocs `ondine` 构建期 `0 B` JS 直出的差距）。
+3. **离线全文检索与中文（CJK）/ 代码符号召回审计（[`scripts/measure-search-matrix.mjs`](../scripts/measure-search-matrix.mjs)）**：解析各框架产出的静态索引文件（Pagefind Wasm 分片、MiniSearch JSON、Lunr + `@node-rs/jieba` 预分词词元、dumi Unicode 转义异步分片、`myst.search.json` 等），实测连续中文词组、中英混排与代码标识符的真实离线召回能力（线上看板：`/observatory/?tab=search`）。
 4. **GitHub 上游生命力追踪（[`scripts/fetch-github-activity.mjs`](../scripts/fetch-github-activity.mjs) + [`scripts/sync-github-tables.mjs`](../scripts/sync-github-tables.mjs)）**：通过 GitHub GraphQL API 采集 `2008–2026` 历年主分支提交数，自动同步至各站点 `.json` 与 `.md` 档案表格，用真实工程活跃度识别长青引擎与实质停更（EOL）项目。
+5. **全站零外链与路由健康门禁（[`scripts/verify-zero-cdn.py`](../scripts/verify-zero-cdn.py)，`npm run verify:zero-cdn`）**：自动拉起 `preview-all.mjs` 并驱动 Playwright Headless Chromium 巡检主站六大频道（含 `/converter/` 10×10 跨方言转换器与浅/深色主题切换）及本地已构建子站，断言跨源请求数 = `0`、HTTP 4xx/5xx = `0`、未捕获 JS 异常 = `0`。
 
