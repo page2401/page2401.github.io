@@ -51,6 +51,7 @@ export default defineConfig({
         directory: path.resolve(__dirname, 'directory/index.html'),
         workbench: path.resolve(__dirname, 'workbench/index.html'),
         observatory: path.resolve(__dirname, 'observatory/index.html'),
+        converter: path.resolve(__dirname, 'converter/index.html'),
         architecture: path.resolve(__dirname, 'architecture/index.html')
       },
       output: {

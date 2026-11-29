@@ -393,7 +393,8 @@ export function mountPageShell(
           ${navItem('directory', '/directory/', `01 生态目录 (${totalSites})`)}
           ${navItem('workbench', '/workbench/', `02 分屏工作台 (${mountedCount})`)}
           ${navItem('observatory', '/observatory/', '03 演化观测台')}
-          ${navItem('architecture', '/architecture/', '04 扩展规范')}
+          ${navItem('converter', '/converter/', '04 方言转换器')}
+          ${navItem('architecture', '/architecture/', '05 扩展规范')}
         </nav>
 
         <div class="masthead-right">
