@@ -169,6 +169,15 @@
       "mixedQueryRecall": "full",
       "codeSymbolRecall": "full",
       "note": "默认 MiniSearch 按空格标点切词，整句中文会粘连为长 Token，搜句中词汇易漏召回（生产建议开启 Intl.Segmenter）"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 17.83,
+      "estimatedHtmlTokens": 103801,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（17.83× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
     }
   }
 }

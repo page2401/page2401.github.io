@@ -181,6 +181,15 @@
       "mixedQueryRecall": "none",
       "codeSymbolRecall": "none",
       "note": "默认 Orama 检索依赖 Next.js 服务端 API Route，output: \"export\" 纯静态导出时须切换静态客户端数据源或外接 Pagefind"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 32.62,
+      "estimatedHtmlTokens": 189919,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "heavy-hydration",
+      "note": "高膨胀率 HTML（达母版 Markdown 的 32.62×，含 RSC Flight 序列化树、全量内联 SVG 字形或 JSON 状态块），直接喂给 LLM 将消耗约 189,919 tokens"
     }
   }
 }

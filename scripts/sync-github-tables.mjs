@@ -163,7 +163,8 @@ function renderSiteSection(doc) {
         } | ${(doc.benchmark.totalBytes / 1024).toFixed(1)} KB (${doc.benchmark.totalFiles} 文件) | ${(doc.benchmark.jsBytes / 1024).toFixed(1)} KB / **${(doc.benchmark.jsGzipBytes / 1024).toFixed(1)} KB** | \`${doc.benchmark.proseScriptCount}\` 个 | ${
           [
             doc.benchmark.hasOfflineSearch ? doc.benchmark.offlineSearchKind : '无内置离线索引',
-            doc.benchmark.hasLlmsTxt ? '`llms.txt`' : null
+            doc.benchmark.hasLlmsTxt ? '`llms.txt`' : null,
+            doc.benchmark.agentMetrics ? `HTML ${doc.benchmark.agentMetrics.htmlToMdRatio}×` : null
           ]
             .filter(Boolean)
             .join(' · ')

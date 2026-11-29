@@ -41,7 +41,7 @@ description: "实测子模块 sites/bridgetown：Ruby 生态继 Jekyll 之后的
 
 | 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **2.16 s (2,162 ms)** | **874 ms** (408 ms) | 81 ms / 1709 ms | 1654.3 KB (7 请求) | 6093.0 KB (35 文件) | 5686.9 KB / **1633.9 KB** | `5` 个 | Bridgetown SiteBuilder 索引 |
+| **2.16 s (2,162 ms)** | **874 ms** (408 ms) | 81 ms / 1709 ms | 1654.3 KB (7 请求) | 6093.0 KB (35 文件) | 5686.9 KB / **1633.9 KB** | `5` 个 | Bridgetown SiteBuilder 索引 · HTML 3.88× |
 
 ### GitHub 仓库 API 指标快照
 

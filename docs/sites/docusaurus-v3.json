@@ -180,6 +180,15 @@
       "mixedQueryRecall": "none",
       "codeSymbolRecall": "none",
       "note": "官方主推云端 Algolia DocSearch；纯离线中文检索需安装社区插件 @easyops-cn/docusaurus-search-local"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 10.82,
+      "estimatedHtmlTokens": 63021,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（10.82× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
     }
   }
 }

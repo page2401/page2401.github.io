@@ -256,6 +256,15 @@
       "diagramReadyMs": 521,
       "proseTransferBytes": 146103,
       "proseRequests": 24
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 17.57,
+      "estimatedHtmlTokens": 102294,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（17.57× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
     }
   }
 }

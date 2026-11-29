@@ -177,6 +177,15 @@
       "diagramReadyMs": 2127,
       "proseTransferBytes": 2200724,
       "proseRequests": 22
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 1.19,
+      "estimatedHtmlTokens": 6933,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": true,
+      "agentTier": "csr-shell",
+      "note": "CSR 空壳架构：文档正文编译进 JS chunk（meta/stories），纯 HTTP 抓取 HTML 无法提取正文，需 Headless 浏览器渲染"
     }
   }
 }

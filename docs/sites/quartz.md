@@ -41,7 +41,7 @@ description: "预留扩展位 sites/quartz：Obsidian 笔记库一键发布首�
 
 | 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **6.23 s (6,226 ms)** | **714 ms** (304 ms) | 270 ms / 949 ms | 253.2 KB (7 请求) | 8197.3 KB (209 文件) | 6016.7 KB / **1774.6 KB** | `6` 个 | FlexSearch (contentIndex) |
+| **6.23 s (6,226 ms)** | **714 ms** (304 ms) | 270 ms / 949 ms | 253.2 KB (7 请求) | 8197.3 KB (209 文件) | 6016.7 KB / **1774.6 KB** | `6` 个 | FlexSearch (contentIndex) · HTML 42.74× |
 
 ### GitHub 仓库 API 指标快照
 

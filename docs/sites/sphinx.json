@@ -256,6 +256,15 @@
       "mixedQueryRecall": "full",
       "codeSymbolRecall": "full",
       "note": "配置 html_search_language = \"zh_CN\" 后构建期直接产出中文切词倒排表，零外部服务实现高精度学术全文检索"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 12.58,
+      "estimatedHtmlTokens": 73220,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（12.58× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
     }
   }
 }

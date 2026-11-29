@@ -177,6 +177,15 @@
       "mixedQueryRecall": "full",
       "codeSymbolRecall": "full",
       "note": "字节跳动针对中文文档场景专门优化了内置检索切词，无需外接插件即可同时命中中文短语与代码块符号"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 11.21,
+      "estimatedHtmlTokens": 65251,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "native-llms",
+      "note": "构建期原生直出 /llms.txt 与 /llms-full.txt 纯净语料，AI Agent 可绕过 11.21× HTML 水合膨胀实现 1.0× 零噪点摄取"
     }
   }
 }

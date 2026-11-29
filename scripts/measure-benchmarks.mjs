@@ -22,6 +22,62 @@ const onlySet = onlyArg
   : null
 
 const skipBuild = process.argv.includes('--skip-build')
+const recomputeAgentOnly = process.argv.includes('--recompute-agent')
+
+function getCanonicalMdBytes() {
+  const canonicalRelPaths = [
+    'docs/index.md',
+    'docs/01-annotations.md',
+    'docs/02-diagrams.md',
+    'docs/03-math.md',
+    'docs/04-directory/index.md',
+    'docs/04-directory/nested/01-order-and-url.md',
+    'docs/05-code-blocks.md'
+  ]
+  return canonicalRelPaths.reduce((sum, rel) => {
+    const abs = path.join(rootDir, rel)
+    return fs.existsSync(abs) ? sum + fs.statSync(abs).size : sum
+  }, 0)
+}
+
+function computeAgentMetrics(b, siteId, canonicalMdBytes) {
+  const safeBase = Math.max(1, canonicalMdBytes)
+  const htmlToMdRatio = Number((b.htmlBytes / safeBase).toFixed(2))
+  const estimatedHtmlTokens = Math.round(b.htmlBytes / 4)
+  const estimatedMdTokens = Math.round(safeBase / 4)
+  const isCsrShell = Boolean(b.isRuntimeSpa || siteId === 'dumi' || siteId === 'storybook' || htmlToMdRatio < 1.5)
+
+  let agentTier = 'moderate-ssg'
+  let note = ''
+  if (b.hasLlmsTxt) {
+    agentTier = 'native-llms'
+    note = `构建期原生直出 /llms.txt 与 /llms-full.txt 纯净语料，AI Agent 可绕过 ${htmlToMdRatio}× HTML 水合膨胀实现 1.0× 零噪点摄取`
+  } else if (isCsrShell) {
+    agentTier = 'csr-shell'
+    note = b.isRuntimeSpa
+      ? 'HTML 仅为空白运行时壳（无 JS 爬虫拿不到正文），但宿主直接静态暴露原始 .md 源文件供 Agent 1.0× 直读'
+      : 'CSR 空壳架构：文档正文编译进 JS chunk（meta/stories），纯 HTTP 抓取 HTML 无法提取正文，需 Headless 浏览器渲染'
+  } else if (htmlToMdRatio <= 8.0) {
+    agentTier = 'lean-ssg'
+    note = `纯净静态语义 HTML（仅 ${htmlToMdRatio}× 标记膨胀），无 RSC Flight 载荷与重型内联脚本，极度友好于网页转 Markdown 提取器`
+  } else if (htmlToMdRatio <= 20.0) {
+    agentTier = 'moderate-ssg'
+    note = `标准现代 SSG 预渲染 HTML（${htmlToMdRatio}× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好`
+  } else {
+    agentTier = 'heavy-hydration'
+    note = `高膨胀率 HTML（达母版 Markdown 的 ${htmlToMdRatio}×，含 RSC Flight 序列化树、全量内联 SVG 字形或 JSON 状态块），直接喂给 LLM 将消耗约 ${estimatedHtmlTokens.toLocaleString('en-US')} tokens`
+  }
+
+  return {
+    canonicalMdBytes: safeBase,
+    htmlToMdRatio,
+    estimatedHtmlTokens,
+    estimatedMdTokens,
+    isCsrShell,
+    agentTier,
+    note
+  }
+}
 
 const CACHE_DIRS = [
   '.vitepress/cache',
@@ -218,8 +274,27 @@ function inspectDistDirectory(distAbs, site) {
   }
 }
 
+const canonicalMdBytes = getCanonicalMdBytes()
 const measuredAt = new Date().toISOString()
 let updatedCount = 0
+
+if (recomputeAgentOnly) {
+  for (const site of config.sites) {
+    if (site.isMaster) continue
+    if (onlySet && !onlySet.has(site.id)) continue
+    const jsonPath = path.join(sitesDocsDir, `${site.id}.json`)
+    if (!fs.existsSync(jsonPath)) continue
+    const existingDoc = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'))
+    if (!existingDoc.benchmark) continue
+    existingDoc.benchmark.agentMetrics = computeAgentMetrics(existingDoc.benchmark, site.id, canonicalMdBytes)
+    fs.writeFileSync(jsonPath, JSON.stringify(existingDoc, null, 2) + '\n', 'utf-8')
+    updatedCount += 1
+  }
+  console.log(
+    `[measure-benchmarks] ✓ Recomputed agentMetrics (canonical MD = ${canonicalMdBytes} bytes) across ${updatedCount} docs/sites/<id>.json files.`
+  )
+  process.exit(0)
+}
 
 for (const site of config.sites) {
   if (site.isMaster) continue
@@ -259,6 +334,7 @@ for (const site of config.sites) {
   }
 
   const stats = inspectDistDirectory(distAbs, site)
+  const agentMetrics = computeAgentMetrics(stats, site.id, canonicalMdBytes)
   existingDoc.benchmark = {
     measuredAt,
     buildCommand: cmd
@@ -285,6 +361,7 @@ for (const site of config.sites) {
     hasOfflineSearch: stats.hasOfflineSearch,
     offlineSearchKind: stats.offlineSearchKind,
     hasLlmsTxt: stats.hasLlmsTxt,
+    agentMetrics,
     ...(existingDoc.benchmark?.viewRender ? { viewRender: existingDoc.benchmark.viewRender } : {}),
     ...(existingDoc.benchmark?.searchAudit ? { searchAudit: existingDoc.benchmark.searchAudit } : {})
   }
@@ -292,7 +369,7 @@ for (const site of config.sites) {
   fs.writeFileSync(jsonPath, JSON.stringify(existingDoc, null, 2) + '\n', 'utf-8')
   updatedCount += 1
   console.log(
-    `[measure-benchmarks] ✓ ${site.id}: ${coldBuildMs} ms | total ${(stats.totalBytes / 1024).toFixed(1)} KB (${stats.totalFiles} files) | JS gzip ${(stats.jsGzipBytes / 1024).toFixed(1)} KB | scripts=${stats.proseScriptCount}`
+    `[measure-benchmarks] ✓ ${site.id}: ${coldBuildMs} ms | total ${(stats.totalBytes / 1024).toFixed(1)} KB (${stats.totalFiles} files) | JS gzip ${(stats.jsGzipBytes / 1024).toFixed(1)} KB | HTML/MD=${agentMetrics.htmlToMdRatio}x (${agentMetrics.agentTier})`
   )
 }
 

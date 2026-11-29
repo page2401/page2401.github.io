@@ -287,6 +287,16 @@ function renderInspectorDrawerContent(
                    <tr><th>资源结构拆分</th><td class="mono">HTML ${escapeHtml(formatBytes(row.benchmark.htmlBytes))} · JS ${escapeHtml(formatBytes(row.benchmark.jsBytes))} (Gzip <strong>${escapeHtml(formatBytes(row.benchmark.jsGzipBytes))}</strong>) · CSS ${escapeHtml(formatBytes(row.benchmark.cssBytes))} (Gzip ${escapeHtml(formatBytes(row.benchmark.cssGzipBytes))}) · 字体/索引 ${escapeHtml(formatBytes(row.benchmark.otherBytes))}</td></tr>
                    <tr><th>运行时特性</th><td class="mono">正文页 <code>&lt;script&gt;</code> ${row.benchmark.proseScriptCount} 个 · ${row.benchmark.hasOfflineSearch ? escapeHtml(row.benchmark.offlineSearchKind || '内置搜索') : '无内置离线索引'}${row.benchmark.hasLlmsTxt ? ' · 自动产出 llms.txt' : ''}</td></tr>
                    ${
+                     row.benchmark.agentMetrics
+                       ? `<tr><th>AI 语料与膨胀率</th><td>
+                            <div class="mono" style="font-size:0.74rem;margin-bottom:0.24rem;">
+                              HTML / 母版 MD 体积比: <strong>${row.benchmark.agentMetrics.htmlToMdRatio}×</strong>（全站 HTML 约 <strong>${row.benchmark.agentMetrics.estimatedHtmlTokens.toLocaleString('en-US')}</strong> tokens vs 母版 MD <strong>${row.benchmark.agentMetrics.estimatedMdTokens.toLocaleString('en-US')}</strong> tokens）
+                            </div>
+                            <div style="font-size:0.76rem;color:var(--text-secondary);">${escapeHtml(row.benchmark.agentMetrics.note)}</div>
+                          </td></tr>`
+                       : ''
+                   }
+                   ${
                      row.benchmark.searchAudit
                        ? `<tr><th>中文与代码检索审计</th><td>
                             <div class="mono" style="font-size:0.74rem;display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.28rem;">

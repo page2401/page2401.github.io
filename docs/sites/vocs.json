@@ -262,6 +262,15 @@
       "diagramReadyMs": 506,
       "proseTransferBytes": 555031,
       "proseRequests": 26
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 37.79,
+      "estimatedHtmlTokens": 220034,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "native-llms",
+      "note": "构建期原生直出 /llms.txt 与 /llms-full.txt 纯净语料，AI Agent 可绕过 37.79× HTML 水合膨胀实现 1.0× 零噪点摄取"
     }
   }
 }

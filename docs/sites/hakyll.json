@@ -225,6 +225,15 @@
       "diagramReadyMs": 1720,
       "proseTransferBytes": 1694294,
       "proseRequests": 8
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 2.96,
+      "estimatedHtmlTokens": 17223,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "lean-ssg",
+      "note": "纯净静态语义 HTML（仅 2.96× 标记膨胀），无 RSC Flight 载荷与重型内联脚本，极度友好于网页转 Markdown 提取器"
     }
   }
 }

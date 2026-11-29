@@ -41,7 +41,7 @@ description: "实测子模块 sites/jupyter-book-v2：彻底脱离 Python Sphinx
 
 | 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **4.41 s (4,410 ms)** | **579 ms** (464 ms) | 544 ms / 900 ms | 710.5 KB (25 请求) | 26100.8 KB (648 文件) | 23622.1 KB / **7091.0 KB** | `11` 个 | MyST 静态索引 (myst.search.json) |
+| **4.41 s (4,410 ms)** | **579 ms** (464 ms) | 544 ms / 900 ms | 710.5 KB (25 请求) | 26100.8 KB (648 文件) | 23622.1 KB / **7091.0 KB** | `11` 个 | MyST 静态索引 (myst.search.json) · HTML 30.97× |
 
 ### GitHub 仓库 API 指标快照
 

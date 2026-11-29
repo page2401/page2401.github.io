@@ -401,6 +401,15 @@
       "diagramReadyMs": 900,
       "proseTransferBytes": 727526,
       "proseRequests": 25
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 30.97,
+      "estimatedHtmlTokens": 180305,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "heavy-hydration",
+      "note": "高膨胀率 HTML（达母版 Markdown 的 30.97×，含 RSC Flight 序列化树、全量内联 SVG 字形或 JSON 状态块），直接喂给 LLM 将消耗约 180,305 tokens"
     }
   }
 }

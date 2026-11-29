@@ -78,6 +78,23 @@ export interface SiteSearchAudit {
   note: string
 }
 
+export type AgentFriendlyTier =
+  | 'native-llms'
+  | 'lean-ssg'
+  | 'moderate-ssg'
+  | 'heavy-hydration'
+  | 'csr-shell'
+
+export interface SiteAgentMetrics {
+  canonicalMdBytes: number
+  htmlToMdRatio: number
+  estimatedHtmlTokens: number
+  estimatedMdTokens: number
+  isCsrShell: boolean
+  agentTier: AgentFriendlyTier
+  note: string
+}
+
 export interface SiteBenchmark {
   measuredAt: string
   buildCommand: string
@@ -99,6 +116,7 @@ export interface SiteBenchmark {
   hasOfflineSearch: boolean
   offlineSearchKind: string | null
   hasLlmsTxt: boolean
+  agentMetrics?: SiteAgentMetrics | null
   viewRender?: SiteViewRenderBenchmark | null
   searchAudit?: SiteSearchAudit | null
 }

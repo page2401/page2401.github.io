@@ -22,6 +22,7 @@ type BenchmarkSort =
   | 'transfer-asc'
   | 'js-gzip-asc'
   | 'total-bytes-asc'
+  | 'agent-asc'
   | 'default'
 
 const VALID_BENCH_SORTS: BenchmarkSort[] = [
@@ -32,6 +33,7 @@ const VALID_BENCH_SORTS: BenchmarkSort[] = [
   'transfer-asc',
   'js-gzip-asc',
   'total-bytes-asc',
+  'agent-asc',
   'default'
 ]
 
@@ -163,6 +165,19 @@ function getSortedBenchRows(): LandscapeRow[] {
     case 'total-bytes-asc':
       measured.sort((a, b) => a.benchmark!.totalBytes - b.benchmark!.totalBytes)
       break
+    case 'agent-asc': {
+      const agentEffectiveScore = (r: LandscapeRow): number => {
+        const am = r.benchmark?.agentMetrics
+        if (!am) return 9999
+        if (am.agentTier === 'native-llms') return 1.0 + am.htmlToMdRatio * 0.001
+        if (am.agentTier === 'csr-shell') {
+          return r.benchmark?.isRuntimeSpa ? 1.5 : 500 + am.htmlToMdRatio
+        }
+        return am.htmlToMdRatio
+      }
+      measured.sort((a, b) => agentEffectiveScore(a) - agentEffectiveScore(b))
+      break
+    }
     case 'default':
       measured.sort((a, b) => a.order - b.order)
       break
@@ -210,6 +225,7 @@ function renderBenchmarkTabHtml(): string {
 
   const searchCount = rows.filter((r) => r.benchmark!.hasOfflineSearch).length
   const llmsCount = rows.filter((r) => r.benchmark!.hasLlmsTxt).length
+  const leanHtmlCount = rows.filter((r) => r.benchmark!.agentMetrics?.agentTier === 'lean-ssg').length
   const maxBuildMs = Math.max(100, ...rows.map((r) => r.benchmark!.coldBuildMs))
   const maxProseMs = Math.max(
     400,
@@ -300,9 +316,26 @@ function renderBenchmarkTabHtml(): string {
         ? `<span class="bench-chip search mono">${escapeHtml(b.offlineSearchKind || '离线索引')}</span>`
         : `<span class="bench-chip muted mono">无内置索引</span>`
 
-      const llmsBadge = b.hasLlmsTxt
-        ? `<span class="bench-chip llms mono">🤖 llms.txt</span>`
-        : ''
+      const am = b.agentMetrics
+      let agentBadge = ''
+      if (am) {
+        const tip = escapeHtml(am.note)
+        if (am.agentTier === 'native-llms') {
+          agentBadge = `<span class="bench-chip llms mono" title="${tip}">🤖 llms.txt 直出 (HTML ${am.htmlToMdRatio}×)</span>`
+        } else if (am.agentTier === 'csr-shell') {
+          agentBadge = b.isRuntimeSpa
+            ? `<span class="bench-chip zero-js mono" title="${tip}">📄 静态暴露 .md 源 (CSR 壳)</span>`
+            : `<span class="bench-chip muted mono" title="${tip}">📦 CSR 空壳 (正文在 JS)</span>`
+        } else if (am.agentTier === 'lean-ssg') {
+          agentBadge = `<span class="bench-chip zero-js mono" title="${tip}">🪶 AI 信噪比优 (${am.htmlToMdRatio}× HTML)</span>`
+        } else if (am.agentTier === 'heavy-hydration') {
+          agentBadge = `<span class="bench-chip muted mono" title="${tip}">⚠️ HTML 膨胀 ${am.htmlToMdRatio}× (~${formatCompactNum(am.estimatedHtmlTokens)} tok)</span>`
+        } else {
+          agentBadge = `<span class="bench-chip mono" title="${tip}">HTML ${am.htmlToMdRatio}× (~${formatCompactNum(am.estimatedHtmlTokens)} tok)</span>`
+        }
+      } else if (b.hasLlmsTxt) {
+        agentBadge = `<span class="bench-chip llms mono">🤖 llms.txt</span>`
+      }
 
       return `
         <tr>
@@ -353,7 +386,7 @@ function renderBenchmarkTabHtml(): string {
             <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
               ${scriptBadge}
               ${searchBadge}
-              ${llmsBadge}
+              ${agentBadge}
             </div>
           </td>
         </tr>
@@ -385,14 +418,14 @@ function renderBenchmarkTabHtml(): string {
       </div>
       <div class="telemetry-card">
         <div class="telemetry-val mono">${rows.length} <span style="font-size:0.88rem;font-weight:600;">座子站</span></div>
-        <div class="telemetry-label">📏 6 章构建 + Chromium 渲染实测</div>
-        <div class="telemetry-sub mono">${searchCount} 款离线检索 · ${llmsCount} 款 llms.txt · ${escapeHtml(measuredDate)}</div>
+        <div class="telemetry-label">📏 6 章构建 + AI 语料膨胀实测</div>
+        <div class="telemetry-sub mono">${searchCount} 离线检索 · ${llmsCount} llms.txt · ${leanHtmlCount} 低噪 HTML (${escapeHtml(measuredDate)})</div>
       </div>
     </div>
 
     <div class="gh-heatmap-header" style="margin-bottom:0.75rem;">
       <p class="gh-heatmap-sub">
-        <strong>编译构建 vs 读者浏览双维对照</strong>：左侧测同一 Linux 环境清空缓存全量编译耗时；右侧用 Headless Chromium（开启 HTTP Gzip，模拟 <code>15ms RTT / 24Mbps</code> 真实边缘网络，取 3 轮中位数）实测读者打开正文页可视就绪、站内切页与 Mermaid 图表上屏耗时 —— 揭示如 <strong>Docsify 虽在首屏动态拉取解析，但站内切页与图表渲染反而快于多款重型打包框架</strong>。
+        <strong>编译构建 × 读者浏览 × AI Agent 语料信噪比三维对照</strong>：同源 22.7 KB 母版 Markdown（约 5.8K tokens）经不同 SSG 编译后，纯净模板引擎（Pelican / Hakyll / Cobalt / Zola）仅产生 <code>2.8×–3.8×</code> 语义 HTML，而重度 RSC / 矢量字形框架最高膨胀至 <code>61×–74×</code>（超 430K tokens）—— 直观揭示为何 Vocs / Rspress 需在构建期原生直出 <code>/llms.txt</code>。
       </p>
       <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
         <select id="bench-sort-select" class="sort-select" aria-label="性能榜单排序">
@@ -403,6 +436,7 @@ function renderBenchmarkTabHtml(): string {
           <option value="transfer-asc"${state.benchSort === 'transfer-asc' ? ' selected' : ''}>排序：单页网络传输最轻 ↑</option>
           <option value="js-gzip-asc"${state.benchSort === 'js-gzip-asc' ? ' selected' : ''}>排序：整站 JS Gzip 最小 ↑</option>
           <option value="total-bytes-asc"${state.benchSort === 'total-bytes-asc' ? ' selected' : ''}>排序：整站产物总体积最小 ↑</option>
+          <option value="agent-asc"${state.benchSort === 'agent-asc' ? ' selected' : ''}>排序：AI 语料信噪比最优 (llms.txt / HTML 膨胀率最低) ↑</option>
           <option value="default"${state.benchSort === 'default' ? ' selected' : ''}>排序：默认流派序</option>
         </select>
         <div class="gh-legend mono">

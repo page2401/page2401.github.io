@@ -182,6 +182,15 @@
       "mixedQueryRecall": "full",
       "codeSymbolRecall": "full",
       "note": "Quartz 内置 CJK 单字切分编码器配合 contentIndex.json 全文载荷，中文短语与双链标题均可毫秒级检索"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 42.74,
+      "estimatedHtmlTokens": 248861,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "heavy-hydration",
+      "note": "高膨胀率 HTML（达母版 Markdown 的 42.74×，含 RSC Flight 序列化树、全量内联 SVG 字形或 JSON 状态块），直接喂给 LLM 将消耗约 248,861 tokens"
     }
   }
 }

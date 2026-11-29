@@ -41,7 +41,7 @@ description: "实测子模块 sites/zensical：Material for MkDocs 原班团队�
 
 | 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **718 ms** | **991 ms** (372 ms) | 93 ms / 1764 ms | 1757.7 KB (13 请求) | 7552.7 KB (87 文件) | 5881.1 KB / **1698.2 KB** | `9` 个 | Zensical 内置索引 (search.json) |
+| **718 ms** | **991 ms** (372 ms) | 93 ms / 1764 ms | 1757.7 KB (13 请求) | 7552.7 KB (87 文件) | 5881.1 KB / **1698.2 KB** | `9` 个 | Zensical 内置索引 (search.json) · HTML 11.14× |
 
 ### GitHub 仓库 API 指标快照
 

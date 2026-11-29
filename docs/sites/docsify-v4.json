@@ -165,6 +165,15 @@
       "mixedQueryRecall": "full",
       "codeSymbolRecall": "full",
       "note": "因直接对原始 Markdown 文本执行正则匹配，中文任意词组与代码符号召回率反而达 100%；代价是超过百篇文档后首次检索拉取慢"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 0.19,
+      "estimatedHtmlTokens": 1128,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": true,
+      "agentTier": "csr-shell",
+      "note": "HTML 仅为空白运行时壳（无 JS 爬虫拿不到正文），但宿主直接静态暴露原始 .md 源文件供 Agent 1.0× 直读"
     }
   }
 }

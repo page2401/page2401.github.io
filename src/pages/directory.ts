@@ -10,9 +10,25 @@ import {
   renderSparklineSvg
 } from '../shared/shell'
 
-type WizardStack = 'any' | 'single-binary' | 'vue' | 'react' | 'python' | 'zero-build'
+type WizardStack =
+  | 'any'
+  | 'single-binary'
+  | 'vue'
+  | 'react'
+  | 'python'
+  | 'ruby'
+  | 'scientific'
+  | 'zero-build'
 type WizardSpeed = 'any' | 'sub-second' | 'fast'
-type WizardFeature = 'gfm-zero' | 'mdx-ui' | 'wikilinks' | 'math-academic' | 'zero-js' | 'ai-llms'
+type WizardFeature =
+  | 'gfm-zero'
+  | 'mdx-ui'
+  | 'schema-gov'
+  | 'component-workshop'
+  | 'wikilinks'
+  | 'math-academic'
+  | 'zero-js'
+  | 'ai-llms'
 
 interface DirectoryPageState {
   dirFilter: DirectoryFilter
@@ -115,6 +131,31 @@ function computeWizardRecommendations(): ScoredCandidate[] {
       } else {
         score -= 30
       }
+    } else if (state.wizStack === 'ruby') {
+      if (tags.has('ruby') || row.id === 'jekyll' || row.id === 'bridgetown' || row.id === 'middleman') {
+        score += 42
+        reasons.push('Ruby 模板工程生态 (Liquid / ERB)')
+      } else {
+        score -= 32
+      }
+    } else if (state.wizStack === 'scientific') {
+      if (
+        row.id === 'documenter-jl' ||
+        row.id === 'hakyll' ||
+        row.id === 'quarto' ||
+        row.id === 'shiroa' ||
+        row.id === 'jupyter-book-v2' ||
+        row.id === 'sphinx' ||
+        tags.has('julia') ||
+        tags.has('haskell') ||
+        tags.has('typst') ||
+        tags.has('pandoc')
+      ) {
+        score += 40
+        reasons.push('科研/函数式编译器管线 (Julia/Haskell/Pandoc/Typst)')
+      } else {
+        score -= 30
+      }
     } else if (state.wizStack === 'zero-build') {
       if (row.benchmark?.isRuntimeSpa || tags.has('zero-build')) {
         score += 42
@@ -163,16 +204,47 @@ function computeWizardRecommendations(): ScoredCandidate[] {
         score += 28
         reasons.push('支持 JSX/Vue 交互式内嵌组件')
       }
+    } else if (state.wizFeature === 'schema-gov') {
+      if (row.id === 'markdoc' || row.id === 'antora') {
+        score += 50
+        reasons.push('反自由脚本污染 · 强类型 Schema / 语义契约校验')
+      } else if (row.id === 'sphinx' || row.id === 'documenter-jl') {
+        score += 26
+        reasons.push('结构化角色指令与交叉引用校验')
+      } else if (tags.has('mdx')) {
+        score -= 18
+      }
+    } else if (state.wizFeature === 'component-workshop') {
+      if (row.id === 'storybook' || row.id === 'dumi') {
+        score += 52
+        reasons.push('专为前端组件库研发设计的 API / Stories 交互式车间')
+      } else if (row.id === 'vocs' || row.id === 'rspress' || row.id === 'fumadocs') {
+        score += 24
+        reasons.push('支持 TypeScript Twoslash / 组件演示块')
+      } else {
+        score -= 15
+      }
     } else if (state.wizFeature === 'wikilinks') {
       if (row.id === 'quartz' || tags.has('wikilinks') || tags.has('obsidian')) {
         score += 48
         reasons.push('原生 [[双向链接]] 与知识图谱')
       }
     } else if (state.wizFeature === 'math-academic') {
-      if (row.id === 'sphinx' || row.id === 'jupyter-book-v1' || row.id === 'jupyter-book-v2') {
+      if (
+        row.id === 'sphinx' ||
+        row.id === 'jupyter-book-v1' ||
+        row.id === 'jupyter-book-v2' ||
+        row.id === 'documenter-jl' ||
+        row.id === 'shiroa'
+      ) {
         score += 44
-        reasons.push('原生自动公式编号与 {eq} 交叉引用')
-      } else if (row.id === 'mkdocs-material' || row.id === 'vitepress-v2' || row.id === 'quarto') {
+        reasons.push('原生科研级公式编号 / 交叉引用 / 学术排版')
+      } else if (
+        row.id === 'mkdocs-material' ||
+        row.id === 'vitepress-v2' ||
+        row.id === 'quarto' ||
+        row.id === 'hakyll'
+      ) {
         score += 24
         reasons.push('成熟科研公式与图表管线')
       }
@@ -180,17 +252,28 @@ function computeWizardRecommendations(): ScoredCandidate[] {
       if (b && b.proseScriptCount === 0) {
         score += 42
         reasons.push('实测正文页 0 个 <script> 纯静态')
-      } else if (row.id === 'astro7-starlight' || row.id === 'hugo' || row.id === 'zola' || row.id === 'lume') {
+      } else if (
+        row.id === 'astro7-starlight' ||
+        row.id === 'hugo' ||
+        row.id === 'zola' ||
+        row.id === 'cobalt' ||
+        row.id === 'lume' ||
+        row.id === 'hakyll'
+      ) {
         score += 24
-        reasons.push('极简按需脚本 / Islands 架构')
+        reasons.push('极简按需脚本 / 纯净静态模板')
       }
     } else if (state.wizFeature === 'ai-llms') {
       if (b?.hasLlmsTxt) {
-        score += 36
-        reasons.push('构建期原生直出 llms.txt 语料')
+        score += 40
+        reasons.push('构建期原生直出 /llms.txt 纯净语料')
+      }
+      if (b?.agentMetrics?.agentTier === 'lean-ssg') {
+        score += 18
+        reasons.push(`低噪 HTML (${b.agentMetrics.htmlToMdRatio}× 膨胀率)`)
       }
       if (b?.hasOfflineSearch) {
-        score += 20
+        score += 16
         reasons.push(`内置 ${b.offlineSearchKind}`)
       }
     }
@@ -262,6 +345,8 @@ function renderWizardInnerHtml(): string {
           ${optBtn('stack', 'vue', 'Vue / Nuxt 生态')}
           ${optBtn('stack', 'react', 'React / Next.js / Astro')}
           ${optBtn('stack', 'python', 'Python 工具链')}
+          ${optBtn('stack', 'ruby', 'Ruby 经典/现代模板')}
+          ${optBtn('stack', 'scientific', 'Julia / Haskell / Pandoc / Typst')}
           ${optBtn('stack', 'zero-build', '零编译纯静态 SPA')}
         </div>
       </div>
@@ -278,10 +363,12 @@ function renderWizardInnerHtml(): string {
         <div class="wiz-pills">
           ${optBtn('feature', 'gfm-zero', '原生兼容 GFM [!NOTE]')}
           ${optBtn('feature', 'mdx-ui', 'JSX / Vue 交互组件')}
+          ${optBtn('feature', 'schema-gov', '🛡️ 受控 Schema 合规 (反 MDX)')}
+          ${optBtn('feature', 'component-workshop', '🧩 组件库研发车间')}
           ${optBtn('feature', 'wikilinks', 'Obsidian [[双向链接]]')}
           ${optBtn('feature', 'math-academic', '重度公式 / 学术编号')}
           ${optBtn('feature', 'zero-js', '极致 0 客户端 JS')}
-          ${optBtn('feature', 'ai-llms', '内置离线检索 / llms.txt')}
+          ${optBtn('feature', 'ai-llms', '🤖 AI 语料 / llms.txt / 离线检索')}
         </div>
       </div>
     </div>

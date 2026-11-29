@@ -170,6 +170,15 @@
       "mixedQueryRecall": "full",
       "codeSymbolRecall": "partial",
       "note": "HonKit 内置 honkit-plugin-lunr 生成预编译 trie 树，英文与 API 名命中率高，但连续中文长句不拆词"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 8.67,
+      "estimatedHtmlTokens": 50455,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（8.67× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
     }
   }
 }
