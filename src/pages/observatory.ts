@@ -1,5 +1,6 @@
 import { escapeHtml } from '../components/source-diff'
-import type { GitHubRepoActivity, LandscapeRow, ObservatoryTab } from '../types'
+import rawGithubActivity from '../generated/github-activity.json'
+import type { GitHubActivityPayload, GitHubRepoActivity, LandscapeRow, ObservatoryTab } from '../types'
 import {
   dataset,
   formatBuildMs,
@@ -9,6 +10,8 @@ import {
   mountPageShell,
   openDrawer
 } from '../shared/shell'
+
+const githubActivity = rawGithubActivity as GitHubActivityPayload
 
 type HeatmapSort = 'default' | 'commits2026' | 'total' | 'stars' | 'oldest'
 type BenchmarkSort =
@@ -103,7 +106,7 @@ function heatLevelClass(count: number, isBeforeCreation: boolean): string {
 }
 
 function getSortedHeatmapRepos(): GitHubRepoActivity[] {
-  const list = [...dataset.githubActivity.repos]
+  const list = [...githubActivity.repos]
   switch (state.heatmapSort) {
     case 'commits2026':
       list.sort((a, b) => (b.yearlyCommits['2026'] ?? 0) - (a.yearlyCommits['2026'] ?? 0))
@@ -607,7 +610,7 @@ function renderObservatoryPanelHtml(): string {
         const preCls = heatLevelClass(r.pre2016Commits, preBefore)
         const preText = preBefore ? '·' : r.pre2016Commits.toLocaleString('en-US')
 
-        const yearCells = dataset.githubActivity.displayYears
+        const yearCells = githubActivity.displayYears
           .map((y) => {
             const before = y < r.createdYear
             const count = r.yearlyCommits[String(y)] ?? 0
@@ -648,7 +651,7 @@ function renderObservatoryPanelHtml(): string {
 
     return `
       <div class="gh-heatmap-header" style="margin-bottom:0.75rem;">
-        <p class="gh-heatmap-sub">数据聚合自每个站点独立的 <code>docs/sites/&lt;id&gt;.json</code> 中的 <code>github</code> 节点（共 ${repos.length} 座上游官方仓库，采样日期：<code>${escapeHtml(dataset.githubActivity.fetchedAt)}</code>）。点击仓库旁胶囊可滑出完整 JSON 详情抽屉。</p>
+        <p class="gh-heatmap-sub">数据聚合自每个站点独立的 <code>docs/sites/&lt;id&gt;.json</code> 中的 <code>github</code> 节点（共 ${repos.length} 座上游官方仓库，采样日期：<code>${escapeHtml(githubActivity.fetchedAt)}</code>）。点击仓库旁胶囊可滑出完整 JSON 详情抽屉。</p>
         <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
           <select id="heatmap-sort-select" class="sort-select" aria-label="热力表排序">
             <option value="default"${state.heatmapSort === 'default' ? ' selected' : ''}>排序：默认流派序</option>
@@ -675,7 +678,7 @@ function renderObservatoryPanelHtml(): string {
               <th style="text-align:right;">Stars</th>
               <th style="text-align:right;">总提交</th>
               <th style="text-align:right;">08–15累计</th>
-              ${dataset.githubActivity.displayYears
+              ${githubActivity.displayYears
                 .map((y) => `<th style="text-align:right;" class="mono">${String(y).slice(2)}年</th>`)
                 .join('')}
             </tr>

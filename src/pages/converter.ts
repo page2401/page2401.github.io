@@ -5,7 +5,7 @@ import {
   type DialectId
 } from '../components/dialect-converter'
 import { computeDiffLineFlags, escapeHtml, renderUnifiedDiffHtml } from '../components/source-diff'
-import { ensureSiteSourceLoaded, mountPageShell } from '../shared/shell'
+import { fetchSiteShard, mountPageShell } from '../shared/shell'
 
 interface ConverterPageState {
   sourceDialect: DialectId
@@ -287,8 +287,8 @@ function renderConverterPage(): void {
   })
 
   const loadMasterChapter = async (chId: string) => {
-    const master = await ensureSiteSourceLoaded('master')
-    const raw = master?.docs[chId]?.content
+    const shard = await fetchSiteShard('master')
+    const raw = shard?.docContents?.[chId]
     if (raw) {
       state.sourceDialect = 'gfm'
       state.inputText = raw

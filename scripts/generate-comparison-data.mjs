@@ -623,15 +623,36 @@ for (const doc of siteJsonDocs) {
 
 const githubReposList = Array.from(uniqueRepoMap.values())
 
-const outputData = {
+const siteNavList = enrichedSites.map((s) => ({
+  id: s.id,
+  isMaster: s.isMaster,
+  family: s.family,
+  versionSeries: s.versionSeries,
+  primaryPackage: s.primaryPackage,
+  primaryVersion: s.primaryVersion,
+  basePath: s.basePath,
+  repo: s.repo,
+  repoUrl: s.repoUrl,
+  mainBranchUrl: s.mainBranchUrl,
+  pageBranchUrl: s.pageBranchUrl,
+  manifestShortPath: s.manifestShortPath
+}))
+
+const githubActivityPayload = {
+  fetchedAt: siteJsonDocs[0]?.github?.fetchedAt?.slice(0, 10) || '',
+  displayYears: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+  repos: githubReposList
+}
+
+const coreData = {
   generatedAt: new Date().toISOString(),
   chapters: rawConfig.chapters,
-  sites: enrichedSites,
+  siteNavList,
   landscapeRows,
-  githubActivity: {
-    fetchedAt: siteJsonDocs[0]?.github?.fetchedAt?.slice(0, 10) || '',
-    displayYears: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
-    repos: githubReposList
+  githubSummary: {
+    fetchedAt: githubActivityPayload.fetchedAt,
+    repoCount: githubReposList.length,
+    totalTrackedCommits: githubReposList.reduce((acc, r) => acc + r.totalCommits, 0)
   }
 }
 
@@ -639,8 +660,17 @@ const outDir = path.join(rootDir, 'src', 'generated')
 const shardsOutDir = path.join(outDir, 'sites')
 fs.rmSync(shardsOutDir, { recursive: true, force: true })
 fs.mkdirSync(shardsOutDir, { recursive: true })
-const outPath = path.join(outDir, 'comparison-data.json')
-fs.writeFileSync(outPath, JSON.stringify(outputData, null, 2) + '\n', 'utf-8')
+
+const corePath = path.join(outDir, 'core-data.json')
+const wbSitesPath = path.join(outDir, 'workbench-sites.json')
+const ghActPath = path.join(outDir, 'github-activity.json')
+
+fs.writeFileSync(corePath, JSON.stringify(coreData) + '\n', 'utf-8')
+fs.writeFileSync(wbSitesPath, JSON.stringify(enrichedSites) + '\n', 'utf-8')
+fs.writeFileSync(ghActPath, JSON.stringify(githubActivityPayload) + '\n', 'utf-8')
+// Remove legacy monolithic file if present
+const legacyPath = path.join(outDir, 'comparison-data.json')
+if (fs.existsSync(legacyPath)) fs.rmSync(legacyPath, { force: true })
 
 for (const [siteId, shard] of Object.entries(siteSourceShards)) {
   fs.writeFileSync(
@@ -651,5 +681,5 @@ for (const [siteId, shard] of Object.entries(siteSourceShards)) {
 }
 
 console.log(
-  `[generate-comparison-data] Loaded ${enrichedSites.length} workbench sites (${Object.keys(siteSourceShards).length} lazy shards) + ${siteJsonDocs.length} independent docs/sites/<id>.json files -> ${path.relative(rootDir, outPath)}`
+  `[generate-comparison-data] Emitted core-data.json + workbench-sites.json (${enrichedSites.length} sites) + github-activity.json (${githubReposList.length} repos) + ${Object.keys(siteSourceShards).length} lazy shards`
 )

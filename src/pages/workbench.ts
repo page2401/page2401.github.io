@@ -4,6 +4,7 @@ import {
   renderCodeTableHtml,
   renderUnifiedDiffHtml
 } from '../components/source-diff'
+import rawWorkbenchSites from '../generated/workbench-sites.json'
 import type { FocusedPane, SiteEntry, ViewportPreset, WorkbenchMode } from '../types'
 import {
   dataset,
@@ -17,6 +18,8 @@ import {
   openDrawer,
   syncIframeThemes
 } from '../shared/shell'
+
+const workbenchSites = rawWorkbenchSites as SiteEntry[]
 
 type SourceDiffLayout = 'split' | 'unified'
 
@@ -38,14 +41,14 @@ interface WorkbenchState {
 }
 
 function getSiteById(id: string): SiteEntry {
-  return dataset.sites.find((s) => s.id === id) || dataset.sites[0]
+  return workbenchSites.find((s) => s.id === id) || workbenchSites[0]
 }
 
 function loadWorkbenchState(): WorkbenchState {
   const params = new URLSearchParams(window.location.search)
   const defaultLeft = 'master'
   const defaultRight =
-    dataset.sites.find((s) => !s.isMaster)?.id || dataset.sites[0]?.id || 'vitepress-v1'
+    workbenchSites.find((s) => !s.isMaster)?.id || workbenchSites[0]?.id || 'vitepress-v1'
 
   const leftParam = params.get('left')
   const rightParam = params.get('right')
@@ -54,8 +57,8 @@ function loadWorkbenchState(): WorkbenchState {
   const diffParam = params.get('diff')
 
   return {
-    leftSiteId: dataset.sites.some((s) => s.id === leftParam) ? leftParam! : defaultLeft,
-    rightSiteId: dataset.sites.some((s) => s.id === rightParam) ? rightParam! : defaultRight,
+    leftSiteId: workbenchSites.some((s) => s.id === leftParam) ? leftParam! : defaultLeft,
+    rightSiteId: workbenchSites.some((s) => s.id === rightParam) ? rightParam! : defaultRight,
     chapterId: dataset.chapters.some((c) => c.id === docParam) ? docParam! : '01-annotations',
     mode:
       modeParam && ['render', 'tree', 'source', 'config'].includes(modeParam)
@@ -593,8 +596,8 @@ function updateWorkbenchDom(): void {
     if (state.mode === 'render') {
       // Warm-prefetch active pair shards in background without blocking iframe render
       void Promise.all([
-        ensureSiteSourceLoaded(reqLeftId),
-        ensureSiteSourceLoaded(reqRightId)
+        ensureSiteSourceLoaded(workbenchSites, reqLeftId),
+        ensureSiteSourceLoaded(workbenchSites, reqRightId)
       ])
     } else if (!isSiteSourceLoaded(reqLeftId) || !isSiteSourceLoaded(reqRightId)) {
       splitGrid.setAttribute('data-unified', 'true')
@@ -604,8 +607,8 @@ function updateWorkbenchDom(): void {
         </div>
       `
       void Promise.all([
-        ensureSiteSourceLoaded(reqLeftId),
-        ensureSiteSourceLoaded(reqRightId)
+        ensureSiteSourceLoaded(workbenchSites, reqLeftId),
+        ensureSiteSourceLoaded(workbenchSites, reqRightId)
       ]).then(() => {
         if (
           state.leftSiteId === reqLeftId &&
@@ -707,7 +710,7 @@ function updateWorkbenchDom(): void {
 
 function buildGroupedSiteOptionsHtml(): string {
   const groups = new Map<string, SiteEntry[]>()
-  for (const s of dataset.sites) {
+  for (const s of workbenchSites) {
     const key = s.isMaster ? 'gfm' : s.ecosystem
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key)!.push(s)
@@ -729,7 +732,7 @@ function buildGroupedSiteOptionsHtml(): string {
 
 function buildAutoFamilyPairsHtml(): string {
   const byFamily = new Map<string, SiteEntry[]>()
-  for (const s of dataset.sites) {
+  for (const s of workbenchSites) {
     if (s.isMaster) continue
     if (!byFamily.has(s.family)) byFamily.set(s.family, [])
     byFamily.get(s.family)!.push(s)
@@ -751,7 +754,7 @@ function buildAutoFamilyPairsHtml(): string {
 }
 
 function renderWorkbenchPage(): void {
-  const mountedCount = dataset.sites.filter((s) => !s.isMaster).length
+  const mountedCount = workbenchSites.filter((s) => !s.isMaster).length
   const siteOptionsHtml = buildGroupedSiteOptionsHtml()
   const autoFamilyPairsHtml = buildAutoFamilyPairsHtml()
   const chapterButtonsHtml = dataset.chapters
@@ -827,7 +830,7 @@ function renderWorkbenchPage(): void {
           ]
             .filter(
               ([l, r]) =>
-                dataset.sites.some((s) => s.id === l) && dataset.sites.some((s) => s.id === r)
+                workbenchSites.some((s) => s.id === l) && workbenchSites.some((s) => s.id === r)
             )
             .map(
               ([l, r, label]) =>

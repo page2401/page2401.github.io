@@ -56,8 +56,14 @@ export default defineConfig({
       },
       output: {
         manualChunks(id) {
-          if (id.includes('comparison-data.json')) {
-            return 'comparison-dataset'
+          if (id.includes('core-data.json')) {
+            return 'core-dataset'
+          }
+          if (id.includes('workbench-sites.json')) {
+            return 'workbench-dataset'
+          }
+          if (id.includes('github-activity.json')) {
+            return 'github-dataset'
           }
         }
       }

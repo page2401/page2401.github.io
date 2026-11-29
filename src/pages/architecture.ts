@@ -2,7 +2,7 @@ import { escapeHtml } from '../components/source-diff'
 import { dataset, mountPageShell, openDrawer } from '../shared/shell'
 
 function renderArchitecturePage(): void {
-  const mountedSites = dataset.sites.filter((s) => !s.isMaster)
+  const mountedSites = dataset.siteNavList.filter((s) => !s.isMaster)
 
   const repoRowsHtml = mountedSites
     .map(

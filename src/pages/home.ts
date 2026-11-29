@@ -54,7 +54,8 @@ function renderHomePage(): void {
   const mountedRows = dataset.landscapeRows.filter((r) => r.mounted)
   const mountedCount = mountedRows.length
   const catalogCount = totalSites - mountedCount
-  const totalTrackedCommits = dataset.githubActivity.repos.reduce((acc, r) => acc + r.totalCommits, 0)
+  const totalTrackedCommits = dataset.githubSummary.totalTrackedCommits
+  const trackedRepoCount = dataset.githubSummary.repoCount
 
   const mountedQuickCards = mountedRows
     .map(
@@ -125,7 +126,7 @@ function renderHomePage(): void {
           <div class="telemetry-card">
             <div class="telemetry-val mono">${(totalTrackedCommits / 1000).toFixed(1)}k+</div>
             <div class="telemetry-label">追踪 GitHub 历史主分支提交</div>
-            <div class="telemetry-sub mono">${dataset.githubActivity.repos.length} 座上游官方仓 · 2008–2026</div>
+            <div class="telemetry-sub mono">${trackedRepoCount} 座上游官方仓 · 2008–2026</div>
           </div>
           <div class="telemetry-card">
             <div class="telemetry-val mono">10 <span style="font-size:0.9rem;font-weight:600;">大方言</span></div>
@@ -174,7 +175,7 @@ function renderHomePage(): void {
               <span class="channel-route mono">/observatory/</span>
             </div>
             <h2 class="channel-title">演化观测台：性能、中文检索与热力图</h2>
-            <p class="channel-desc">聚合 ${dataset.githubActivity.repos.length} 座上游仓库历年提交热力图、冷构建 × 浏览器渲染双维榜单、中文离线检索召回审计与方言谱系。</p>
+            <p class="channel-desc">聚合 ${trackedRepoCount} 座上游仓库历年提交热力图、冷构建 × 浏览器渲染双维榜单、中文离线检索召回审计与方言谱系。</p>
           </div>
           <span class="channel-Enter">进入 03 演化观测台 →</span>
         </a>

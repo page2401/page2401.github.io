@@ -224,12 +224,33 @@ export interface GitHubActivityPayload {
   repos: GitHubRepoActivity[]
 }
 
-export interface ComparisonDataset {
+export interface SiteNavItem {
+  id: string
+  isMaster?: boolean
+  family: string
+  versionSeries: string
+  primaryPackage: string
+  primaryVersion: string
+  basePath: string
+  repo: string
+  repoUrl: string
+  mainBranchUrl: string
+  pageBranchUrl: string
+  manifestShortPath?: string
+}
+
+export interface GitHubSummary {
+  fetchedAt: string
+  repoCount: number
+  totalTrackedCommits: number
+}
+
+export interface CoreDataset {
   generatedAt: string
   chapters: ChapterMeta[]
-  sites: SiteEntry[]
+  siteNavList: SiteNavItem[]
   landscapeRows: LandscapeRow[]
-  githubActivity: GitHubActivityPayload
+  githubSummary: GitHubSummary
 }
 
 export type WorkbenchMode = 'render' | 'tree' | 'source' | 'config'

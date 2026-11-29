@@ -1,11 +1,11 @@
 import '../styles/main.css'
-import rawDataset from '../generated/comparison-data.json'
-import type { ComparisonDataset, ConfigFileEntry, LandscapeRow, SiteEntry, TreeNode } from '../types'
+import rawCoreDataset from '../generated/core-data.json'
+import type { ConfigFileEntry, CoreDataset, LandscapeRow, SiteEntry, TreeNode } from '../types'
 import { escapeHtml } from '../components/source-diff'
 
-export const dataset = rawDataset as ComparisonDataset
+export const dataset = rawCoreDataset as CoreDataset
 
-interface SiteSourceShard {
+export interface SiteSourceShard {
   id: string
   packageJsonRaw: string
   treeNodes: TreeNode[]
@@ -13,46 +13,58 @@ interface SiteSourceShard {
   configs: ConfigFileEntry[]
 }
 
-const loadedSiteSources = new Set<string>()
-const inflightSiteSources = new Map<string, Promise<SiteEntry | undefined>>()
+const loadedSiteShards = new Map<string, SiteSourceShard>()
+const inflightSiteShards = new Map<string, Promise<SiteSourceShard>>()
 
-export function isSiteSourceLoaded(siteId: string): boolean {
-  return loadedSiteSources.has(siteId)
-}
-
-export function ensureSiteSourceLoaded(siteId: string): Promise<SiteEntry | undefined> {
-  const site = dataset.sites.find((s) => s.id === siteId)
-  if (!site) return Promise.resolve(undefined)
-  if (loadedSiteSources.has(siteId)) return Promise.resolve(site)
-
-  const existing = inflightSiteSources.get(siteId)
+export function fetchSiteShard(siteId: string): Promise<SiteSourceShard> {
+  if (loadedSiteShards.has(siteId)) {
+    return Promise.resolve(loadedSiteShards.get(siteId)!)
+  }
+  const existing = inflightSiteShards.get(siteId)
   if (existing) return existing
 
   const req = fetch(`/data/sites/${encodeURIComponent(siteId)}.json`)
     .then(async (res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status} loading /data/sites/${siteId}.json`)
       const shard = (await res.json()) as SiteSourceShard
-      site.packageJsonRaw = shard.packageJsonRaw || ''
-      site.treeNodes = shard.treeNodes || []
-      if (Array.isArray(shard.configs)) {
-        site.configs = shard.configs
-      }
-      if (shard.docContents) {
-        for (const [chId, text] of Object.entries(shard.docContents)) {
-          if (site.docs[chId]) {
-            site.docs[chId].content = text
-          }
-        }
-      }
-      loadedSiteSources.add(siteId)
-      return site
+      loadedSiteShards.set(siteId, shard)
+      return shard
     })
     .finally(() => {
-      inflightSiteSources.delete(siteId)
+      inflightSiteShards.delete(siteId)
     })
 
-  inflightSiteSources.set(siteId, req)
+  inflightSiteShards.set(siteId, req)
   return req
+}
+
+export function isSiteSourceLoaded(siteId: string): boolean {
+  return loadedSiteShards.has(siteId)
+}
+
+export function ensureSiteSourceLoaded(
+  sitesList: SiteEntry[],
+  siteId: string
+): Promise<SiteEntry | undefined> {
+  const site = sitesList.find((s) => s.id === siteId)
+  if (!site) return Promise.resolve(undefined)
+  if (loadedSiteShards.has(siteId) && site.packageJsonRaw) return Promise.resolve(site)
+
+  return fetchSiteShard(siteId).then((shard) => {
+    site.packageJsonRaw = shard.packageJsonRaw || ''
+    site.treeNodes = shard.treeNodes || []
+    if (Array.isArray(shard.configs)) {
+      site.configs = shard.configs
+    }
+    if (shard.docContents) {
+      for (const [chId, text] of Object.entries(shard.docContents)) {
+        if (site.docs[chId]) {
+          site.docs[chId].content = text
+        }
+      }
+    }
+    return site
+  })
 }
 
 export type ActiveChannel =
@@ -358,8 +370,8 @@ export function mountPageShell(
 
   const totalSites = dataset.landscapeRows.length
   const mountedCount = dataset.landscapeRows.filter((r) => r.mounted).length
-  const masterSite = dataset.sites.find((s) => s.isMaster)
-  const mountedSites = dataset.sites.filter((s) => !s.isMaster)
+  const masterSite = dataset.siteNavList.find((s) => s.isMaster)
+  const mountedSites = dataset.siteNavList.filter((s) => !s.isMaster)
 
   const subsitePopoverItemsHtml = mountedSites
     .map(
