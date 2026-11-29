@@ -126,3 +126,7 @@
 	path = sites/sveltepress
 	url = https://github.com/page2401/sveltepress.git
 	branch = main
+[submodule "sites/shiroa"]
+	path = sites/shiroa
+	url = https://github.com/page2401/shiroa.git
+	branch = main

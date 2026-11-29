@@ -159,7 +159,7 @@ function computeContentRoute(site, innerRel) {
   const rewrites = site.rewrites || {}
   const effectiveRel = rewrites[innerRel] || innerRel
   const style = site.routeStyle || 'clean'
-  const withoutExt = effectiveRel.replace(/\.(md|mdx|qmd|adoc)$/, '')
+  const withoutExt = effectiveRel.replace(/\.(md|mdx|qmd|adoc|typ)$/, '')
 
   if (style === 'hash') {
     if (withoutExt === 'README' || withoutExt === 'index') return `${base}#/`
@@ -258,6 +258,7 @@ function scanSubmoduleTree(submoduleAbs, site) {
           else if (site.id === 'jupyter-book-v1') dirNote = '由根级 _toc.yml sections 控制嵌套层级'
           else if (site.id === 'jupyter-book-v2') dirNote = '由 myst.yml project.toc children 控制层级'
           else if (site.id === 'antora') dirNote = '由 modules/ROOT/nav.adoc 星号缩进控制层级'
+          else if (site.id === 'shiroa') dirNote = '由 book.typ #chapter 函数缩进控制层级'
           else if (site.routeStyle === 'hash') dirNote = '由 _sidebar.md 控制分组'
           else if (site.isMaster) dirNote = '纯自然子目录'
           else dirNote = '需在配置文件手写注册子分组'
@@ -277,21 +278,32 @@ function scanSubmoduleTree(submoduleAbs, site) {
         let route = null
         let note = null
 
-        const isMarkdown = /\.(md|mdx|qmd|adoc)$/.test(ent.name) && ent.name !== 'nav.adoc'
+        const isMarkdown =
+          /\.(md|mdx|qmd|adoc|typ)$/.test(ent.name) &&
+          ent.name !== 'nav.adoc' &&
+          ent.name !== 'book.typ' &&
+          !relPath.startsWith('templates/')
         if (excludedSet.has(relPath)) {
           category = 'excluded'
           note = '仓库说明 (靠排除规则屏蔽编译)'
         } else if (ent.name === '_sidebar.md') {
           category = 'excluded'
           note = '下划线控制文件 (无 .nojekyll 会 404)'
-        } else if (ent.name === 'SUMMARY.md' || ent.name === 'nav.adoc' || ent.name === '_toc.yml') {
+        } else if (
+          ent.name === 'SUMMARY.md' ||
+          ent.name === 'nav.adoc' ||
+          ent.name === '_toc.yml' ||
+          ent.name === 'book.typ'
+        ) {
           category = 'config'
           note =
             ent.name === 'nav.adoc'
               ? 'Antora 模块唯一导航树清单'
               : ent.name === '_toc.yml'
                 ? 'Jupyter Book v1 集中式整书章节树'
-                : 'mdBook/HonKit 全书唯一目录索引'
+                : ent.name === 'book.typ'
+                  ? 'Shiroa (Typst) 编程式整书章节树'
+                  : 'mdBook/HonKit 全书唯一目录索引'
         } else if (
           ent.name === '_category_.json' ||
           ent.name === '_meta.json' ||

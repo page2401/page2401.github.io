@@ -2777,6 +2777,88 @@
           "file": "src/routes/05-code-blocks/+page.md"
         }
       }
+    },
+    {
+      "id": "shiroa",
+      "family": "Shiroa (Typst)",
+      "versionSeries": "v0.4 + Typst 0.15 (.typ)",
+      "tagline": "基于 Rust 新一代排版引擎 Typst (*.typ) 的在线电子书生成器 (零反斜杠数学公式 + 函数化组件)",
+      "repo": "page2401/shiroa",
+      "basePath": "/shiroa/",
+      "submoduleDir": "sites/shiroa",
+      "distDir": "sites/shiroa/dist",
+      "manifestType": "binary",
+      "buildCommand": "/home/antigravity/.local/bin/shiroa build --mode static-html --path-to-root /shiroa/ -d dist && mkdir -p dist/vendor && cp vendor/mermaid.min.js dist/vendor/mermaid.min.js",
+      "routeStyle": "html",
+      "primaryPackage": "shiroa",
+      "trackedPackages": [
+        "shiroa",
+        "typst",
+        "mermaid"
+      ],
+      "configFiles": [
+        "book.typ",
+        "templates/page.typ",
+        "templates/bench.typ",
+        "templates/theme-style.toml",
+        "ssg-lock.json"
+      ],
+      "directoryProfile": {
+        "contentRoot": "/ (根 book.typ #book-meta 编程式章节树 + *.typ 源码)",
+        "contentPrefix": "",
+        "excludedContentFiles": [
+          "README.md"
+        ],
+        "orderingMechanism": "book.typ summary 数组内 #chapter 显式书写顺序",
+        "sidebarMechanism": "单一根级 book.typ 声明多级 #chapter 层级与中文目录标题",
+        "pros": [
+          "零反斜杠直觉数学排版：原生支持 $integral_(-oo)^(+oo) e^(-x^2) dif x$ 与 <eq-id>/@eq-id 引用，Rust 编译期直出内联 SVG 零数学 JS",
+          "以纯函数 #let 终结方言扩展乱象：无需等待第三方插件，十几行 Typst 函数即可自定义 #callout、#code-window 与 #code-tabs",
+          "book.typ 强契约隔离：仅编译 summary 显式挂载的 *.typ 文档，仓库根 README.md 与 templates/*.typ 天然不会误生成孤立网页"
+        ],
+        "cons": [
+          "彻底脱离 Markdown 生态：标题 (=)、加粗 (*text*)、链接 (#link) 与引用 (#quote) 全部采用 Typst 语法，既有 .md 需重写",
+          "Linux 服务器渲染矢量公式框时需确保系统预装中文字体（如 fonts-noto-cjk）与英文数学字体，防字形缺失回退",
+          "内置 Elasticlunr 检索面向英文空白切词，纯中文连续长句检索需依赖关键词匹配"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "根级 book.typ 仅采集显式挂载的 *.typ 章节，自动隔离 README.md 与 templates/ 模块",
+        "dirRoutingSidebar": ".html 扁平路由 + book.typ #chapter 缩进树 + 编译期强校验内部路径",
+        "frontmatter": "无 YAML 头，采用原生 Typst #show: book-page.with(title: \"...\") 函数参数化元数据",
+        "callouts": "零插件自定义纯函数：#callout(kind: \"note|tip|warning|danger\", title: [...])[...]",
+        "details": "Typst 0.15 html.elem(\"details\") 封装 #details-box 原生支持嵌套代码与矢量公式",
+        "gfmAlerts": "因采用纯正 *.typ 语言规范而非 Markdown，原样 [!NOTE] 在 #quote 块内按普通文本展示",
+        "mermaid": "html.elem(\"pre\", attrs: (class: \"mermaid\")) 按需挂载本地 mermaid@12.3.0（非图表页零下载）",
+        "math": "全场最佳数学体验：零反斜杠原生数学语法 + 编译期双主题自适应内联 SVG + @eq-id 自动编号引用",
+        "buildArtifact": "Rust 单二进制 --mode static-html 极速编译至 dist/（内置 Elasticlunr searchindex.js 离线索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "index.typ"
+        },
+        "01-annotations": {
+          "route": "01-annotations.html",
+          "file": "01-annotations.typ"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams.html",
+          "file": "02-diagrams.typ"
+        },
+        "03-math": {
+          "route": "03-math.html",
+          "file": "03-math.typ"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "04-directory/index.typ"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks.html",
+          "file": "05-code-blocks.typ"
+        }
+      }
     }
   ]
 }

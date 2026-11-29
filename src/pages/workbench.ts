@@ -803,6 +803,7 @@ function renderWorkbenchPage(): void {
           ${[
             ['mkdocs-material', 'zensical', 'MkDocs Material (Py) ↔ Zensical (Rust)'],
             ['sveltepress', 'vitepress-v2', 'SveltePress (Svelte 5) ↔ VitePress v2'],
+            ['shiroa', 'quarto', 'Shiroa (Typst) ↔ Quarto (.qmd)'],
             ['quarto', 'jupyter-book-v2', 'Quarto (.qmd) ↔ Jupyter Book v2'],
             ['antora', 'sphinx', 'Antora (AsciiDoc) ↔ Sphinx'],
             ['dumi', 'rspress', 'dumi (组件库) ↔ Rspress'],

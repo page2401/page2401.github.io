@@ -242,7 +242,9 @@ for (const site of config.sites) {
     measuredAt,
     buildCommand: cmd
       .replace(/^\/home\/antigravity\/[^\s]+\/bin\//, '')
-      .replace(/^\.venv\/bin\/python\s+-m\s+/, ''),
+      .replace(/^\.venv\/bin\/python\s+-m\s+/, '')
+      .replace(/\s*&&\s*mkdir\b.*$/, '')
+      .replace(/\s+--path-to-root\s+\S+\s+-d\s+\S+/, ''),
     isRuntimeSpa: stats.isRuntimeSpa,
     coldBuildMs,
     totalFiles: stats.totalFiles,
