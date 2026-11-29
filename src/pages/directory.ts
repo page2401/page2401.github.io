@@ -69,7 +69,7 @@ function computeWizardRecommendations(): ScoredCandidate[] {
   const candidates: ScoredCandidate[] = []
 
   for (const row of dataset.landscapeRows) {
-    if (row.id === 'gitbook') continue // Cloud SaaS without local open-source CLI
+    if (row.id === 'gitbook' || row.id === 'mintlify') continue // Cloud SaaS without local static export CLI
     let score = 40
     const reasons: string[] = []
 
@@ -169,7 +169,7 @@ function computeWizardRecommendations(): ScoredCandidate[] {
         reasons.push('原生 [[双向链接]] 与知识图谱')
       }
     } else if (state.wizFeature === 'math-academic') {
-      if (row.id === 'sphinx') {
+      if (row.id === 'sphinx' || row.id === 'jupyter-book-v1' || row.id === 'jupyter-book-v2') {
         score += 44
         reasons.push('原生自动公式编号与 {eq} 交叉引用')
       } else if (row.id === 'mkdocs-material' || row.id === 'vitepress-v2' || row.id === 'quarto') {
@@ -324,7 +324,8 @@ function matchesDirectoryFilter(row: LandscapeRow): boolean {
       f === 'react-astro' ||
       f === 'native' ||
       f === 'runtime' ||
-      f === 'python-classic') &&
+      f === 'python-classic' ||
+      f === 'hetero-adoc') &&
     row.ecosystem !== f
   ) {
     return false
@@ -645,6 +646,7 @@ function renderDirectoryPage(): void {
             <button type="button" class="preset-pill" data-dir-filter="native">Go / Rust / Deno</button>
             <button type="button" class="preset-pill" data-dir-filter="runtime">零编译 / 电子书</button>
             <button type="button" class="preset-pill" data-dir-filter="python-classic">Python / 经典</button>
+            <button type="button" class="preset-pill" data-dir-filter="hetero-adoc">异构 / 科研出版</button>
           </div>
 
           <div class="explorer-controls-right">

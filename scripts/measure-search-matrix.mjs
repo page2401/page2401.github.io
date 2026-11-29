@@ -101,6 +101,32 @@ function auditSubsiteSearch(site) {
     }
   }
 
+  // 2b. Jupyter Book v2 / mystmd (myst.search.json)
+  const mystSearch = files.find(
+    (f) =>
+      f.rel === 'myst.search.json' ||
+      f.rel.endsWith('/myst.search.json') ||
+      f.rel === 'myst-search.json' ||
+      f.rel.endsWith('/myst-search.json')
+  )
+  if (mystSearch) {
+    const raw = fs.readFileSync(mystSearch.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'MyST 静态检索 (myst.search.json)',
+      indexBytes: mystSearch.size,
+      indexFiles: 1,
+      cjkStrategy: '构建期导出结构化章节文本记录 + Fuse/前缀模糊匹配',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'mystmd 构建期统一产出 myst.search.json 全文段落索引，客户端即时检索中文短语、混排词汇与代码标识符'
+    }
+  }
+
   // 3. Quartz FlexSearch (static/contentIndex.json)
   const contentIndex = files.find((f) => f.rel.endsWith('contentIndex.json'))
   if (contentIndex) {
@@ -227,19 +253,24 @@ function auditSubsiteSearch(site) {
   const antoraIdx = files.find((f) => f.rel === 'search-index.js')
   if (antoraIdx) {
     const raw = fs.readFileSync(antoraIdx.full, 'utf-8')
-    const hasZhStemmer = raw.includes('lunr.zh') || raw.includes('tinyseg') || raw.includes('segmenter')
+    const hasZhStemmer =
+      raw.includes('["数学公式"') ||
+      raw.includes('["数学"') ||
+      raw.includes('lunr.zh') ||
+      raw.includes('tinyseg') ||
+      raw.includes('segmenter')
     const hasMixed = /katex|mermaid/i.test(raw)
-    const hasCode = /resolveroute|adoc/i.test(raw)
+    const hasCode = /resolveroute|strictzerocdn|nojekyll|adoc/i.test(raw)
     return {
       supported: true,
       engine: '@antora/lunr-extension',
       indexBytes: antoraIdx.size,
       indexFiles: 1,
-      cjkStrategy: hasZhStemmer ? 'lunr-languages 多语种切词' : 'Lunr 默认空格切词',
+      cjkStrategy: hasZhStemmer ? '@node-rs/jieba + lunr.zh 中文分词' : 'Lunr 默认空格切词',
       cjkPhraseRecall: hasZhStemmer ? 'full' : 'partial',
       mixedQueryRecall: hasMixed ? 'full' : 'partial',
       codeSymbolRecall: hasCode ? 'full' : 'partial',
-      note: '@antora/lunr-extension 构建期生成离线索引并支持按组件版本过滤，中文需显式声明 languages: [en, zh] 激活分词'
+      note: '@antora/lunr-extension 构建期预编译多语种倒排索引并支持按组件版本过滤，开启 languages: [en, zh] + @node-rs/jieba 后精准切分中文词汇'
     }
   }
 
@@ -296,7 +327,7 @@ function auditSubsiteSearch(site) {
   if (site.id === 'dumi' && dumiMetaFiles.length > 0) {
     const indexBytes = dumiMetaFiles.reduce((s, f) => s + f.size, 0)
     const raw = dumiMetaFiles.map((f) => fs.readFileSync(f.full, 'utf-8')).join('\n')
-    const hasCjk = raw.includes('数学公式') || raw.includes('\\u6570\\u5b66')
+    const hasCjk = raw.includes('数学公式') || /\\u6570\\u5b66/i.test(raw)
     const hasCode = /resolveRoute|pure/i.test(raw)
     return {
       supported: true,
@@ -352,9 +383,26 @@ function auditSubsiteSearch(site) {
   }
 }
 
+const onlyArg = process.argv.find((a) => a.startsWith('--only='))
+const onlySet = onlyArg
+  ? new Set(
+      onlyArg
+        .slice('--only='.length)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    )
+  : null
+
 let updated = 0
 for (const site of config.sites) {
   if (site.isMaster) continue
+  if (onlySet && !onlySet.has(site.id)) continue
+  const distAbs = path.join(rootDir, site.distDir)
+  if (!fs.existsSync(distAbs)) {
+    console.warn(`[measure-search] Skipping ${site.id}: distDir ${site.distDir} not built locally`)
+    continue
+  }
   const jsonPath = path.join(sitesDocsDir, `${site.id}.json`)
   if (!fs.existsSync(jsonPath)) continue
   const doc = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'))

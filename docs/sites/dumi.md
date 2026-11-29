@@ -20,6 +20,47 @@ description: "实测子模块 sites/dumi：蚂蚁集团开源的 React 组件库
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
+> 独立结构化元数据文件：[`docs/sites/dumi.json`](./dumi.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+
+### 站点元数据与底层依赖库（Libs）
+
+| 元数据属性 | 内容详情 |
+| :--- | :--- |
+| **官方网站 (Website)** | [https://d.umijs.org/](https://d.umijs.org/) |
+| **GitHub 源码仓库** | [umijs/dumi](https://github.com/umijs/dumi) |
+| **包管理仓库 (Registry)** | [https://www.npmjs.com/package/dumi](https://www.npmjs.com/package/dumi) |
+| **分类标签 (Tags)** | `#ssg` · `#react` · `#component-library` · `#live-demo` · `#ant-design` · `#umi` · `#remark` |
+| **运行时与打包器** | Node.js >= 18 · Umi 4 + Webpack 5 / MFSU + Babel |
+| **UI 与 Markdown 引擎** | React 18 · `Unified (remark + rehype) + dumi MDX Demo Transformer` |
+| **高亮与全文检索** | Prism (prism-react-renderer) + 实时可执行 TSX Demo 沙盒 · dumi 内置本地全文检索索引（原生支持中英文切词） |
+| **数学公式与流程图库** | remark-math + rehype-katex ； 客户端 Mermaid 组件扩展 |
+| **核心依赖库 (Core Libs)** | `dumi`、`react`、`umi`、`prism-react-renderer`、`remark-gfm` |
+| **本子站实测锁定版本** | `dumi@2.4.57` · `react@18.3.1` · `katex@0.19.1` · `mermaid@12.3.0` · `remark-math@5.1.1` · `rehype-katex@6.0.3` |
+
+### ⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（`benchmark` 节点）
+
+| 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **36.27 s (36,275 ms)** | **1103 ms** (1088 ms) | 49 ms / 1103 ms | 588.9 KB (13 请求) | 8248.2 KB (168 文件) | 6990.6 KB / **2028.0 KB** | `2` 个 | dumi 内置中英检索 |
+
+### GitHub 仓库 API 指标快照
+
+| 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| [`umijs/dumi`](https://github.com/umijs/dumi) | `2019-10-23` | `2026-11-11` | ★ 3,797 | 2,115 | `2020` (665) | `v2.4.57` (2026-11-11) |
+
+### GitHub 主分支历年提交活跃度表（`2019–2026`）
+
+| 年份 | 提交数 (Commits) | 占峰值比 | 活跃度趋势条 | 阶段状态 |
+| :--- | ---: | ---: | :--- | :--- |
+| `2019` | **120** | 18.0% | `███░░░░░░░░░░░░░` | 🔵 稳健迭代 |
+| `2020` | **665** | 100.0% | `████████████████` | 🔥 历史最高峰 |
+| `2021` | **329** | 49.5% | `████████░░░░░░░░` | 🔵 稳健迭代 |
+| `2022` | **448** | 67.4% | `███████████░░░░░` | 🟢 高频活跃 |
+| `2023` | **297** | 44.7% | `███████░░░░░░░░░` | 🔵 稳健迭代 |
+| `2024` | **128** | 19.2% | `███░░░░░░░░░░░░░` | 🔵 稳健迭代 |
+| `2025` | **18** | 2.7% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
+| `2026` | **110** | 16.5% | `███░░░░░░░░░░░░░` | 🟡 低频维护 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

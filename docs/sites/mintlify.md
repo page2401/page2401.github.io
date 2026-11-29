@@ -20,6 +20,39 @@ description: "图鉴档案 sites/mintlify：AI 时代商业托管文档 SaaS 标
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
+> 独立结构化元数据文件：[`docs/sites/mintlify.json`](./mintlify.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-24`）
+
+### 站点元数据与底层依赖库（Libs）
+
+| 元数据属性 | 内容详情 |
+| :--- | :--- |
+| **官方网站 (Website)** | [https://mintlify.com/](https://mintlify.com/) |
+| **GitHub 源码仓库** | [mintlify/starter](https://github.com/mintlify/starter)（协同仓库：[mintlify/mdx](https://github.com/mintlify/mdx)、[mintlify/components](https://github.com/mintlify/components)） |
+| **包管理仓库 (Registry)** | [https://www.npmjs.com/package/mint](https://www.npmjs.com/package/mint) |
+| **分类标签 (Tags)** | `#saas-docs` · `#ai-native` · `#llms-txt` · `#openapi` · `#mdx` · `#nextjs` · `#commercial-pivot` |
+| **运行时与打包器** | Mintlify Cloud Edge (Next.js 托管运行时) · Mintlify Proprietary Cloud Compiler（本地 mint dev 仅作预览代理，不支持纯静态离线导出） |
+| **UI 与 Markdown 引擎** | React + Tailwind CSS + Radix UI · `@mintlify/mdx (MDX v3 托管方言)` |
+| **高亮与全文检索** | Shiki · Mintlify AI Chat + 托管向量语义检索 + MCP Server |
+| **数学公式与流程图库** | KaTeX ($...$) ； 内置托管 Mermaid 渲染 |
+| **核心依赖库 (Core Libs)** | `mint`、`@mintlify/mdx`、`next`、`react`、`shiki` |
+
+### GitHub 仓库 API 指标快照
+
+| 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| [`mintlify/starter`](https://github.com/mintlify/starter) | `2022-12-22` | `2026-11-03` | ★ 1,946 | 169 | `2026` (53) | — |
+| [`mintlify/mdx`](https://github.com/mintlify/mdx) | `2024-01-09` | `2026-11-18` | ★ 210 | 187 | `2025` (81) | — |
+| [`mintlify/components`](https://github.com/mintlify/components) | `2022-08-31` | `2026-10-23` | ★ 116 | 298 | `2022` (118) | — |
+
+### GitHub 双仓库协同历年提交活跃度表（`2022–2026`）
+
+| 年份 | `mintlify/starter` | `mintlify/mdx` | `mintlify/components` | 合计提交 | 合计活跃趋势条 |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| `2022` | 25 | — | 118 | **143** | `████████████░░░░` |
+| `2023` | 40 | — | 48 | **88** | `███████░░░░░░░░░` |
+| `2024` | 15 | 72 | 0 | **87** | `███████░░░░░░░░░` |
+| `2025` | 36 | 81 | 25 | **142** | `████████████░░░░` |
+| `2026` | 53 | 34 | 107 | **194** | `████████████████` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

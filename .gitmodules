@@ -98,3 +98,23 @@
 	path = sites/gatsby
 	url = https://github.com/page2401/gatsby.git
 	branch = main
+[submodule "sites/quarto"]
+	path = sites/quarto
+	url = https://github.com/page2401/quarto.git
+	branch = main
+[submodule "sites/antora"]
+	path = sites/antora
+	url = https://github.com/page2401/antora.git
+	branch = main
+[submodule "sites/dumi"]
+	path = sites/dumi
+	url = https://github.com/page2401/dumi.git
+	branch = main
+[submodule "sites/jupyter-book-v1"]
+	path = sites/jupyter-book-v1
+	url = https://github.com/page2401/jupyter-book-v1.git
+	branch = main
+[submodule "sites/jupyter-book-v2"]
+	path = sites/jupyter-book-v2
+	url = https://github.com/page2401/jupyter-book-v2.git
+	branch = main

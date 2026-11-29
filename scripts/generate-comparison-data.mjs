@@ -210,12 +210,16 @@ function scanSubmoduleTree(submoduleAbs, site) {
         rel === 'docs/.vuepress/.temp' ||
         rel === 'docs/.vuepress/.cache' ||
         rel === 'docs/.vuepress/public/vendor' ||
+        rel === '.quarto' ||
+        rel === 'build' ||
+        rel.startsWith('.dumi/tmp') ||
         rel.endsWith('/vendor') ||
         rel.endsWith('/fonts') ||
         rel === 'static/katex' ||
         ent.name.endsWith('.woff') ||
         ent.name.endsWith('.woff2') ||
         ent.name.endsWith('.ttf') ||
+        ent.name.endsWith('.zip') ||
         rel === '.bin'
       ) {
         return false
@@ -246,6 +250,9 @@ function scanSubmoduleTree(submoduleAbs, site) {
           else if (site.id === 'rspress') dirNote = '靠 _meta.json 声明排序与中文分组名'
           else if (site.id === 'hugo' || site.id === 'zola') dirNote = '需含 _index.md 才能作为分支章节'
           else if (site.id === 'mdbook') dirNote = '由 SUMMARY.md 缩进控制层级'
+          else if (site.id === 'jupyter-book-v1') dirNote = '由根级 _toc.yml sections 控制嵌套层级'
+          else if (site.id === 'jupyter-book-v2') dirNote = '由 myst.yml project.toc children 控制层级'
+          else if (site.id === 'antora') dirNote = '由 modules/ROOT/nav.adoc 星号缩进控制层级'
           else if (site.routeStyle === 'hash') dirNote = '由 _sidebar.md 控制分组'
           else if (site.isMaster) dirNote = '纯自然子目录'
           else dirNote = '需在配置文件手写注册子分组'
@@ -272,9 +279,14 @@ function scanSubmoduleTree(submoduleAbs, site) {
         } else if (ent.name === '_sidebar.md') {
           category = 'excluded'
           note = '下划线控制文件 (无 .nojekyll 会 404)'
-        } else if (ent.name === 'SUMMARY.md' || ent.name === 'nav.adoc') {
+        } else if (ent.name === 'SUMMARY.md' || ent.name === 'nav.adoc' || ent.name === '_toc.yml') {
           category = 'config'
-          note = ent.name === 'nav.adoc' ? 'Antora 模块唯一导航树清单' : 'mdBook/HonKit 全书唯一目录索引'
+          note =
+            ent.name === 'nav.adoc'
+              ? 'Antora 模块唯一导航树清单'
+              : ent.name === '_toc.yml'
+                ? 'Jupyter Book v1 集中式整书章节树'
+                : 'mdBook/HonKit 全书唯一目录索引'
         } else if (
           ent.name === '_category_.json' ||
           ent.name === '_meta.json' ||

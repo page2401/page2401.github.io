@@ -142,15 +142,20 @@ def measure_warm_navigation(page, base_url_prefix: str, target_route: str) -> fl
         )
         return float(ms)
 
+    slug_needle = target_route.strip("/")
     clicked_spa = page.evaluate(
-        """() => {
+        """(needle) => {
           const links = Array.from(document.querySelectorAll('a[href]'));
-          const match = links.find((a) => a.getAttribute('href') && a.getAttribute('href').includes('01-annotations'));
+          const match = links.find((a) => {
+            const h = a.getAttribute('href') || '';
+            return h.includes('01-annotations') || (needle && (h.endsWith('/' + needle) || h.endsWith('/' + needle + '/') || h === needle));
+          });
           if (!match) return false;
           window.__navStartPerf = performance.now();
           match.click();
           return true;
-        }"""
+        }""",
+        slug_needle,
     )
     if clicked_spa:
         t_wall0 = time.perf_counter()

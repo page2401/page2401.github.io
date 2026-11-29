@@ -3,10 +3,11 @@
   "id": "antora",
   "order": 28,
   "name": "Antora (AsciiDoc)",
-  "versionNote": "v3.1 (Asciidoctor.js)",
-  "mounted": false,
+  "versionNote": "v3.2 (Asciidoctor.js)",
+  "mounted": true,
   "sitePath": "sites/antora",
   "subsiteRepoUrl": "https://github.com/page2401/antora",
+  "previewUrl": "https://page.2401.xyz/antora/",
   "websiteUrl": "https://antora.org/",
   "githubUrl": "https://github.com/asciidoctor/asciidoctor.js",
   "companionGithubUrls": [
@@ -45,7 +46,17 @@
       "asciidoctor",
       "@antora/lunr-extension",
       "highlight.js"
-    ]
+    ],
+    "pinnedPackages": {
+      "@antora/site-generator": "3.2.3",
+      "@antora/cli": "3.2.3",
+      "asciidoctor": "2.2.8",
+      "@antora/lunr-extension": "1.0.0-alpha.13",
+      "@node-rs/jieba": "2.0.4",
+      "highlight.js": "11.12.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
   },
   "matrix": {
     "tagline": "彻底抛弃 Markdown 碎片化补丁的企业级多仓文档编译器，以严谨统一的 AsciiDoc (*.adoc) 语法治理百人级多版本工程",
@@ -55,7 +66,7 @@
     "diagramAndMath": ":stem: latexmath 原生防反斜杠吞噬公式块 + [mermaid] 围栏扩展"
   },
   "github": {
-    "fetchedAt": "2026-11-24T13:19:22.629Z",
+    "fetchedAt": "2026-11-29T09:50:46.132Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "asciidoctor/asciidoctor.js",
     "url": "https://github.com/asciidoctor/asciidoctor.js",
@@ -140,12 +151,12 @@
         "isArchived": false,
         "createdAt": "2012-06-01T19:09:20Z",
         "createdYear": 2012,
-        "pushedAt": "2026-11-22T19:41:51Z",
-        "updatedAt": "2026-11-22T18:07:55Z",
+        "pushedAt": "2026-11-28T20:21:16Z",
+        "updatedAt": "2026-11-28T22:54:13Z",
         "stars": 5229,
-        "forks": 849,
+        "forks": 850,
         "openIssues": 593,
-        "totalCommits": 5916,
+        "totalCommits": 5918,
         "peakYear": 2013,
         "peakCommits": 1065,
         "latestRelease": {
@@ -199,9 +210,51 @@
           "2023": 139,
           "2024": 76,
           "2025": 105,
-          "2026": 129
+          "2026": 131
         }
       }
     ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 8244,
+    "totalFiles": 106,
+    "totalBytes": 7673731,
+    "htmlFiles": 9,
+    "htmlBytes": 156764,
+    "jsFiles": 9,
+    "jsBytes": 6110573,
+    "jsGzipBytes": 1750082,
+    "cssFiles": 4,
+    "cssBytes": 77539,
+    "cssGzipBytes": 14857,
+    "otherBytes": 1328855,
+    "entryHtmlBytes": 22605,
+    "proseScriptCount": 11,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Antora Lunr 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "@antora/lunr-extension",
+      "indexBytes": 130205,
+      "indexFiles": 1,
+      "cjkStrategy": "@node-rs/jieba + lunr.zh 中文分词",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "@antora/lunr-extension 构建期预编译多语种倒排索引并支持按组件版本过滤，开启 languages: [en, zh] + @node-rs/jieba 后精准切分中文词汇"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 528,
+      "proseReadyMs": 951,
+      "warmNavMs": 336,
+      "diagramReadyMs": 1842,
+      "proseTransferBytes": 1861595,
+      "proseRequests": 23
+    }
   }
 }

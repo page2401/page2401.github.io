@@ -4,9 +4,10 @@
   "order": 27,
   "name": "Quarto",
   "versionNote": "v1.x (Posit / Pandoc AST)",
-  "mounted": false,
+  "mounted": true,
   "sitePath": "sites/quarto",
   "subsiteRepoUrl": "https://github.com/page2401/quarto",
+  "previewUrl": "https://page.2401.xyz/quarto/",
   "websiteUrl": "https://quarto.org/",
   "githubUrl": "https://github.com/quarto-dev/quarto-cli",
   "packageUrl": "https://github.com/quarto-dev/quarto-cli/releases",
@@ -44,7 +45,15 @@
       "bootstrap",
       "katex",
       "mermaid"
-    ]
+    ],
+    "pinnedPackages": {
+      "quarto": "1.11.9",
+      "pandoc": "3.10.0",
+      "deno": "2.9.8",
+      "bootstrap": "5.3.1",
+      "katex": "0.19.1",
+      "mermaid": "11.12.0"
+    }
   },
   "matrix": {
     "tagline": "Posit 出品的 Pandoc AST 科研与技术出版引擎，以 .qmd 统一打通可执行代码、交叉引用与 HTML/PDF/Word 多格式输出",
@@ -54,7 +63,7 @@
     "diagramAndMath": "内置一等公民 ```{mermaid} 代码块与 Pandoc $$...$$ {#eq-id} 公式自动编号交叉引用"
   },
   "github": {
-    "fetchedAt": "2026-11-24T13:19:22.629Z",
+    "fetchedAt": "2026-11-29T09:50:46.132Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "quarto-dev/quarto-cli",
     "url": "https://github.com/quarto-dev/quarto-cli",
@@ -66,12 +75,12 @@
     "isArchived": false,
     "createdAt": "2020-09-25T13:25:46Z",
     "createdYear": 2020,
-    "pushedAt": "2026-11-24T11:05:13Z",
-    "updatedAt": "2026-11-24T13:04:01Z",
-    "stars": 6211,
-    "forks": 492,
-    "openIssues": 1883,
-    "totalCommits": 20934,
+    "pushedAt": "2026-11-27T15:48:29Z",
+    "updatedAt": "2026-11-29T06:26:25Z",
+    "stars": 6221,
+    "forks": 496,
+    "openIssues": 1888,
+    "totalCommits": 20949,
     "peakYear": 2021,
     "peakCommits": 5369,
     "latestRelease": {
@@ -125,7 +134,49 @@
       "2023": 4402,
       "2024": 2622,
       "2025": 1883,
-      "2026": 923
+      "2026": 938
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "quarto render",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 12802,
+    "totalFiles": 96,
+    "totalBytes": 6241808,
+    "htmlFiles": 8,
+    "htmlBytes": 412472,
+    "jsFiles": 16,
+    "jsBytes": 3392161,
+    "jsGzipBytes": 976323,
+    "cssFiles": 8,
+    "cssBytes": 1147110,
+    "cssGzipBytes": 155120,
+    "otherBytes": 1290065,
+    "entryHtmlBytes": 50738,
+    "proseScriptCount": 22,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Quarto Fuse.js 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Quarto Fuse.js (search.json)",
+      "indexBytes": 31985,
+      "indexFiles": 1,
+      "cjkStrategy": "Fuse.js 客户端模糊子串匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "按章节段落平铺导出 search.json，由客户端 Fuse.js 做子串模糊检索，天然不受中文分词词典限制"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 436,
+      "proseReadyMs": 473,
+      "warmNavMs": 357,
+      "diagramReadyMs": 1505,
+      "proseTransferBytes": 458837,
+      "proseRequests": 21
     }
   }
 }

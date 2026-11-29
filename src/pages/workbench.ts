@@ -801,6 +801,9 @@ function renderWorkbenchPage(): void {
           <span class="nav-divider" role="separator"></span>
           <span class="preset-label">跨流派焦点：</span>
           ${[
+            ['quarto', 'jupyter-book-v2', 'Quarto (.qmd) ↔ Jupyter Book v2'],
+            ['antora', 'sphinx', 'Antora (AsciiDoc) ↔ Sphinx'],
+            ['dumi', 'rspress', 'dumi (组件库) ↔ Rspress'],
             ['fumadocs', 'nextra', 'Fumadocs ↔ Nextra'],
             ['docusaurus-v3', 'rspress', 'Docusaurus ↔ Rspress'],
             ['gatsby', 'docusaurus-v3', 'Gatsby (GraphQL) ↔ Docusaurus'],

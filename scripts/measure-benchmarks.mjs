@@ -32,6 +32,9 @@ const CACHE_DIRS = [
   '.next/cache',
   '.quartz-cache',
   '_build/doctrees',
+  '.quarto',
+  '.dumi/tmp',
+  '.dumi/tmp-production',
   '.jekyll-cache',
   '.sass-cache',
   'db.json',
@@ -48,6 +51,23 @@ function removeIfExists(targetAbs) {
 function detectOfflineSearch(relFiles) {
   if (relFiles.some((f) => f.includes('pagefind/') || f.endsWith('.pf_index') || f.endsWith('.pagefind'))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Pagefind (Wasm)' }
+  }
+  if (relFiles.some((f) => f === 'search.json')) {
+    return { hasOfflineSearch: true, offlineSearchKind: 'Quarto Fuse.js 静态索引' }
+  }
+  if (
+    relFiles.some(
+      (f) =>
+        f === 'myst.search.json' ||
+        f.endsWith('/myst.search.json') ||
+        f === 'myst-search.json' ||
+        f.endsWith('/myst-search.json')
+    )
+  ) {
+    return { hasOfflineSearch: true, offlineSearchKind: 'MyST 静态索引 (myst.search.json)' }
+  }
+  if (relFiles.some((f) => f === 'search-index.js')) {
+    return { hasOfflineSearch: true, offlineSearchKind: 'Antora Lunr 静态索引' }
   }
   if (relFiles.some((f) => f.endsWith('contentIndex.json'))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'FlexSearch (contentIndex)' }
@@ -66,6 +86,9 @@ function detectOfflineSearch(relFiles) {
   }
   if (relFiles.some((f) => f.includes('search-index') || (f.startsWith('static/') && f.includes('search')))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Rspress 内置静态索引' }
+  }
+  if (relFiles.some((f) => /meta__.*\.(js|json)$/.test(path.basename(f)))) {
+    return { hasOfflineSearch: true, offlineSearchKind: 'dumi 内置中英检索' }
   }
   if (relFiles.some((f) => f.includes('localSearchIndex') || f.includes('@localSearchIndex'))) {
     return { hasOfflineSearch: true, offlineSearchKind: 'MiniSearch 本地索引' }
@@ -130,6 +153,7 @@ function inspectDistDirectory(distAbs, site) {
   const proseCandidates = [
     path.join(distAbs, '01-annotations', 'index.html'),
     path.join(distAbs, '01-annotations.html'),
+    path.join(distAbs, 'annotations', 'index.html'),
     indexHtmlPath
   ]
   let proseScriptCount = 0

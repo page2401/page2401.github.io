@@ -127,9 +127,9 @@ function renderHomePage(): void {
             <div class="telemetry-sub mono">${dataset.githubActivity.repos.length} 座上游官方仓 · 2008–2026</div>
           </div>
           <div class="telemetry-card">
-            <div class="telemetry-val mono">5 <span style="font-size:0.9rem;font-weight:600;">大派系</span></div>
+            <div class="telemetry-val mono">6 <span style="font-size:0.9rem;font-weight:600;">大派系</span></div>
             <div class="telemetry-label">跨语言底层编译与运行时</div>
-            <div class="telemetry-sub mono">Vue · React/Astro · Go/Rust · SPA · Python</div>
+            <div class="telemetry-sub mono">Vue · React/Astro · Go/Rust · SPA · Python · 异构科研</div>
           </div>
           <div class="telemetry-card">
             <div class="telemetry-val mono">${dataset.chapters.length} <span style="font-size:0.9rem;font-weight:600;">章</span></div>

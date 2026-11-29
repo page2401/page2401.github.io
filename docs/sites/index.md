@@ -1,11 +1,11 @@
 ---
-title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（26 款）"
-description: "与 sites/<id> 严格 1:1 对齐的 26 组 <id>.md + <id>.json（涵盖 25 个跨语言实测挂载子站 + 1 个纯云端 SaaS 档案位 gitbook，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
+title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（32 款）"
+description: "与 sites/<id> 严格 1:1 对齐的 32 组 <id>.md + <id>.json（涵盖 30 个跨语言实测挂载子站 + 2 个纯云端 SaaS 对照档案位 gitbook / mintlify，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
 ---
 
-# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（26 款）
+# `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（32 款）
 
-本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **26 款主流静态网站生成器 / 大版本**（包含 **25 个跨语言同源实测子站** 与 **1 个纯云端 SaaS 历史档案位 `gitbook`**），每个站点均成对维护两份文件：
+本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **32 款主流静态网站生成器 / 大版本**（包含 **30 个跨语言同源实测子站** 与 **2 个纯云端 SaaS 对照档案位 `gitbook`、`mintlify`**），每个站点均成对维护两份文件：
 
 1. **结构化元数据与实测数据文件 `docs/sites/<id>.json`**：
    - **站点自身元数据**：`websiteUrl`（官方网站）、`githubUrl`（GitHub 源码地址）、`packageUrl`（包仓库地址）、`tags`（特性与流派标签数组）、`lifecycle`（开始 / 活跃 / 废弃时间）、`libs`（运行时、打包器、UI 框架、Markdown 引擎、代码高亮、全文检索、公式与图表库及 `coreLibs` / `pinnedPackages`）；
@@ -15,10 +15,10 @@ description: "与 sites/<id> 严格 1:1 对齐的 26 组 <id>.md + <id>.json（�
 
 ---
 
-## 1. 上游 GitHub 仓库历年提交数全景表（2008–2026 · 27 座官方仓）
+## 1. 上游 GitHub 仓库历年提交数全景表（2008–2026）
 
 <!-- GITHUB_API_INDEX_START -->
-> 数据聚合自本目录下 26 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
+> 数据聚合自本目录下 32 个独立的 `docs/sites/<id>.json` 中的 `github` 节点（采样日期：`2026-11-23`）。粗体为单年历史峰值，`·` 表示当年尚未建仓。
 
 | 上游 GitHub 仓库 | 1:1 关联档案 & JSON | 立项月份 | Stars | 总提交 | `08-15`累计 | `16年` | `17年` | `18年` | `19年` | `20年` | `21年` | `22年` | `23年` | `24年` | `25年` | `26年` |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -49,11 +49,22 @@ description: "与 sites/<id> 严格 1:1 对齐的 26 组 <id>.md + <id>.json（�
 | [`executablebooks/MyST-Parser`](https://github.com/executablebooks/MyST-Parser) | [`sphinx`](./sphinx.md)([json](./sphinx.json)) | `2020-02` | ★ 904 | 594 | · | · | · | · | · | **209** | 95 | 64 | 95 | 49 | 17 | 65 |
 | [`getpelican/pelican`](https://github.com/getpelican/pelican) | [`pelican`](./pelican.md)([json](./pelican.json)) | `2010-10` | ★ 13,378 | 4,045 | 2,625 | 144 | 90 | 200 | 171 | 187 | 112 | 62 | 182 | 139 | 74 | 59 |
 | [`lumeland/lume`](https://github.com/lumeland/lume) | [`lume`](./lume.md)([json](./lume.json)) | `2020-09` | ★ 2,284 | 4,614 | · | · | · | · | · | 214 | **957** | 831 | 716 | 612 | 609 | 675 |
+| [`quarto-dev/quarto-cli`](https://github.com/quarto-dev/quarto-cli) | [`quarto`](./quarto.md)([json](./quarto.json)) | `2020-09` | ★ 6,221 | 20,949 | · | · | · | · | · | 1154 | **5369** | 4581 | 4402 | 2622 | 1883 | 938 |
+| [`asciidoctor/asciidoctor.js`](https://github.com/asciidoctor/asciidoctor.js) | [`antora`](./antora.md)([json](./antora.json)) | `2013-05` | ★ 808 | 1,833 | 212 | 175 | 148 | 179 | 122 | 338 | 208 | 55 | 37 | 12 | 5 | **342** |
+| [`asciidoctor/asciidoctor`](https://github.com/asciidoctor/asciidoctor) | [`antora`](./antora.md)([json](./antora.json)) | `2012-06` | ★ 5,229 | 5,918 | 2,263 | 237 | 721 | 565 | 671 | 224 | 610 | 176 | 139 | 76 | 105 | 131 |
+| [`umijs/dumi`](https://github.com/umijs/dumi) | [`dumi`](./dumi.md)([json](./dumi.json)) | `2019-10` | ★ 3,797 | 2,115 | · | · | · | · | 120 | **665** | 329 | 448 | 297 | 128 | 18 | 110 |
+| [`jupyter-book/jupyter-book`](https://github.com/jupyter-book/jupyter-book) | [`jupyter-book-v1`](./jupyter-book-v1.md)([json](./jupyter-book-v1.json)) [`jupyter-book-v2`](./jupyter-book-v2.md)([json](./jupyter-book-v2.json)) | `2018-06` | ★ 4,296 | 217 | · | · | · | 0 | 0 | 0 | 0 | 0 | 0 | 70 | **95** | 52 |
+| [`executablebooks/MyST-NB`](https://github.com/executablebooks/MyST-NB) | [`jupyter-book-v1`](./jupyter-book-v1.md)([json](./jupyter-book-v1.json)) | `2020-02` | ★ 242 | 455 | · | · | · | · | · | **225** | 31 | 51 | 63 | 32 | 35 | 18 |
+| [`executablebooks/sphinx-book-theme`](https://github.com/executablebooks/sphinx-book-theme) | [`jupyter-book-v1`](./jupyter-book-v1.md)([json](./jupyter-book-v1.json)) | `2020-03` | ★ 494 | 896 | · | · | · | · | · | **447** | 83 | 116 | 85 | 73 | 10 | 82 |
+| [`jupyter-book/mystmd`](https://github.com/jupyter-book/mystmd) | [`jupyter-book-v2`](./jupyter-book-v2.md)([json](./jupyter-book-v2.json)) | `2020-07` | ★ 538 | 4,053 | · | · | · | · | · | 40 | 143 | **2115** | 774 | 441 | 333 | 207 |
+| [`mintlify/starter`](https://github.com/mintlify/starter) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-12` | ★ 1,946 | 169 | · | · | · | · | · | · | · | 25 | 40 | 15 | 36 | **53** |
+| [`mintlify/mdx`](https://github.com/mintlify/mdx) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2024-01` | ★ 210 | 187 | · | · | · | · | · | · | · | · | · | 72 | **81** | 34 |
+| [`mintlify/components`](https://github.com/mintlify/components) | [`mintlify`](./mintlify.md)([json](./mintlify.json)) | `2022-08` | ★ 116 | 298 | · | · | · | · | · | · | · | **118** | 48 | 0 | 25 | 107 |
 <!-- GITHUB_API_INDEX_END -->
 
 ---
 
-## 2. 已挂载跨语言实测子站（25 个 · 与 `sites/<id>` 1:1 对应）
+## 2. 已挂载跨语言实测子站（30 个 · 与 `sites/<id>` 1:1 对应）
 
 | 站点 ID (`sites/<id>`) | 档案与独立 JSON | 底层语言 / 管线 | 线上实测路径 | 开始时间 | 活跃 / EOL 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -82,11 +93,17 @@ description: "与 sites/<id> 严格 1:1 对齐的 26 组 <id>.md + <id>.json（�
 | `sites/hexo` | [`hexo.md`](./hexo.md) · [`json`](./hexo.json) | Node · EJS + Warehouse | [`/hexo/`](/hexo/) | `2012-09-23` | 核心低频维护；中文博客元老 |
 | `sites/pelican` | [`pelican.md`](./pelican.md) · [`json`](./pelican.json) | Python · Jinja2 + Markdown | [`/pelican/`](/pelican/) | `2010-10-16` | Python 博客经典低频维护 |
 | `sites/gatsby` | [`gatsby.md`](./gatsby.md) · [`json`](./gatsby.json) | Node · React 18 + GraphQL | [`/gatsby/`](/gatsby/) | `2015-05-21` | **2023 后显著衰退（历史教材）** |
+| `sites/quarto` | [`quarto.md`](./quarto.md) · [`json`](./quarto.json) | Deno + Pandoc AST (`.qmd`) | [`/quarto/`](/quarto/) | `2020-10-16` | 科研与数据科学出版新标杆 |
+| `sites/antora` | [`antora.md`](./antora.md) · [`json`](./antora.json) | Node · Asciidoctor.js (`*.adoc`) | [`/antora/`](/antora/) | `2018-04` | 企业级多仓 AsciiDoc 事实标准 |
+| `sites/dumi` | [`dumi.md`](./dumi.md) · [`json`](./dumi.json) | Node · Umi 4 + React 18 | [`/dumi/`](/dumi/) | `2020-01-09` | React 组件库交互式研发文档主力 |
+| `sites/jupyter-book-v1` | [`jupyter-book-v1.md`](./jupyter-book-v1.md) · [`json`](./jupyter-book-v1.json) | Python · Sphinx 7 + MyST-NB | [`/jupyter-book-v1/`](/jupyter-book-v1/) | `2018-06-14` | **已被 v2 `mystmd` 架构重写取代** |
+| `sites/jupyter-book-v2` | [`jupyter-book-v2.md`](./jupyter-book-v2.md) · [`json`](./jupyter-book-v2.json) | Node · `mystmd` AST + React | [`/jupyter-book-v2/`](/jupyter-book-v2/) | `2020-07-21` | 新一代 MyST 交互式科学出版引擎 |
 
 ---
 
-## 3. 云端 SaaS 对照档案位（1 个 · 已无本地开源 CLI）
+## 3. 云端 SaaS 对照档案位（2 个 · 无本地纯静态导出开源引擎）
 
 | 档案 ID | 档案与独立 JSON | 官网地址 | 上游 GitHub 仓库 | 开始时间 | 状态说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `sites/gitbook` | [`gitbook.md`](./gitbook.md) · [`json`](./gitbook.json) | [gitbook.com](https://www.gitbook.com/) | `GitbookIO/gitbook` | `2014-03-31` | 旧本地 CLI 已彻底废弃（由上方 `sites/honkit` 接力）；现为闭源商业云端平台 |
+| `sites/gitbook` | [`gitbook.md`](./gitbook.md) · [`json`](./gitbook.json) | [gitbook.com](https://www.gitbook.com/) | `GitbookIO/gitbook` | `2014-03-31` | 旧本地 CLI 已彻底废弃（由上方 `sites/honkit` 接力）；现为商业云端协同平台 |
+| `sites/mintlify` | [`mintlify.md`](./mintlify.md) · [`json`](./mintlify.json) | [mintlify.com](https://mintlify.com/) | `mintlify/starter` | `2021-12-01` | AI 独角兽青睐的商业托管文档 SaaS（推进 `llms.txt`），核心编译端闭源无法离线导出静态包 |

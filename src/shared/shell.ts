@@ -70,7 +70,7 @@ export const ECOSYSTEM_LABELS: Record<string, string> = {
   native: 'Go / Rust 单二进制派',
   runtime: '零预编译 SPA 运行时派',
   'python-classic': 'Python 科研与经典博客派',
-  'hetero-adoc': '异构出版 (AsciiDoc / Pandoc)'
+  'hetero-adoc': '异构与科研出版 (MyST / Pandoc / AsciiDoc)'
 }
 
 export function formatCompactNum(n: number): string {

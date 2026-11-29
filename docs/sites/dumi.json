@@ -4,9 +4,10 @@
   "order": 29,
   "name": "dumi",
   "versionNote": "v2.4 (Ant Group / Umi 4)",
-  "mounted": false,
+  "mounted": true,
   "sitePath": "sites/dumi",
   "subsiteRepoUrl": "https://github.com/page2401/dumi",
+  "previewUrl": "https://page.2401.xyz/dumi/",
   "websiteUrl": "https://d.umijs.org/",
   "githubUrl": "https://github.com/umijs/dumi",
   "packageUrl": "https://www.npmjs.com/package/dumi",
@@ -42,7 +43,15 @@
       "umi",
       "prism-react-renderer",
       "remark-gfm"
-    ]
+    ],
+    "pinnedPackages": {
+      "dumi": "2.4.57",
+      "react": "18.3.1",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0",
+      "remark-math": "5.1.1",
+      "rehype-katex": "6.0.3"
+    }
   },
   "matrix": {
     "tagline": "蚂蚁集团开源的 React 组件库研发文档利器，首创代码块即交互式组件 Demo 沙盒与 API 属性表自动提取",
@@ -52,7 +61,7 @@
     "diagramAndMath": "```tsx 代码块默认编译为可交互 React 组件实例（纯展示须加 | pure），配合 remark-math 输出公式"
   },
   "github": {
-    "fetchedAt": "2026-11-24T13:19:22.629Z",
+    "fetchedAt": "2026-11-29T09:50:46.132Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "umijs/dumi",
     "url": "https://github.com/umijs/dumi",
@@ -65,9 +74,9 @@
     "createdAt": "2019-10-23T07:52:50Z",
     "createdYear": 2019,
     "pushedAt": "2026-11-11T16:25:49Z",
-    "updatedAt": "2026-11-19T14:56:20Z",
+    "updatedAt": "2026-11-27T00:05:39Z",
     "stars": 3797,
-    "forks": 1161,
+    "forks": 1162,
     "openIssues": 154,
     "totalCommits": 2115,
     "peakYear": 2020,
@@ -124,6 +133,48 @@
       "2024": 128,
       "2025": 18,
       "2026": 110
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 36275,
+    "totalFiles": 168,
+    "totalBytes": 8446118,
+    "htmlFiles": 11,
+    "htmlBytes": 4873,
+    "jsFiles": 85,
+    "jsBytes": 7158387,
+    "jsGzipBytes": 2076633,
+    "cssFiles": 12,
+    "cssBytes": 206286,
+    "cssGzipBytes": 59690,
+    "otherBytes": 1076572,
+    "entryHtmlBytes": 443,
+    "proseScriptCount": 2,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "dumi 内置中英检索",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "dumi 内置中英双语全文检索",
+      "indexBytes": 49423,
+      "indexFiles": 1,
+      "cjkStrategy": "按需异步加载文本块 + Web Worker 子串高亮匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "蚂蚁 dumi 将页面段落拆分为独立异步 meta chunk，在 Web Worker 内直接做中英文子串检索，天然无分词盲区"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 1088,
+      "proseReadyMs": 1103,
+      "warmNavMs": 49,
+      "diagramReadyMs": 1103,
+      "proseTransferBytes": 603080,
+      "proseRequests": 13
     }
   }
 }

@@ -2192,6 +2192,428 @@
           "file": "content/05-code-blocks.mdx"
         }
       }
+    },
+    {
+      "id": "quarto",
+      "family": "Quarto",
+      "versionSeries": "v1.11 (Pandoc AST)",
+      "tagline": "Posit 出品的 Pandoc AST 科研与数据科学出版引擎 (.qmd + 公式/代码交叉引用)",
+      "repo": "page2401/quarto",
+      "basePath": "/quarto/",
+      "submoduleDir": "sites/quarto",
+      "distDir": "sites/quarto/_site",
+      "manifestType": "binary",
+      "buildCommand": "/home/antigravity/.local/bin/quarto render",
+      "routeStyle": "html",
+      "primaryPackage": "quarto",
+      "trackedPackages": [
+        "quarto",
+        "pandoc",
+        "deno",
+        "bootstrap",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "_quarto.yml",
+        "custom.scss",
+        "theme-sync.html",
+        "ssg-lock.json"
+      ],
+      "directoryProfile": {
+        "contentRoot": "/ (根 _quarto.yml + project.render 显式白名单)",
+        "contentPrefix": "",
+        "excludedContentFiles": [
+          "README.md"
+        ],
+        "orderingMechanism": "_quarto.yml website.sidebar.contents 显式声明顺序",
+        "sidebarMechanism": "集中式 _quarto.yml 编排多级 section 折叠树与内置 search.json",
+        "pros": [
+          "一套 .qmd 语法横跨网页与学术期刊：内置 Haskell Pandoc 与 Deno 内核，零 node_modules 依赖即可统一导出静态站、PDF 与 Word",
+          "全维度交叉引用一等公民：公式 {#eq-*}、流程图 #fig-* 与代码清单 #lst-* 共享编译期 @id 自动编号校验",
+          "project.render 白名单优雅隔离：显式声明 *.qmd 渲染范围即可天然屏蔽仓库根 README.md，且相对静态路径免配 basePath"
+        ],
+        "cons": [
+          "单目录发行包与 Bootstrap 5 样式较重：构建期需执行 Dart Sass 编译，且默认 Bootswatch 主题若不配 $web-font-path: false 会请求 Google Fonts",
+          ".qmd 专属代码块与属性扩展在纯 GitHub 网页端预览时会原样暴露 #| 或 :::{.panel-tabset} 标记",
+          "默认输出 .html 文件后缀路由，整站内置 site_libs 脚本与样式体积显著高于 Go/Rust 纯静态引擎"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "根级 _quarto.yml + project.render 仅采集 *.qmd，天然屏蔽 README.md",
+        "dirRoutingSidebar": ".html 相对路径路由（免配 basePath）+ _quarto.yml sidebar.contents 集中式中文分组",
+        "frontmatter": "Pandoc YAML 元数据（支持 format.html、number-sections 与 crossref 本地化配置）",
+        "callouts": "Pandoc Fenced Div 语法：:::{.callout-note|tip|warning|important|caution}（支持 title 与 collapse=\"true\"）",
+        "details": ":::{.callout-tip collapse=\"true\"} 折叠提示框 + 原生 HTML <details> 双支持",
+        "gfmAlerts": "内置 Pandoc 3.10 开启 markdown+alerts 后，100% 零改造原生渲染全部 5 类 GitHub > [!NOTE] 警报",
+        "mermaid": "一等公民 ```{mermaid} 单元（支持 %%| label: fig-* 图题编号与 @fig-* 引用）+ 内置本地 Mermaid",
+        "math": "$$...$$ {#eq-id} 公式自动编号 + @eq-id 交叉引用 + 本地 vendor/katex (0.19.1)",
+        "buildArtifact": "Deno + Pandoc 编译至 _site/（内置 Fuse.js search.json 离线全文索引，零外部 CDN 请求）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "index.qmd"
+        },
+        "01-annotations": {
+          "route": "01-annotations.html",
+          "file": "01-annotations.qmd"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams.html",
+          "file": "02-diagrams.qmd"
+        },
+        "03-math": {
+          "route": "03-math.html",
+          "file": "03-math.qmd"
+        },
+        "04-directory": {
+          "route": "04-directory/index.html",
+          "file": "04-directory/index.qmd"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks.html",
+          "file": "05-code-blocks.qmd"
+        }
+      }
+    },
+    {
+      "id": "antora",
+      "family": "Antora",
+      "versionSeries": "v3.2 (AsciiDoc)",
+      "tagline": "彻底跳出 Markdown 方言碎片化的企业级多仓 AsciiDoc (*.adoc) 文档编译器",
+      "repo": "page2401/antora",
+      "basePath": "/antora/",
+      "submoduleDir": "sites/antora",
+      "distDir": "sites/antora/build/site",
+      "routeStyle": "html",
+      "primaryPackage": "@antora/site-generator",
+      "trackedPackages": [
+        "@antora/site-generator",
+        "@antora/cli",
+        "asciidoctor",
+        "@antora/lunr-extension",
+        "@node-rs/jieba",
+        "highlight.js",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "antora-playbook.yml",
+        "antora.yml",
+        "modules/ROOT/nav.adoc",
+        "supplemental-ui/partials/head-styles.hbs",
+        "supplemental-ui/partials/footer-scripts.hbs",
+        "supplemental-ui/css/custom.css"
+      ],
+      "directoryProfile": {
+        "contentRoot": "modules/ROOT/pages/ (强契约四层企业组件结构)",
+        "contentPrefix": "modules/ROOT/pages/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "modules/ROOT/nav.adoc 星号列表显式编排",
+        "sidebarMechanism": "antora.yml 挂载 nav.adoc + xref: 强语义页面引用",
+        "pros": [
+          "彻底终结 Markdown 补丁冲突：AsciiDoc 语言规范原生内置五类警示块、[%collapsible] 折叠、代码 <1> 气泡标注与跨行表格",
+          "工业级多仓库多版本聚合：通过 antora-playbook.yml 可将数十个 Git 仓库与历史分支一键编织为统一门户",
+          "物理隔离极度纯粹：正文严格收纳于 modules/ROOT/pages/，仓库根 README.md 绝无误编译风险"
+        ],
+        "cons": [
+          "前置目录契约最重：即使只有 6 篇单仓文档，也必须完整建立 playbook + antora.yml + modules/ROOT/pages/ 四层结构",
+          "非 Markdown 语法迁移成本：标题 (=)、链接 (xref:/link:) 与代码块 ([source,ts] + ----) 均需从 .md 改写为 .adoc",
+          "默认 UI Bundle 相对古朴，需通过 supplemental-ui 覆写 Handlebars 模板才能接入本地 KaTeX 与 Mermaid 12"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "强制四层隔离 modules/ROOT/pages/*.adoc（根 README.md 与工程配置彻底分离）",
+        "dirRoutingSidebar": "ROOT 无版本模式输出扁平 .html + nav.adoc 星号层级树 + xref: 编译期校验互链",
+        "frontmatter": "无 YAML 头，采用原生 AsciiDoc 文档头属性（= 标题 + :description: + :stem: latexmath）",
+        "callouts": "语言级原生五类警示块：[NOTE] / [TIP] / [IMPORTANT] / [WARNING] / [CAUTION] + ====",
+        "details": "原生 [%collapsible] + ==== 折叠块（无需混写任何 HTML 标签）",
+        "gfmAlerts": "因采用纯正 AsciiDoc 语法而非 Markdown，原样粘贴的 > [!NOTE] 仅按普通引用段落输出",
+        "mermaid": "supplemental-ui 注入本地 mermaid@12.3.0 渲染 [source,mermaid] 图表块",
+        "math": ":stem: latexmath 显式宏 stem:[...]（天然免疫裸 $29 价格符号误伤！）+ 本地 KaTeX 0.19.1",
+        "buildArtifact": "Node 极速编译至 build/site（内置 @antora/lunr-extension + @node-rs/jieba 中文离线索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "modules/ROOT/pages/index.adoc"
+        },
+        "01-annotations": {
+          "route": "01-annotations.html",
+          "file": "modules/ROOT/pages/01-annotations.adoc"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams.html",
+          "file": "modules/ROOT/pages/02-diagrams.adoc"
+        },
+        "03-math": {
+          "route": "03-math.html",
+          "file": "modules/ROOT/pages/03-math.adoc"
+        },
+        "04-directory": {
+          "route": "04-directory/index.html",
+          "file": "modules/ROOT/pages/04-directory/index.adoc"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks.html",
+          "file": "modules/ROOT/pages/05-code-blocks.adoc"
+        }
+      }
+    },
+    {
+      "id": "dumi",
+      "family": "dumi",
+      "versionSeries": "v2.4 (Umi 4 + React)",
+      "tagline": "蚂蚁集团开源的 React 组件库研发文档框架 (代码块默认即交互式 Demo 沙盒)",
+      "repo": "page2401/dumi",
+      "basePath": "/dumi/",
+      "submoduleDir": "sites/dumi",
+      "distDir": "sites/dumi/dist",
+      "routeStyle": "clean",
+      "primaryPackage": "dumi",
+      "trackedPackages": [
+        "dumi",
+        "react",
+        "katex",
+        "mermaid",
+        "remark-math",
+        "rehype-katex"
+      ],
+      "configFiles": [
+        ".dumirc.ts",
+        ".dumi/global.ts",
+        ".dumi/global.less",
+        ".dumi/theme/builtins/SourceCode/index.tsx"
+      ],
+      "directoryProfile": {
+        "contentRoot": "docs/ (综合文档目录 + src/ 组件源码双轨约定路由)",
+        "contentPrefix": "docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "Frontmatter order 权重或 .dumirc.ts themeConfig.sidebar 显式编排",
+        "sidebarMechanism": "约定式路由自动扫描 + 三级子目录需在 themeConfig.sidebar 显式绑定分组",
+        "pros": [
+          "React 组件库研发神器：```tsx 代码块默认直接编译为可交互 <Previewer> 实例，免手写 Demo 挂载样板",
+          "中文团队开箱即用：内置异步分片 Web Worker 中英双语全文检索，天然无中文分词盲区",
+          "docs/ 单层目录物理隔离仓库根 README.md，无需额外配置排除列表"
+        ],
+        "cons": [
+          "静态代码块语义反转陷阱：普通文档中的 ```tsx 若忘加 | pure 修饰符会被当作真实组件编译执行导致报错",
+          "三级嵌套目录侧栏限制：dumi 2.2+ 默认两级导航模式下，nested/ 子目录须在 .dumirc.ts 手写映射才能共享侧栏",
+          "底层携带完整 Umi 4 + Webpack 5 编译与 React 运行时管线，冷构建耗时与前端 JS 体积偏重"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "docs/ 单层内容根与仓库根 README.md 天然隔离（另支持 src/ 组件同级文档）",
+        "dirRoutingSidebar": "exportStatic 干净目录路由 + 约定式扫描与 themeConfig.sidebar 组合编排",
+        "frontmatter": "YAML 支持 title、order、group、toc 等字段控制导航层级与右侧大纲",
+        "callouts": "内置 :::info / :::success / :::warning{title=\"...\"} / :::error 容器指令 + <Badge>",
+        "details": "原生支持标准 HTML <details><summary> 折叠容器及内部公式混排",
+        "gfmAlerts": "默认未内置 GFM Alert 解析插件，原样 > [!NOTE] 退化为普通引用块并露出标记文本",
+        "mermaid": "覆写 .dumi/theme/builtins/SourceCode 拦截 mermaid 代码块 + 本地打包 mermaid@12.3.0",
+        "math": "extraRemarkPlugins (remark-math@5) + rehype-katex@6 构建期预渲染 + 本地 KaTeX 0.19 字体",
+        "buildArtifact": "Umi 4 + Webpack 5 编译至 dist/（自动拆分 meta__docs.*.async.js 离线中英全文索引）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "docs/index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations/",
+          "file": "docs/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams/",
+          "file": "docs/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math/",
+          "file": "docs/03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/",
+          "file": "docs/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks/",
+          "file": "docs/05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "jupyter-book-v1",
+      "family": "Jupyter Book",
+      "versionSeries": "v1 (Sphinx 7)",
+      "tagline": "基于 Python Sphinx 7 + MyST-NB + _toc.yml 的第一代科研电子书标杆 (已被 v2 重写取代)",
+      "repo": "page2401/jupyter-book-v1",
+      "basePath": "/jupyter-book-v1/",
+      "submoduleDir": "sites/jupyter-book-v1",
+      "distDir": "sites/jupyter-book-v1/_build/html",
+      "manifestType": "python",
+      "buildCommand": "/home/antigravity/.venvs/jupyter-book-v1/bin/jupyter-book build .",
+      "routeStyle": "html",
+      "primaryPackage": "jupyter-book",
+      "trackedPackages": [
+        "jupyter-book",
+        "sphinx",
+        "myst-nb",
+        "myst-parser",
+        "sphinx-book-theme",
+        "sphinx-design",
+        "sphinxcontrib-mermaid",
+        "pygments",
+        "jieba"
+      ],
+      "configFiles": [
+        "_config.yml",
+        "_toc.yml",
+        "_ext/local_mermaid.py",
+        "_static/custom.css"
+      ],
+      "directoryProfile": {
+        "contentRoot": "/ (根 _config.yml + 集中式 _toc.yml jb-book 编排)",
+        "contentPrefix": "",
+        "excludedContentFiles": [
+          "README.md"
+        ],
+        "orderingMechanism": "根级 _toc.yml chapters 与 sections 显式顺序",
+        "sidebarMechanism": "sphinx-external-toc 读取单一 _toc.yml 生成三栏学术目录树",
+        "pros": [
+          "集中式 _toc.yml 解放重构负担：无需像原生 Sphinx 那样在每层 index.md 手写 {toctree}，一处调整全书生效",
+          "only_build_toc_files: true 优雅隔离：未列入 _toc.yml 的根 README.md 自动跳过编译，不抛孤立页告警",
+          "完整继承 Sphinx 学术积淀：支持公式自动编号、{eq}/{doc}/{ref} 编译期死链校验与 jieba 中文离线检索"
+        ],
+        "cons": [
+          "历史版本锁死滞后：1.0.4 锁死 sphinx<8 (7.4.7) 与 myst-parser<=3.0.1，无法使用新版 MyST 5.x 原生 GFM Alerts",
+          "_static 全局注入陷阱：默认会把 _static/ 下所有 .js 注入每个页面，需编写扩展按需裁剪防首屏膨胀",
+          "已被官方断代弃用：2.0 起彻底抛弃 Sphinx 转向 Node.js mystmd，旧 _config.yml/_toc.yml 迁往 myst.yml 需重构配置"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "根级 _config.yml 开启 only_build_toc_files: true，自动屏蔽未入 _toc.yml 的 README.md",
+        "dirRoutingSidebar": ".html 相对静态路径（免配 basePath）+ 单一 _toc.yml (format: jb-book) 集中式章节树",
+        "frontmatter": "YAML 元数据 + MyST 角色/指令体系（兼容可执行 .ipynb 与 MyST-NB 笔记本）",
+        "callouts": "MyST ```{note} / :::{admonition} 自定义标题 (:class: tip) + sphinx-design",
+        "details": "sphinx-design ::::{dropdown} 折叠面板 + 原生 HTML <details> 双支持",
+        "gfmAlerts": "跨代锁定实锤：受限于 myst-parser 3.0.1 无 alert 扩展，原样 > [!NOTE] 全部退化为普通引用块（对比 Sphinx 9 子站原生支持！）",
+        "mermaid": "sphinxcontrib-mermaid 2.1 + _ext/local_mermaid.py 按需注入本地 mermaid@12.3.0",
+        "math": "$$...$$ (eq-id) 公式自动编号 + {eq} 编译期交叉引用 + 本地 MathJax 3.2 SVG",
+        "buildArtifact": "Sphinx 7 编译至 _build/html（加装 jieba 激活中文分词 searchindex.js，零外部 CDN）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "index.md"
+        },
+        "01-annotations": {
+          "route": "01-annotations.html",
+          "file": "01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "02-diagrams.html",
+          "file": "02-diagrams.md"
+        },
+        "03-math": {
+          "route": "03-math.html",
+          "file": "03-math.md"
+        },
+        "04-directory": {
+          "route": "04-directory/index.html",
+          "file": "04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "05-code-blocks.html",
+          "file": "05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "jupyter-book-v2",
+      "family": "Jupyter Book",
+      "versionSeries": "v2 (mystmd)",
+      "tagline": "彻底脱离 Python Sphinx、基于 TypeScript mystmd AST 与 React 重构的第二代交互式科学出版引擎",
+      "repo": "page2401/jupyter-book-v2",
+      "basePath": "/jupyter-book-v2/",
+      "submoduleDir": "sites/jupyter-book-v2",
+      "distDir": "sites/jupyter-book-v2/_build/html",
+      "routeStyle": "clean",
+      "rewrites": {
+        "01-annotations.md": "annotations.md",
+        "02-diagrams.md": "diagrams.md",
+        "03-math.md": "math.md",
+        "04-directory/index.md": "directory/index.md",
+        "04-directory/nested/01-order-and-url.md": "directory/nested/order-and-url.md",
+        "04-directory/nested/02-sidebar-sync.md": "directory/nested/sidebar-sync.md",
+        "05-code-blocks.md": "code-blocks.md"
+      },
+      "primaryPackage": "jupyter-book",
+      "trackedPackages": [
+        "jupyter-book",
+        "mystmd",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "myst.yml",
+        "scripts/localize-assets.mjs"
+      ],
+      "directoryProfile": {
+        "contentRoot": "/ (单一 myst.yml 统一取代 v1 的 _config.yml + _toc.yml)",
+        "contentPrefix": "",
+        "excludedContentFiles": [
+          "README.md"
+        ],
+        "orderingMechanism": "myst.yml project.toc 显式编排 + 自动剥离 01- 序号前缀生成干净 URL",
+        "sidebarMechanism": "myst.yml project.toc 树 + site.options.folders: true 保留多级目录层级",
+        "pros": [
+          "兼顾本地有序与纯净 URL：mystmd 默认自动剥离文件名开头的 01-、02- 编号（01-annotations.md -> /annotations/），无需手写 rewrites",
+          "悬停即预览（Hover Cross-References）：鼠标悬停任意公式、章节或代码引用即可弹出实时渲染浮窗，无需跳离阅读位置",
+          "告别 Python 环境地狱：纯 TypeScript AST 编译仅需数百毫秒，project.toc 外未声明的根 README.md 自动隔离"
+        ],
+        "cons": [
+          "默认扁平路由碰撞陷阱：未开启 site.options.folders: true 时，子目录 index.md 会与根 index.md 碰撞被重命名为 /index-1",
+          "纯静态导出 (--html) 强绑定 BASE_URL 且默认 @myst-theme/book 注入 KaTeX/FontAwesome CDN，内网零外链部署需构建后本地化重写",
+          "React + Remix 整站水合架构使 JS 包体积远大于 v1 静态模板与轻量 SSG"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "单一根级 myst.yml (version: 1) 的 project.toc 精确收纳章节，自动排除根 README.md",
+        "dirRoutingSidebar": "自动抹除 01- 前缀输出干净路由 + site.options.folders: true 保留嵌套目录路径",
+        "frontmatter": "MyST Spec 标准 YAML 头（原生支持 subtitle、abbreviations 术语悬停解释等学术字段）",
+        "callouts": "统一 MyST 容器：:::{note} / :::{tip} 标题 / :::{warning} / :::{danger}",
+        "details": ":::{dropdown} 折叠指令 + 原生 HTML <details> 双支持",
+        "gfmAlerts": "跨代进化实锤：对比 v1 退化表现，v2 mystmd 零配置原生将全部 > [!NOTE] / [!CAUTION] 编译为语义化告示块！",
+        "mermaid": "一等公民 ```mermaid 围栏与 {mermaid} 指令原生编译，内置打包 Mermaid 运行时",
+        "math": "$$...$$ :label: 公式编号 + 维基百科式悬停公式预览卡片 (myst.xref.json) + 本地 KaTeX 0.19",
+        "buildArtifact": "mystmd + @myst-theme/book 导出至 _build/html（含 myst.search.json 全文索引与 .nojekyll）"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "index.md"
+        },
+        "01-annotations": {
+          "route": "annotations/",
+          "file": "01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "diagrams/",
+          "file": "02-diagrams.md"
+        },
+        "03-math": {
+          "route": "math/",
+          "file": "03-math.md"
+        },
+        "04-directory": {
+          "route": "directory/",
+          "file": "04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "code-blocks/",
+          "file": "05-code-blocks.md"
+        }
+      }
     }
   ]
 }

@@ -20,6 +20,55 @@ description: "实测子模块 sites/antora：彻底跳出 Markdown 方言碎片�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
+> 独立结构化元数据文件：[`docs/sites/antora.json`](./antora.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+
+### 站点元数据与底层依赖库（Libs）
+
+| 元数据属性 | 内容详情 |
+| :--- | :--- |
+| **官方网站 (Website)** | [https://antora.org/](https://antora.org/) |
+| **GitHub 源码仓库** | [asciidoctor/asciidoctor.js](https://github.com/asciidoctor/asciidoctor.js)（协同仓库：[asciidoctor/asciidoctor](https://github.com/asciidoctor/asciidoctor)） |
+| **包管理仓库 (Registry)** | [https://www.npmjs.com/package/@antora/site-generator](https://www.npmjs.com/package/@antora/site-generator) |
+| **分类标签 (Tags)** | `#ssg` · `#asciidoc` · `#enterprise-docs` · `#multi-repo` · `#nodejs` · `#xref` · `#strict-grammar` |
+| **运行时与打包器** | Node.js >= 18 (核心仓托管于 GitLab antora/antora) · @antora/site-generator + Handlebars UI Bundle |
+| **UI 与 Markdown 引擎** | Handlebars 静态模板（零前端框架运行时锁定） · `Asciidoctor.js (纯正 AsciiDoc *.adoc 语法规范，非 Markdown)` |
+| **高亮与全文检索** | Highlight.js + AsciiDoc <1> 代码行号气泡标注 · @antora/lunr-extension (内置多语言 Lunr 离线索引) |
+| **数学公式与流程图库** | AsciiDoc :stem: latexmath + KaTeX / MathJax ； AsciiDoc [mermaid] 文本块 + Mermaid |
+| **核心依赖库 (Core Libs)** | `@antora/cli`、`@antora/site-generator`、`asciidoctor`、`@antora/lunr-extension`、`highlight.js` |
+| **本子站实测锁定版本** | `@antora/site-generator@3.2.3` · `@antora/cli@3.2.3` · `asciidoctor@2.2.8` · `@antora/lunr-extension@1.0.0-alpha.13` · `@node-rs/jieba@2.0.4` · `highlight.js@11.12.0` · `katex@0.19.1` · `mermaid@12.3.0` |
+
+### ⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（`benchmark` 节点）
+
+| 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **8.24 s (8,244 ms)** | **951 ms** (528 ms) | 336 ms / 1842 ms | 1818.0 KB (23 请求) | 7493.9 KB (106 文件) | 5967.4 KB / **1709.1 KB** | `11` 个 | Antora Lunr 静态索引 |
+
+### GitHub 仓库 API 指标快照
+
+| 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| [`asciidoctor/asciidoctor.js`](https://github.com/asciidoctor/asciidoctor.js) | `2013-05-19` | `2026-11-17` | ★ 808 | 1,833 | `2026` (342) | `v4.3.0` (2026-11-17) |
+| [`asciidoctor/asciidoctor`](https://github.com/asciidoctor/asciidoctor) | `2012-06-01` | `2026-11-28` | ★ 5,229 | 5,918 | `2013` (1,065) | `v2.0.26` (2025-10-24) |
+
+### GitHub 双仓库协同历年提交活跃度表（`2012–2026`）
+
+| 年份 | `asciidoctor/asciidoctor.js` | `asciidoctor/asciidoctor` | 合计提交 | 合计活跃趋势条 |
+| :--- | ---: | ---: | ---: | :--- |
+| `2012` | — | 343 | **343** | `█████░░░░░░░░░░░` |
+| `2013` | 37 | 1,065 | **1,102** | `████████████████` |
+| `2014` | 111 | 618 | **729** | `███████████░░░░░` |
+| `2015` | 64 | 237 | **301** | `████░░░░░░░░░░░░` |
+| `2016` | 175 | 237 | **412** | `██████░░░░░░░░░░` |
+| `2017` | 148 | 721 | **869** | `█████████████░░░` |
+| `2018` | 179 | 565 | **744** | `███████████░░░░░` |
+| `2019` | 122 | 671 | **793** | `████████████░░░░` |
+| `2020` | 338 | 224 | **562** | `████████░░░░░░░░` |
+| `2021` | 208 | 610 | **818** | `████████████░░░░` |
+| `2022` | 55 | 176 | **231** | `███░░░░░░░░░░░░░` |
+| `2023` | 37 | 139 | **176** | `███░░░░░░░░░░░░░` |
+| `2024` | 12 | 76 | **88** | `█░░░░░░░░░░░░░░░` |
+| `2025` | 5 | 105 | **110** | `██░░░░░░░░░░░░░░` |
+| `2026` | 342 | 131 | **473** | `███████░░░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

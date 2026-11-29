@@ -646,7 +646,7 @@ function renderObservatoryPage(): void {
       <div>
         <span class="section-step-tag mono">03 · Cross-Generator Observatory (/observatory/)</span>
         <h1 class="section-heading">全景演化、构建与浏览渲染性能观测台</h1>
-        <p class="section-sub" style="margin-bottom:0;">从时间维度（2008–2026 提交热力图）、工程维度（冷构建耗时 × 浏览器查看渲染 × 产物体积实测）、空间维度（26 款五维对照）与语法维度（六层方言分裂）全景审视。</p>
+        <p class="section-sub" style="margin-bottom:0;">从时间维度（2008–2026 提交热力图）、工程维度（冷构建耗时 × 浏览器查看渲染 × 产物体积实测）、空间维度（${dataset.landscapeRows.length} 款五维对照）与语法维度（六层方言分裂）全景审视。</p>
       </div>
       <div class="segmented-tabs" role="tablist" aria-label="观测台维度切换">
         <button type="button" class="seg-btn" data-obs-tab="heatmap" id="obs-tab-heatmap">📊 GitHub 历年提交热力表</button>

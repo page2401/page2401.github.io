@@ -1,7 +1,7 @@
 {
   "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
   "id": "mintlify",
-  "order": 30,
+  "order": 32,
   "name": "Mintlify",
   "versionNote": "Cloud SaaS (docs.json + AI MCP)",
   "mounted": false,
