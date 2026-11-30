@@ -1014,6 +1014,7 @@
       "configFiles": [
         "book.toml",
         "src/SUMMARY.md",
+        "src/snippets/route_guard.rs",
         "theme/init.js",
         "theme/custom.css"
       ],
@@ -1043,7 +1044,7 @@
         "gfmAlerts": "v0.5 开箱原生支持 > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]！",
         "mermaid": "通过 book.toml additional-js 挂载本地 mermaid@12.3 接管代码块并随主题重绘",
         "math": "pulldown-cmark 会吞噬单层反斜杠，矩阵 \\\\ 需加倍转义后交由本地 KaTeX 0.19 渲染",
-        "buildArtifact": "Rust 单二进制约 30ms 输出至 book/，内嵌字体实现零外部 CDN 请求"
+        "buildArtifact": "Rust 单二进制 + hidelines 隐藏行 + {{#rustdoc_include ...:anchor}} 外部源码切片"
       },
       "docs": {
         "index": {
@@ -2303,6 +2304,8 @@
         "antora-playbook.yml",
         "antora.yml",
         "modules/ROOT/nav.adoc",
+        "modules/ROOT/partials/zero-cdn-contract.adoc",
+        "modules/ROOT/examples/route-guard.ts",
         "supplemental-ui/partials/head-styles.hbs",
         "supplemental-ui/partials/footer-scripts.hbs",
         "supplemental-ui/css/custom.css"
@@ -2333,7 +2336,7 @@
         "gfmAlerts": "因采用纯正 AsciiDoc 语法而非 Markdown，原样粘贴的 > [!NOTE] 仅按普通引用段落输出",
         "mermaid": "supplemental-ui 注入本地 mermaid@12.3.0 渲染 [source,mermaid] 图表块",
         "math": ":stem: latexmath 显式宏 stem:[...]（天然免疫裸 $29 价格符号误伤！）+ 本地 KaTeX 0.19.1",
-        "buildArtifact": "Node 极速编译至 build/site（内置 @antora/lunr-extension + @node-rs/jieba 中文离线索引）"
+        "buildArtifact": "partial$ 跨页单源复用 + example$[tag=...] 真实源码标签切片 + jieba 中文离线索引"
       },
       "docs": {
         "index": {
