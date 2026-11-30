@@ -2248,7 +2248,7 @@
         "gfmAlerts": "内置 Pandoc 3.10 开启 markdown+alerts 后，100% 零改造原生渲染全部 5 类 GitHub > [!NOTE] 警报",
         "mermaid": "一等公民 ```{mermaid} 单元（支持 %%| label: fig-* 图题编号与 @fig-* 引用）+ 内置本地 Mermaid",
         "math": "$$...$$ {#eq-id} 公式自动编号 + @eq-id 交叉引用 + 本地 vendor/katex (0.19.1)",
-        "buildArtifact": "Deno + Pandoc 编译至 _site/（内置 Fuse.js search.json 离线全文索引，零外部 CDN 请求）"
+        "buildArtifact": "Deno + Pandoc 编译至 _site/（含原生 .ipynb 笔记本与 {{< embed >}} 跨文件单元格引用，零外部 CDN）"
       },
       "docs": {
         "index": {
@@ -2499,7 +2499,7 @@
         "gfmAlerts": "跨代锁定实锤：受限于 myst-parser 3.0.1 无 alert 扩展，原样 > [!NOTE] 全部退化为普通引用块（对比 Sphinx 9 子站原生支持！）",
         "mermaid": "sphinxcontrib-mermaid 2.1 + _ext/local_mermaid.py 按需注入本地 mermaid@12.3.0",
         "math": "$$...$$ (eq-id) 公式自动编号 + {eq} 编译期交叉引用 + 本地 MathJax 3.2 SVG",
-        "buildArtifact": "Sphinx 7 编译至 _build/html（加装 jieba 激活中文分词 searchindex.js，零外部 CDN）"
+        "buildArtifact": "Sphinx 7 + myst-nb ipykernel 实时求值 {code-cell} 与 .ipynb（含 hide-input 折叠、DataFrame 与 SVG 曲线）"
       },
       "docs": {
         "index": {
@@ -2586,7 +2586,7 @@
         "gfmAlerts": "跨代进化实锤：对比 v1 退化表现，v2 mystmd 零配置原生将全部 > [!NOTE] / [!CAUTION] 编译为语义化告示块！",
         "mermaid": "一等公民 ```mermaid 围栏与 {mermaid} 指令原生编译，内置打包 Mermaid 运行时",
         "math": "$$...$$ :label: 公式编号 + 维基百科式悬停公式预览卡片 (myst.xref.json) + 本地 KaTeX 0.19",
-        "buildArtifact": "mystmd + @myst-theme/book 导出至 _build/html（含 myst.search.json 全文索引与 .nojekyll）"
+        "buildArtifact": "mystmd 原生解析 .ipynb AST + ::{embed} 跨文件嵌入单元格图表输出与悬停预览"
       },
       "docs": {
         "index": {
@@ -3468,6 +3468,7 @@
       ],
       "configFiles": [
         "make.jl",
+        "src/BenchmarkLab.jl",
         "Project.toml",
         "ssg-lock.json",
         "src/assets/documenter.js",
@@ -3499,7 +3500,7 @@
         "gfmAlerts": "未内置 GitHub [!NOTE] 解析扩展，原始 > [!NOTE] 退化为普通 blockquote",
         "mermaid": "本地挂载 mermaid@12.3.0 并联动 theme--documenter-dark / data-theme 深浅色重绘",
         "math": "双反引号 ``...`` 行内公式 + ```math 块级公式，配合本地 KaTeX 0.19 WOFF2 零外链渲染",
-        "buildArtifact": "Julia 1.11 JIT 编译输出至 build/（prerender 静态高亮 + 26 KB search_index.js）"
+        "buildArtifact": "Julia 1.11 实时求值 @docs / @repl / @example (MIME svg 直出) + prerender 静态高亮"
       },
       "docs": {
         "index": {

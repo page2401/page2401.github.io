@@ -122,7 +122,7 @@ def main() -> int:
             sid = site["id"]
             base_path = site["basePath"]
             docs = site.get("docs", {})
-            for ch_key in ("index", "01-annotations", "03-math"):
+            for ch_key in ("index", "01-annotations", "03-math", "04-directory", "05-code-blocks"):
                 if ch_key in docs:
                     subsite_routes.append(
                         (f"subsite:{sid}:{ch_key}", build_subsite_url(base_path, docs[ch_key].get("route", "")))
