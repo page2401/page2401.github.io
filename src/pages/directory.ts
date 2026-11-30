@@ -25,6 +25,7 @@ type WizardFeature =
   | 'mdx-ui'
   | 'schema-gov'
   | 'component-workshop'
+  | 'openapi-spec'
   | 'wikilinks'
   | 'math-academic'
   | 'zero-js'
@@ -85,7 +86,7 @@ function computeWizardRecommendations(): ScoredCandidate[] {
   const candidates: ScoredCandidate[] = []
 
   for (const row of dataset.landscapeRows) {
-    if (!row.mounted) continue // Cloud SaaS & pure OpenAPI viewers without general Markdown SSG static export
+    if (!row.mounted) continue // Commercial Cloud SaaS entries without local static export
     let score = 40
     const reasons: string[] = []
 
@@ -101,8 +102,12 @@ function computeWizardRecommendations(): ScoredCandidate[] {
       score += 6
     }
 
-    // 1. Stack / runtime dimension
     const tags = new Set(row.tags)
+    if (state.wizFeature !== 'openapi-spec' && (row.id === 'scalar' || row.id === 'redoc')) {
+      score -= 16
+    }
+
+    // 1. Stack / runtime dimension
     if (state.wizStack === 'single-binary') {
       if (tags.has('single-binary') || tags.has('golang') || tags.has('rust')) {
         score += 36
@@ -223,6 +228,19 @@ function computeWizardRecommendations(): ScoredCandidate[] {
         reasons.push('支持 TypeScript Twoslash / 组件演示块')
       } else {
         score -= 15
+      }
+    } else if (state.wizFeature === 'openapi-spec') {
+      if (row.id === 'scalar') {
+        score += 58
+        reasons.push('现代交互式 OpenAPI 3.1 + 内置 API Client 调试沙盒 + llms.txt')
+      } else if (row.id === 'redoc') {
+        score += 54
+        reasons.push('三栏式 OpenAPI 3.1 奠基标杆 + 深层 oneOf Schema 静态可读性')
+      } else if (row.id === 'fumadocs' || row.id === 'docusaurus-v3' || row.id === 'vitepress-v2') {
+        score += 20
+        reasons.push('可通过官方插件嵌入 OpenAPI 参考页')
+      } else {
+        score -= 20
       }
     } else if (state.wizFeature === 'wikilinks') {
       if (row.id === 'quartz' || tags.has('wikilinks') || tags.has('obsidian')) {
@@ -365,6 +383,7 @@ function renderWizardInnerHtml(): string {
           ${optBtn('feature', 'mdx-ui', 'JSX / Vue 交互组件')}
           ${optBtn('feature', 'schema-gov', '🛡️ 受控 Schema 合规 (反 MDX)')}
           ${optBtn('feature', 'component-workshop', '🧩 组件库研发车间')}
+          ${optBtn('feature', 'openapi-spec', '📜 OpenAPI 接口参考 (Scalar / Redoc)')}
           ${optBtn('feature', 'wikilinks', 'Obsidian [[双向链接]]')}
           ${optBtn('feature', 'math-academic', '重度公式 / 学术编号')}
           ${optBtn('feature', 'zero-js', '极致 0 客户端 JS')}
@@ -500,7 +519,7 @@ function renderResultsHtml(): string {
       .map((row) => {
         const badge = row.mounted
           ? `<span class="status-badge mounted mono">★ sites/${escapeHtml(row.id)}</span>`
-          : `<span class="status-badge catalog mono">预留 sites/${escapeHtml(row.id)}</span>`
+          : `<span class="status-badge catalog mono">☁️ 商业云 SaaS · ${escapeHtml(row.id)}</span>`
         const wbBtns = row.mounted
           ? `
             <a class="card-act-btn wb" href="/workbench/?left=${encodeURIComponent(row.id)}&right=vitepress-v1" title="载入分屏工作台左栏">⬅ 左栏</a>
@@ -564,7 +583,7 @@ function renderResultsHtml(): string {
       const cardCls = row.isEol ? 'ssg-card is-eol' : row.mounted ? 'ssg-card is-mounted' : 'ssg-card'
       const mountBadge = row.mounted
         ? `<span class="status-badge mounted mono">★ sites/${escapeHtml(row.id)}</span>`
-        : `<span class="status-badge catalog mono">📦 sites/${escapeHtml(row.id)}</span>`
+        : `<span class="status-badge catalog mono">☁️ 商业云 SaaS · ${escapeHtml(row.id)}</span>`
       const lifePill = row.isEol
         ? `<span class="lifecycle-pill eol">停滞 / EOL</span>`
         : `<span class="lifecycle-pill">活跃维护</span>`
@@ -725,7 +744,7 @@ function renderDirectoryPage(): void {
           <div class="matrix-filters" role="tablist" aria-label="生态目录筛选">
             <button type="button" class="preset-pill" data-dir-filter="all">全部 (${totalSites})</button>
             <button type="button" class="preset-pill" data-dir-filter="mounted">★ 实测子站 (${mountedCount})</button>
-            <button type="button" class="preset-pill" data-dir-filter="catalog">📚 SaaS / API 图鉴 (${catalogCount})</button>
+            <button type="button" class="preset-pill" data-dir-filter="catalog">☁️ 商业云 SaaS 图鉴 (${catalogCount})</button>
             <button type="button" class="preset-pill" data-dir-filter="active">🟢 活跃 (${activeCount})</button>
             <button type="button" class="preset-pill" data-dir-filter="eol">⚠️ 停滞/EOL (${eolCount})</button>
             <button type="button" class="preset-pill" data-dir-filter="vue">Vue / OpenAPI</button>

@@ -107,7 +107,7 @@ function renderHomePage(): void {
           <p class="intro-eyebrow mono">Canonical GFM Master · Per-Site JSON Metadata · Polyglot Git Submodules</p>
           <h1 class="intro-title">跨语言静态网站生成器（SSG）全景生态图谱与多版本实测平台</h1>
           <p class="intro-desc">
-            围绕<strong>一套纯正 GFM 母版（<code>docs/*.md</code>）</strong>、<strong>${totalSites} 份独立站点 JSON 元数据图谱（<code>docs/sites/*.json</code>）</strong>与 <strong>${mountedCount} 座跨语言同源实测子模块（Node / Go / Rust / Python / SPA）</strong>构建，涵盖双栏渲染、源码派生与冷构建性能实测。
+            围绕<strong>一套纯正 GFM 母版（<code>docs/*.md</code>）</strong>、<strong>${totalSites} 份独立站点 JSON 元数据图谱（<code>docs/sites/*.json</code>）</strong>与 <strong>${mountedCount} 座跨语言同源实测子模块（Node / Go / Rust / Python / Julia / Haskell / Ruby / OpenAPI）</strong>构建，涵盖双栏渲染、源码派生与冷构建性能实测。
           </p>
           <div class="hero-actions">
             <a href="/workbench/" class="hero-cta primary">⚡ 进入 02 分屏实测工作台</a>
@@ -121,7 +121,7 @@ function renderHomePage(): void {
           <div class="telemetry-card">
             <div class="telemetry-val teal mono">${totalSites} <span style="font-size:0.9rem;font-weight:600;">款</span></div>
             <div class="telemetry-label">1:1 独立站点元数据档案</div>
-            <div class="telemetry-sub mono">${mountedCount} 实测子站 · ${catalogCount} SaaS/API 图鉴</div>
+            <div class="telemetry-sub mono">${mountedCount} 实测子站 · ${catalogCount} 商业云 SaaS 图鉴</div>
           </div>
           <div class="telemetry-card">
             <div class="telemetry-val mono">${(totalTrackedCommits / 1000).toFixed(1)}k+</div>
@@ -163,7 +163,7 @@ function renderHomePage(): void {
               <span class="channel-route mono">/workbench/</span>
             </div>
             <h2 class="channel-title">跨语言双栏同源实测工作台（${mountedCount} 子站）</h2>
-            <p class="channel-desc">沉浸式并排对比 Pure GFM 母版与 Node / Go / Rust / Python / Julia / Haskell / Ruby 实测子站的网页渲染、目录树与相似 *.md 差异。</p>
+            <p class="channel-desc">沉浸式并排对比 Pure GFM 母版与 Node / Go / Rust / Python / Julia / Haskell / Ruby / OpenAPI 实测子站的网页渲染、目录树与相似 *.md 差异。</p>
           </div>
           <span class="channel-Enter">进入 02 分屏工作台 →</span>
         </a>
@@ -201,7 +201,7 @@ function renderHomePage(): void {
           <h2 class="section-heading">已挂载跨语言同源实测子站速览</h2>
           <p class="section-sub" style="margin-bottom:0;">以下 ${mountedCount} 座子站均已完成独立仓库构建与 GitHub Pages 同源挂载，可一键进入双栏工作台与母版对照。</p>
         </div>
-        <a class="open-subsite-btn mono" href="/directory/">查看全部 ${totalSites} 款（含 ${catalogCount} 款待挂载图鉴）→</a>
+        <a class="open-subsite-btn mono" href="/directory/">查看全部 ${totalSites} 款（含 ${catalogCount} 款商业云 SaaS 图鉴）→</a>
       </div>
       <div class="catalog-cards-grid" id="home-mounted-grid">
         ${mountedQuickCards}

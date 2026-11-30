@@ -1,13 +1,13 @@
 ---
 title: "scalar 站点与生命周期档案 (Scalar)"
-description: "图鉴档案 sites/scalar：新一代交互式 OpenAPI 3.1 参考文档与嵌入式 API Client 标杆"
+description: "已挂载实测子站 sites/scalar：新一代交互式 OpenAPI 3.1 参考文档与嵌入式 API Client 标杆"
 ---
 
 # `scalar` 站点档案（Scalar · 现代交互式 OpenAPI 参考标杆）
 
-- **档案标识**：`scalar`（与 `docs/sites/scalar.md` 及 `scalar.json` 严格 1:1 对应；与 `redoc`、`fern`、`mintlify` 共同构成 API 与托管文档对照坐标）
+- **子站路径与独立仓**：`sites/scalar` → [`page2401/scalar`](https://github.com/page2401/scalar) · **在线实测预览**：[`https://page.2401.xyz/scalar/`](https://page.2401.xyz/scalar/)
 - **官方网站**：[https://scalar.com/](https://scalar.com/) · **上游仓库**：[https://github.com/scalar/scalar](https://github.com/scalar/scalar)
-- **底层技术栈**：OpenAPI 3.0/3.1 解析器（`@scalar/openapi-parser`）+ Vue 3 核心组件库（`@scalar/api-reference`）+ 内置类 Postman 调试客户端（`@scalar/api-client`）
+- **底层技术栈**：OpenAPI 3.1 单源契约（`openapi.yaml` + 六章 Markdown 描述）+ Vue 3 核心组件库（`@scalar/api-reference@1.85.0`）+ 内置离线调试台（`@scalar/api-client`）+ 原生 `llms.txt` 语料导出
 
 ## 1. 生命周期定位（开始 / 活跃 / 废弃时间）
 
@@ -29,12 +29,19 @@ description: "图鉴档案 sites/scalar：新一代交互式 OpenAPI 3.1 参考�
 | **官方网站 (Website)** | [https://scalar.com/](https://scalar.com/) |
 | **GitHub 源码仓库** | [scalar/scalar](https://github.com/scalar/scalar) |
 | **包管理仓库 (Registry)** | [https://www.npmjs.com/package/@scalar/api-reference](https://www.npmjs.com/package/@scalar/api-reference) |
-| **分类标签 (Tags)** | `#openapi` · `#api-reference` · `#vue3` · `#interactive-playground` · `#llms-txt` · `#ai-native` · `#saas-docs` |
-| **运行时与打包器** | Universal Browser / Node.js / Edge（单 HTML 挂载或嵌入 Vue / React / Astro / VitePress） · Vite + Turbo Monorepo (@scalar/api-reference 独立打包或 Scalar Cloud 托管) |
+| **分类标签 (Tags)** | `#openapi` · `#api-reference` · `#vue3` · `#interactive-playground` · `#llms-txt` · `#ai-native` |
+| **运行时与打包器** | Universal Browser / Node.js / Edge（单 HTML 挂载或嵌入 Vue / React / Astro / VitePress） · Node 构建合并 OpenAPI 3.1 + @scalar/api-reference 1.85 ESM 分片打包 |
 | **UI 与 Markdown 引擎** | Vue 3 (组合式 API 构建核心渲染层，并提供 @scalar/api-reference-react 跨框架封装) · `OpenAPI 3.0 / 3.1 JSON/YAML Schema 驱动 + 内嵌 GFM 描述解析` |
-| **高亮与全文检索** | CodeMirror 6 + Shiki / Prism 多语言请求片段生成 (@scalar/snippetz) · 内置客户端 Fuse.js 端点/Schema 模态检索 (⌘K) + llms.txt 导出 |
-| **数学公式与流程图库** | 聚焦 API Schema 字段约束展示（非科研公式引擎） ； OpenAPI 数据模型层级树（Markdown 描述块需宿主框架负责图表） |
+| **高亮与全文检索** | CodeMirror 6 + @scalar/snippetz (25+ 语言请求代码生成) · 内置客户端 Fuse.js 端点/Schema 模态检索 (⌘K) + llms.txt 导出 |
+| **数学公式与流程图库** | 本地 KaTeX 0.19.1 自动扫描扩展 ； 本地 mermaid@12.3.0 矢量图扩展 + OpenAPI 数据模型树 |
 | **核心依赖库 (Core Libs)** | `@scalar/api-reference`、`@scalar/api-client`、`@scalar/openapi-parser`、`@scalar/snippetz`、`vue` |
+| **本子站实测锁定版本** | `@scalar/api-reference@1.85.0` · `js-yaml@4.1.0` · `katex@0.19.1` · `mermaid@12.3.0` |
+
+### ⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（`benchmark` 节点）
+
+| 冷构建耗时 | 首屏正文就绪 (FCP) | 站内切页 / 图表渲染 | 单页传输 (Gzip) | 整站总体积 | JS 原始 / Gzip | 正文 `<script>` | 离线搜索 / AI |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **353 ms** | **3478 ms** (2408 ms) | 59 ms / 3478 ms | 2737.7 KB (47 请求) | 11067.9 KB (154 文件) | 10387.6 KB / **3038.1 KB** | `4` 个 | Scalar Fuse.js 模态检索 (openapi.json) · `llms.txt` · HTML 0.15× |
 
 ### GitHub 仓库 API 指标快照
 

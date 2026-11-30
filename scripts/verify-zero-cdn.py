@@ -136,62 +136,101 @@ def main() -> int:
         )
 
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
             context = browser.new_context(viewport={"width": 1440, "height": 900})
 
-            for label, url in all_targets:
+            for idx, (label, url) in enumerate(all_targets):
+                if idx > 0 and idx % 25 == 0:
+                    context.close()
+                    browser.close()
+                    browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
+                    context = browser.new_context(viewport={"width": 1440, "height": 900})
+
                 checked_routes += 1
-                page = context.new_page()
                 ext_reqs: list[str] = []
                 bad_statuses: list[str] = []
                 page_errors: list[str] = []
+                nav_err_msg: str | None = None
 
-                def on_request(req, bucket=ext_reqs):
-                    u = req.url
-                    if u.startswith(("data:", "blob:", "about:")):
-                        return
-                    parsed = urllib.parse.urlparse(u)
-                    if parsed.scheme in ("http", "https") and parsed.netloc not in ALLOWED_HOSTS:
-                        bucket.append(u)
+                for attempt in range(2):
+                    ext_reqs.clear()
+                    bad_statuses.clear()
+                    page_errors.clear()
+                    nav_err_msg = None
+                    page = context.new_page()
 
-                def on_response(resp, bucket=bad_statuses):
-                    u = resp.url
-                    if u.startswith(("data:", "blob:", "about:")):
-                        return
-                    if resp.status >= 400:
-                        bucket.append(f"{resp.status} {u}")
+                    def on_request(req, bucket=ext_reqs):
+                        u = req.url
+                        if u.startswith(("data:", "blob:", "about:")):
+                            return
+                        parsed = urllib.parse.urlparse(u)
+                        if parsed.scheme in ("http", "https") and parsed.netloc not in ALLOWED_HOSTS:
+                            bucket.append(u)
 
-                def on_pageerror(err, bucket=page_errors):
-                    bucket.append(str(err))
+                    def on_response(resp, bucket=bad_statuses):
+                        u = resp.url
+                        if u.startswith(("data:", "blob:", "about:")):
+                            return
+                        if resp.status >= 400:
+                            bucket.append(f"{resp.status} {u}")
 
-                page.on("request", on_request)
-                page.on("response", on_response)
-                page.on("pageerror", on_pageerror)
+                    def on_pageerror(err, bucket=page_errors):
+                        bucket.append(str(err))
 
-                try:
-                    page.goto(url, wait_until="load", timeout=15000)
-                    page.wait_for_timeout(200)
+                    page.on("request", on_request)
+                    page.on("response", on_response)
+                    page.on("pageerror", on_pageerror)
 
-                    # Extra interactive smoke checks on key portal pages
-                    if label == "portal:home":
-                        theme_btn = page.locator("#theme-toggle-btn")
-                        if theme_btn.count() > 0:
-                            before = page.locator("html").get_attribute("data-theme")
-                            theme_btn.click()
-                            after = page.locator("html").get_attribute("data-theme")
-                            if before == after:
-                                failures.append(f"[{label}] Theme toggle did not change html[data-theme] ({before})")
-                    elif label == "portal:converter":
-                        out_el = page.locator("#conv-output-textarea")
-                        out_text = out_el.input_value(timeout=3000) if out_el.count() > 0 else ""
-                        if "{% callout" not in out_text:
-                            failures.append(f"[{label}] Converter failed to emit Markdoc callout tag")
+                    try:
+                        try:
+                            page.goto(url, wait_until="load", timeout=15000)
+                        except Exception as goto_err:  # noqa: BLE001
+                            if "ERR_ABORTED" in str(goto_err):
+                                page.wait_for_load_state("domcontentloaded", timeout=10000)
+                            else:
+                                raise
+                        page.wait_for_timeout(250)
 
-                except Exception as nav_err:  # noqa: BLE001
-                    failures.append(f"[{label}] Navigation error on {url}: {nav_err}")
-                finally:
-                    page.close()
+                        # Extra interactive smoke checks on key portal pages
+                        if label == "portal:home":
+                            theme_btn = page.locator("#theme-toggle-btn")
+                            if theme_btn.count() > 0:
+                                before = page.locator("html").get_attribute("data-theme")
+                                theme_btn.click()
+                                after = page.locator("html").get_attribute("data-theme")
+                                if before == after:
+                                    failures.append(f"[{label}] Theme toggle did not change html[data-theme] ({before})")
+                        elif label == "portal:converter":
+                            out_el = page.locator("#conv-output-textarea")
+                            out_text = out_el.input_value(timeout=3000) if out_el.count() > 0 else ""
+                            if "{% callout" not in out_text:
+                                failures.append(f"[{label}] Converter failed to emit Markdoc callout tag")
+                        break
+                    except Exception as nav_err:  # noqa: BLE001
+                        try:
+                            page.close()
+                        except Exception:  # noqa: BLE001
+                            pass
+                        if attempt == 0 and "crashed" in str(nav_err).lower():
+                            try:
+                                context.close()
+                                browser.close()
+                            except Exception:  # noqa: BLE001
+                                pass
+                            browser = p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
+                            context = browser.new_context(viewport={"width": 1440, "height": 900})
+                            continue
+                        nav_err_msg = f"[{label}] Navigation error on {url}: {nav_err}"
+                        break
+                    finally:
+                        try:
+                            if not page.is_closed():
+                                page.close()
+                        except Exception:  # noqa: BLE001
+                            pass
 
+                if nav_err_msg:
+                    failures.append(nav_err_msg)
                 if ext_reqs:
                     failures.append(f"[{label}] strictZeroCdn VIOLATION ({len(ext_reqs)} external requests): {ext_reqs[:5]}")
                 if bad_statuses:
@@ -199,9 +238,10 @@ def main() -> int:
                 if page_errors:
                     failures.append(f"[{label}] Uncaught JS pageerror: {page_errors[:3]}")
 
-                status_mark = "✓" if not (ext_reqs or bad_statuses or page_errors) else "✗"
+                status_mark = "✓" if not (nav_err_msg or ext_reqs or bad_statuses or page_errors) else "✗"
                 print(f"  {status_mark} {label:<30} -> {url}", flush=True)
 
+            context.close()
             browser.close()
 
     finally:

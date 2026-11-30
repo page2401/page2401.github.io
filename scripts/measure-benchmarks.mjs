@@ -56,7 +56,9 @@ function computeAgentMetrics(b, siteId, canonicalMdBytes) {
     agentTier = 'csr-shell'
     note = b.isRuntimeSpa
       ? 'HTML 仅为空白运行时壳（无 JS 爬虫拿不到正文），但宿主直接静态暴露原始 .md 源文件供 Agent 1.0× 直读'
-      : 'CSR 空壳架构：文档正文编译进 JS chunk（meta/stories），纯 HTTP 抓取 HTML 无法提取正文，需 Headless 浏览器渲染'
+      : siteId === 'redoc'
+        ? 'OpenAPI CSR 壳层架构：HTML 仅挂载壳，完整接口契约与六章正文位于同源 /openapi.json，Agent 可直接拉取结构化 JSON Schema'
+        : 'CSR 空壳架构：文档正文编译进 JS chunk（meta/stories），纯 HTTP 抓取 HTML 无法提取正文，需 Headless 浏览器渲染'
   } else if (htmlToMdRatio <= 8.0) {
     agentTier = 'lean-ssg'
     note = `纯净静态语义 HTML（仅 ${htmlToMdRatio}× 标记膨胀），无 RSC Flight 载荷与重型内联脚本，极度友好于网页转 Markdown 提取器`
@@ -150,6 +152,8 @@ function detectOfflineSearch(relFiles, site) {
     return { hasOfflineSearch: true, offlineSearchKind: 'Sphinx 静态分词索引' }
   }
   if (relFiles.some((f) => f.endsWith('search_index.json'))) {
+    if (site?.id === 'scalar') return { hasOfflineSearch: true, offlineSearchKind: 'Scalar Fuse.js 模态检索 (openapi.json)' }
+    if (site?.id === 'redoc') return { hasOfflineSearch: true, offlineSearchKind: 'Redoc 客户端契约检索 (openapi.json)' }
     if (site?.id === 'hakyll') return { hasOfflineSearch: true, offlineSearchKind: 'Hakyll Rules 静态索引' }
     if (site?.id === 'bridgetown') return { hasOfflineSearch: true, offlineSearchKind: 'Bridgetown SiteBuilder 索引' }
     if (site?.id === 'middleman') return { hasOfflineSearch: true, offlineSearchKind: 'Middleman Sitemap 索引' }

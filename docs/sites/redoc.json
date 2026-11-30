@@ -3,9 +3,11 @@
   "id": "redoc",
   "order": 46,
   "name": "Redoc",
-  "versionNote": "Classic Three-Panel OpenAPI Reference Benchmark (React)",
-  "mounted": false,
+  "versionNote": "v3.2 (React 18 三栏式 OpenAPI 奠基标杆 · ★ 26k)",
+  "mounted": true,
   "sitePath": "sites/redoc",
+  "subsiteRepoUrl": "https://github.com/page2401/redoc",
+  "previewUrl": "https://page.2401.xyz/redoc/",
   "websiteUrl": "https://redocly.com/redoc",
   "githubUrl": "https://github.com/Redocly/redoc",
   "companionGithubUrls": [
@@ -19,32 +21,38 @@
     "react",
     "three-panel",
     "commercial-pivot",
-    "saas-docs",
     "historical-pioneer"
   ],
   "lifecycle": {
     "startedAt": "2015-09-21",
-    "activePeriod": "2016–至今（确立了现代 API 文档“左导航 + 中间嵌套 Schema + 右侧多语言响应示例”的三栏工业标准；近年重心转向商业版 Redocly Realm）",
-    "deprecatedAt": "开源版 redoc 仅保留单页只读 OpenAPI 渲染（交互式 Try-it 调试台、多页面 Markdown 门户与 Markdoc 组件均划归商业闭源产品 Redocly Realm / Revel）",
+    "activePeriod": "2016–至今（确立了现代 API 文档“左导航 + 中间嵌套 Schema + 右侧多语言响应示例”的三栏工业标准；v3.2 升级 React 18 ESM 虚拟滚动内核）",
+    "deprecatedAt": "开源版 redoc 专注静态三栏式 OpenAPI 契约展示（在线 Try-it 发包沙盒与 Markdoc 多页门户划归商业版 Redocly Realm）",
     "isEol": false,
-    "summary": "始于 2015-09 · 定义行业三栏式排版的 OpenAPI 参考文档奠基标杆（★ 26k）"
+    "summary": "始于 2015-09 · 定义行业三栏式排版的 OpenAPI 参考文档奠基标杆（★ 26k · v3.2）"
   },
   "libs": {
-    "runtime": "Browser / Node.js (@redocly/cli build-docs 预渲染单页 HTML)",
-    "bundler": "Webpack / Redocly CLI 单文件 HTML 打包器",
-    "uiFramework": "React + MobX + styled-components",
-    "markdownEngine": "marked (解析 OpenAPI info.description 与 x-tagGroups 内嵌 Markdown)",
-    "codeHighlight": "Prism.js",
-    "searchEngine": "内置客户端接口路径与字段关键字过滤",
-    "mathLib": "无原生公式支持（聚焦复杂嵌套 JSON Schema `oneOf` / `anyOf` / `discriminator` 展开）",
-    "diagramLib": "深层嵌套对象折叠树（商业版 Redocly Realm 采用 Markdoc 扩展图表）",
+    "runtime": "Browser ESM / Node.js (redoc@3.2.0 standalone ESM + @redocly/cli)",
+    "bundler": "Node 构建合并 OpenAPI 3.1 + Redoc 3.2 standalone ESM 零外链净化包",
+    "uiFramework": "React 18 + 虚拟滚动视图引擎",
+    "markdownEngine": "内置 CommonMark/GFM 解析器 (渲染 OpenAPI info.description 与 tags 描述)",
+    "codeHighlight": "内置静态语法高亮 + x-codeSamples 多语言面板",
+    "searchEngine": "内置客户端接口路径、参数与章节关键字检索",
+    "mathLib": "本地 KaTeX 0.19.1 自动扫描扩展 + oneOf/discriminator 契约树",
+    "diagramLib": "本地 mermaid@12.3.0 原地矢量 SVG 渲染 + 深层嵌套 Schema 折叠树",
     "coreLibs": [
       "redoc",
       "@redocly/cli",
       "react",
-      "mobx",
-      "styled-components"
-    ]
+      "katex",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "redoc": "3.2.0",
+      "@redocly/cli": "2.84.0",
+      "js-yaml": "4.1.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
   },
   "matrix": {
     "tagline": "开创 API 文档“三栏式阅读”黄金范式的十年常青树，对超大规模嵌套 `oneOf`/`allOf` Schema 的静态展示依然稳健",
@@ -202,5 +210,56 @@
         }
       }
     ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-30T08:28:40.128Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 337,
+    "totalFiles": 28,
+    "totalBytes": 8537034,
+    "htmlFiles": 1,
+    "htmlBytes": 4159,
+    "jsFiles": 4,
+    "jsBytes": 8204563,
+    "jsGzipBytes": 2349458,
+    "cssFiles": 1,
+    "cssBytes": 24793,
+    "cssGzipBytes": 3518,
+    "otherBytes": 303519,
+    "entryHtmlBytes": 4159,
+    "proseScriptCount": 4,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Redoc 客户端契约检索 (openapi.json)",
+    "hasLlmsTxt": false,
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 0.18,
+      "estimatedHtmlTokens": 1040,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": true,
+      "agentTier": "csr-shell",
+      "note": "OpenAPI CSR 壳层架构：HTML 仅挂载壳，完整接口契约与六章正文位于同源 /openapi.json，Agent 可直接拉取结构化 JSON Schema"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 1556,
+      "proseReadyMs": 1866,
+      "warmNavMs": 53,
+      "diagramReadyMs": 3078,
+      "proseTransferBytes": 2373067,
+      "proseRequests": 7
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Redoc v3 内置客户端契约检索",
+      "indexBytes": 21864,
+      "indexFiles": 1,
+      "cjkStrategy": "客户端解析 openapi.json 端点摘要、参数与 Tag 描述做子串过滤",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Redoc 左栏内置搜索框在浏览器内存直接扫描 openapi.json 契约树与章节 Markdown 描述，中英短语与接口路径均可即时过滤定位"
+    }
   }
 }

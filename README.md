@@ -27,16 +27,16 @@
 - **母版参考渲染器**：Node.js 构建脚本 [`scripts/build-master-docs.mjs`](./scripts/build-master-docs.mjs)（基于 `marked@18.2.1` + `katex@0.19.1` + `mermaid@12.3.0` 将 `docs/*.md` 与 `docs/sites/*.json` 输出至 `dist/master/`）
 - **独立站点 JSON 与五维自动化基准同步**：[`scripts/fetch-github-activity.mjs`](./scripts/fetch-github-activity.mjs) + [`scripts/measure-benchmarks.mjs`](./scripts/measure-benchmarks.mjs) + [`scripts/measure-render-benchmarks.py`](./scripts/measure-render-benchmarks.py) + [`scripts/measure-search-matrix.mjs`](./scripts/measure-search-matrix.mjs) + [`scripts/sync-github-tables.mjs`](./scripts/sync-github-tables.mjs)（涵盖 `2008–2026` GitHub 历年提交、空缓存冷构建、Playwright 无头浏览器首屏/切页/图表渲染遥测、中英文与代码符号离线检索召回审计 `/observatory/?tab=search`，以及 AI Agent 语料 HTML 膨胀率 `agentMetrics` 量化）
 - **交互式 10×10 跨方言双向迁移转换器（[`/converter/`](https://page.2401.xyz/converter/)）**：内置纯前端 AST/IR 中间表示层转换器（[`src/components/dialect-converter.ts`](./src/components/dialect-converter.ts)），支持 GFM、VitePress、Starlight、Docusaurus MDX、Markdoc、MkDocs Material、Nuxt MDC、Quarto、AsciiDoc、Typst 十大流派的 Frontmatter、提示框、折叠块、代码块与公式一键互转与实时 Unified Diff
-- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 41 座实测子站彻底剔除 `fonts.googleapis.com` / `cdnjs` / `jsdelivr` / `unpkg` 等跨源请求，并通过 [`scripts/verify-zero-cdn.py`](./scripts/verify-zero-cdn.py)（`npm run verify:zero-cdn`）执行 Playwright 无头浏览器零外链与路由健康门禁（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
-- **构建期按路由解耦数据分片**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动拆分为轻量核心索引（`core-data.json`）、分屏专属元数据（`workbench-sites.json`）、GitHub 历年热力图包（`github-activity.json`）与 42 个 `/data/sites/<id>.json` 按需懒加载源码分片
+- **100% 零外部 CDN 与零 Google Fonts 红线（`strictZeroCdn`）**：对比总站及全部 43 座实测子站彻底剔除 `fonts.googleapis.com` / `cdnjs` / `jsdelivr` / `unpkg` 等跨源请求，并通过 [`scripts/verify-zero-cdn.py`](./scripts/verify-zero-cdn.py)（`npm run verify:zero-cdn`）执行 Playwright 无头浏览器零外链与路由健康门禁（各框架默认外链阻断清单见 [`docs/benchmark-spec.md`](./docs/benchmark-spec.md)）
+- **构建期按路由解耦数据分片**：[`scripts/generate-comparison-data.mjs`](./scripts/generate-comparison-data.mjs) 根据 [`sites.config.json`](./sites.config.json) 自动拆分为轻量核心索引（`core-data.json`）、分屏专属元数据（`workbench-sites.json`）、GitHub 历年热力图包（`github-activity.json`）与 44 个 `/data/sites/<id>.json` 按需懒加载源码分片
 - **本地同源联调**：基于 `node:http` 的零依赖服务 [`scripts/preview-all.mjs`](./scripts/preview-all.mjs)，单端口模拟 `/`、`/directory/`、`/workbench/`、`/observatory/`、`/converter/`、`/architecture/`、`/master/` 与全部子路径挂载
 - **分支与自动部署**：`main` 分支仅保留纯源代码与母版 `docs/*.md`；GitHub Actions 构建后将静态产物与 `CNAME` 强制推送至孤儿分支 `page`
 
 ---
 
-## 由母版派生的 41 个跨语言独立版本子模块（全景图谱共收录 46 款）
+## 由母版派生的 43 个跨语言独立版本子模块（全景图谱共收录 46 款）
 
-统一命名约定：每个子模块标识 `<id>` 同时对应本地子模块目录 `sites/<id>`、独立元数据 [`docs/sites/<id>.json`](./docs/sites/index.md)、独立仓库 `page2401/<id>` 以及线上访问路径 `https://page.2401.xyz/<id>/`（各自独立拥有 `main` 源码分支与 `page` 产物分支）。另有 5 款商业托管 SaaS 与 OpenAPI 接口参考平台（`gitbook`、`mintlify`、`fern`、`scalar`、`redoc`）收录在 `docs/sites/` 作为生态对照档案。
+统一命名约定：每个子模块标识 `<id>` 同时对应本地子模块目录 `sites/<id>`、独立元数据 [`docs/sites/<id>.json`](./docs/sites/index.md)、独立仓库 `page2401/<id>` 以及线上访问路径 `https://page.2401.xyz/<id>/`（各自独立拥有 `main` 源码分支与 `page` 产物分支）。另有 3 款无法离线导出静态包的商业云托管 SaaS 平台（`gitbook`、`mintlify`、`fern`）收录在 `docs/sites/` 作为生态对照图鉴。
 
 | 子模块（点击直达线上预览） | 语言 / 架构派系 | 核心精确锁定版本 | 相对母版的典型派生特征与实测边界 |
 | :--- | :--- | :--- | :--- |
@@ -81,6 +81,8 @@
 | [**`bridgetown`**](https://page.2401.xyz/bridgetown/)（[源码](https://github.com/page2401/bridgetown)） | Ruby 3.3+ · Serbea + Kramdown | `bridgetown@2.2.2` · `serbea` · `kramdown@2.6.1` | Jekyll 现代化分叉进化：内容收拢至 `src/`、输出至 `output/`，以 Serbea `{%= %}` 组件与 Ruby 3.3+ 告别旧包袱 |
 | [**`middleman`**](https://page.2401.xyz/middleman/)（[源码](https://github.com/page2401/middleman)） | Ruby 3.2 · ERB + Sinatra/Rack | `middleman@4.6.3` · `middleman-syntax@3.6.2` · `rouge@4.7.0` | Ruby 经典工程派对手：`.html.md.erb` vs `.html.md` 多重后缀链避免全局模板误伤，`relative_assets` 原生自适应 |
 | [**`cobalt`**](https://page.2401.xyz/cobalt/)（[源码](https://github.com/page2401/cobalt)） | Rust 单二进制 · Liquid + `syntect` | `cobalt@0.20.4` · `liquid@0.26.9` · `pulldown-cmark@0.12.2` | 与 Zola (Tera) 对照的 Rust Liquid 派：Serde 强校验 YAML 头 + 冒号 `include`，`templated: false` 按页豁免插值 |
+| [**`scalar`**](https://page.2401.xyz/scalar/)（[源码](https://github.com/page2401/scalar)） | OpenAPI 3.1 · Vue 3 + API Client | `@scalar/api-reference@1.85.0` · `katex@0.19.1` · `mermaid@12.3.0` | 现代交互式 OpenAPI 标杆：`openapi.yaml` 驱动三栏契约树、内置离线 HTTP 调试沙盒、25+ 语言代码片段与 `llms.txt` |
+| [**`redoc`**](https://page.2401.xyz/redoc/)（[源码](https://github.com/page2401/redoc)） | OpenAPI 3.1 · React 18 三栏经典 | `redoc@3.2.0` · `@redocly/cli@2.84.0` · `katex@0.19.1` | 奠定行业三栏排版的 26k Star 标杆：`x-tagGroups` 二级分组、`oneOf`/`discriminator` 契约树与 v3.2 虚拟滚动 (`#/<slug>`) |
 
 ---
 

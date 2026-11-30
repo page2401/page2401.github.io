@@ -183,6 +183,12 @@ function computeContentRoute(site, innerRel) {
   const style = site.routeStyle || 'clean'
   const withoutExt = effectiveRel.replace(/\.(html\.md\.erb|html\.md|md|mdx|qmd|adoc|typ)$/, '')
 
+  if (style === 'openapi-tag') {
+    if (withoutExt === 'README' || withoutExt === 'index') return base
+    const tagSlug = withoutExt.replace(/\/index$/, '').split('/')[0]
+    return site.id === 'redoc' ? `${base}#/${tagSlug}` : `${base}#tag/${tagSlug}`
+  }
+
   if (style === 'hash') {
     if (withoutExt === 'README' || withoutExt === 'index') return `${base}#/`
     if (withoutExt.endsWith('/README') || withoutExt.endsWith('/index')) {

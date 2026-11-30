@@ -804,6 +804,7 @@ function renderWorkbenchPage(): void {
           <span class="nav-divider" role="separator"></span>
           <span class="preset-label">跨流派焦点：</span>
           ${[
+            ['scalar', 'redoc', 'Scalar ↔ Redoc (OpenAPI 三栏双雄)'],
             ['markdoc', 'docusaurus-v3', 'Markdoc (反MDX Schema) ↔ Docusaurus (MDX 3)'],
             ['dumi', 'storybook', 'dumi ↔ Storybook (组件车间双雄)'],
             ['vocs', 'rspress', 'Vocs (Agent极简) ↔ Rspress'],

@@ -1,11 +1,11 @@
 ---
 title: "docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（46 款）"
-description: "与 sites/<id> 严格 1:1 对齐的 46 组 <id>.md + <id>.json（涵盖 41 个跨语言实测挂载子站 + 5 个云端 SaaS / OpenAPI 参考对照档案位 gitbook / mintlify / fern / scalar / redoc，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
+description: "与 sites/<id> 严格 1:1 对齐的 46 组 <id>.md + <id>.json（涵盖 43 个跨语言实测挂载子站 + 3 个商业云 SaaS 对照图鉴 gitbook / mintlify / fern，含空缓存冷构建 benchmark 节点与 2008–2026 GitHub 历年提交节点）。"
 ---
 
 # `docs/sites/` 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（46 款）
 
-本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **46 款主流静态网站生成器 / 大版本与 API 平台**（包含 **41 个跨语言同源实测子站** 与 **5 个商业云托管 / OpenAPI 参考对照档案位 `gitbook`、`mintlify`、`fern`、`scalar`、`redoc`**），每个站点均成对维护两份文件：
+本目录（`docs/sites/`）与仓库子模块目录 **`sites/<id>` 严格保持 1:1 对齐**，当前共收录 **46 款主流静态网站生成器 / 大版本与 API 平台**（包含 **43 个跨语言同源实测子站** 与 **3 个商业云 SaaS 闭源对照图鉴 `gitbook`、`mintlify`、`fern`**），每个站点均成对维护两份文件：
 
 1. **结构化元数据与实测数据文件 `docs/sites/<id>.json`**：
    - **站点自身元数据**：`websiteUrl`（官方网站）、`githubUrl`（GitHub 源码地址）、`packageUrl`（包仓库地址）、`tags`（特性与流派标签数组）、`lifecycle`（开始 / 活跃 / 废弃时间）、`libs`（运行时、打包器、UI 框架、Markdown 引擎、代码高亮、全文检索、公式与图表库及 `coreLibs` / `pinnedPackages`）；
@@ -83,7 +83,7 @@ description: "与 sites/<id> 严格 1:1 对齐的 46 组 <id>.md + <id>.json（�
 
 ---
 
-## 2. 已挂载跨语言实测子站（41 个 · 与 `sites/<id>` 1:1 对应）
+## 2. 已挂载跨语言实测子站（43 个 · 与 `sites/<id>` 1:1 对应）
 
 | 站点 ID (`sites/<id>`) | 档案与独立 JSON | 底层语言 / 管线 | 线上实测路径 | 开始时间 | 活跃 / EOL 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -128,15 +128,15 @@ description: "与 sites/<id> 严格 1:1 对齐的 46 组 <id>.md + <id>.json（�
 | `sites/bridgetown` | [`bridgetown.md`](./bridgetown.md) · [`json`](./bridgetown.json) | Ruby 3.3 · Serbea + Kramdown | [`/bridgetown/`](/bridgetown/) | `2020-03-19` | Ruby 继 Jekyll 之后的现代进化分支 |
 | `sites/middleman` | [`middleman.md`](./middleman.md) · [`json`](./middleman.json) | Ruby 3.2 · ERB + Sinatra/Rack | [`/middleman/`](/middleman/) | `2010-01-31` | Ruby 经典工程派对手（Slate 底层引擎） |
 | `sites/cobalt` | [`cobalt.md`](./cobalt.md) · [`json`](./cobalt.json) | Rust 单二进制 · Liquid + `syntect` | [`/cobalt/`](/cobalt/) | `2014-11-16` | Rust 生态 Liquid 派先驱（与 `zola` 对照） |
+| `sites/scalar` | [`scalar.md`](./scalar.md) · [`json`](./scalar.json) | OpenAPI 3.1 · Vue 3 + API Client | [`/scalar/`](/scalar/) | `2023-09-29` | 新一代交互式 OpenAPI 3.1 + 内置调试台 + `llms.txt` |
+| `sites/redoc` | [`redoc.md`](./redoc.md) · [`json`](./redoc.json) | OpenAPI 3.1 · React 18 三栏经典 | [`/redoc/`](/redoc/) | `2015-09-21` | 定义三栏式 OpenAPI 排版的 26k Star 奠基标杆 (`v3.2`) |
 
 ---
 
-## 3. 云端商业 SaaS 与 OpenAPI 接口参考对照档案（5 个）
+## 3. 商业云托管 SaaS 闭源对照图鉴（3 个）
 
-| 档案 ID | 档案与独立 JSON | 官网地址 | 上游 GitHub 仓库 | 开始时间 | 状态与对照说明 |
+| 档案 ID | 档案与独立 JSON | 官网地址 | 上游 GitHub 仓库 | 开始时间 | 未本地挂载原因与商业对照说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `sites/gitbook` | [`gitbook.md`](./gitbook.md) · [`json`](./gitbook.json) | [gitbook.com](https://www.gitbook.com/) | `GitbookIO/gitbook` | `2014-03-31` | 旧本地 CLI 已彻底废弃（由上方 `sites/honkit` 接力）；现为商业云端协同平台 |
-| `sites/mintlify` | [`mintlify.md`](./mintlify.md) · [`json`](./mintlify.json) | [mintlify.com](https://mintlify.com/) | `mintlify/starter` | `2021-12-01` | AI 独角兽青睐的商业托管文档 SaaS（推进 `llms.txt`），核心编译端闭源无法离线导出静态包 |
-| `sites/fern` | [`fern.md`](./fern.md) · [`json`](./fern.json) | [buildwithfern.com](https://buildwithfern.com/) | `fern-api/fern` | `2022-05-15` | 与 Mintlify 并列的商业 API 文档与多语言强类型 SDK 同源生成平台（云端托管构建） |
-| `sites/scalar` | [`scalar.md`](./scalar.md) · [`json`](./scalar.json) | [scalar.com](https://scalar.com/) | `scalar/scalar` | `2023-09-29` | 新一代交互式 OpenAPI 3.1 参考文档与内置 API Client 调试台标杆（常嵌入 VitePress/Starlight） |
-| `sites/redoc` | [`redoc.md`](./redoc.md) · [`json`](./redoc.json) | [redocly.com/redoc](https://redocly.com/redoc) | `Redocly/redoc` | `2015-09-21` | 开创三栏式 OpenAPI 参考排版的 26k Star 经典标杆（商业版 Redocly Realm 采用 Markdoc 方言） |
+| `sites/gitbook` | [`gitbook.md`](./gitbook.md) · [`json`](./gitbook.json) | [gitbook.com](https://www.gitbook.com/) | `GitbookIO/gitbook` | `2014-03-31` | 旧本地 CLI 已彻底废弃（开源分支由上方 `sites/honkit` 接力实测）；现为纯商业云端协同平台 |
+| `sites/mintlify` | [`mintlify.md`](./mintlify.md) · [`json`](./mintlify.json) | [mintlify.com](https://mintlify.com/) | `mintlify/starter` | `2021-12-01` | AI 独角兽青睐的商业托管文档 SaaS，核心编译管线闭源，无法离线导出纯静态构建产物 |
+| `sites/fern` | [`fern.md`](./fern.md) · [`json`](./fern.json) | [buildwithfern.com](https://buildwithfern.com/) | `fern-api/fern` | `2022-05-15` | 商业 API 文档与多语言强类型 SDK 同源生成平台，文档站点渲染依赖 Fern 云端托管服务 |

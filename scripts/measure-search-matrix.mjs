@@ -460,7 +460,46 @@ function auditSubsiteSearch(site) {
     }
   }
 
-  // 9c. Storybook CSF Story/Docs Index (index.json)
+  // 9c. OpenAPI 3.1 Client Search (Scalar Fuse.js / Redoc v3 Search over openapi.json)
+  const openapiJson = (site.id === 'scalar' || site.id === 'redoc')
+    ? files.find((f) => f.rel === 'openapi.json')
+    : null
+  if (openapiJson && site.id === 'scalar') {
+    const raw = fs.readFileSync(openapiJson.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Scalar Fuse.js 模态检索 (⌘K)',
+      indexBytes: openapiJson.size,
+      indexFiles: 1,
+      cjkStrategy: '内存解析 openapi.json (Endpoints + Tags + Schemas) + Fuse.js 模糊匹配',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'Scalar 直接基于同源 openapi.json 构建内存索引，⌘K 搜索框同时覆盖 REST 端点路径、Schema 字段及内嵌中文 Markdown 章节'
+    }
+  }
+  if (openapiJson && site.id === 'redoc') {
+    const raw = fs.readFileSync(openapiJson.full, 'utf-8')
+    const hasCjk = raw.includes('数学公式') || raw.includes('代码块')
+    const hasMixed = /katex|mermaid/i.test(raw)
+    const hasCode = /resolveRoute|strictZeroCdn|nojekyll/i.test(raw)
+    return {
+      supported: true,
+      engine: 'Redoc v3 内置客户端契约检索',
+      indexBytes: openapiJson.size,
+      indexFiles: 1,
+      cjkStrategy: '客户端解析 openapi.json 端点摘要、参数与 Tag 描述做子串过滤',
+      cjkPhraseRecall: hasCjk ? 'full' : 'partial',
+      mixedQueryRecall: hasMixed ? 'full' : 'partial',
+      codeSymbolRecall: hasCode ? 'full' : 'partial',
+      note: 'Redoc 左栏内置搜索框在浏览器内存直接扫描 openapi.json 契约树与章节 Markdown 描述，中英短语与接口路径均可即时过滤定位'
+    }
+  }
+
+  // 9d. Storybook CSF Story/Docs Index (index.json)
   const sbIndex = site.id === 'storybook' ? files.find((f) => f.rel === 'index.json') : null
   if (sbIndex) {
     const raw = fs.readFileSync(sbIndex.full, 'utf-8')

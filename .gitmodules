@@ -162,3 +162,11 @@
 	path = sites/documenter-jl
 	url = https://github.com/page2401/documenter-jl.git
 	branch = main
+[submodule "sites/scalar"]
+	path = sites/scalar
+	url = https://github.com/page2401/scalar.git
+	branch = main
+[submodule "sites/redoc"]
+	path = sites/redoc
+	url = https://github.com/page2401/redoc.git
+	branch = main

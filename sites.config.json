@@ -3533,6 +3533,158 @@
           "file": "src/05-code-blocks.md"
         }
       }
+    },
+    {
+      "id": "scalar",
+      "family": "Scalar",
+      "versionSeries": "v1.85 (Vue 3 OpenAPI 3.1 + 内置 API Client + llms.txt)",
+      "tagline": "终结陈旧 Swagger UI 的新一代交互式 OpenAPI 标杆：三栏式高密度契约树 + 离线 HTTP 调试沙盒 + 25+ 语言请求片段 + 原生 llms.txt（对照 Redoc）",
+      "repo": "page2401/scalar",
+      "basePath": "/scalar/",
+      "submoduleDir": "sites/scalar",
+      "distDir": "sites/scalar/dist",
+      "routeStyle": "openapi-tag",
+      "primaryPackage": "@scalar/api-reference",
+      "trackedPackages": [
+        "@scalar/api-reference",
+        "js-yaml",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "openapi.yaml",
+        "scripts/build.mjs"
+      ],
+      "directoryProfile": {
+        "contentRoot": "openapi.yaml + docs/ (OpenAPI 3.1 契约单源驱动三栏导航树)",
+        "contentPrefix": "docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "openapi.yaml tags 与 x-tagGroups 数组显式编排 (#tag/<slug>)",
+        "sidebarMechanism": "由 OpenAPI tags / paths 自动生成可折叠章节与彩色 HTTP 方法徽章树",
+        "pros": [
+          "前后端单源契约即文档：同一份 openapi.yaml 同时驱动三栏文档、@scalar/api-client 在线发包调试台与 25+ 语言 SDK 调用代码生成",
+          "原生拥抱 AI Agent：构建期同源产出 /llms.txt 与结构化 /openapi.json，Agent 可绕过重型前端 UI 直接零噪点读取接口 Schema",
+          "内置 ⌘K Fuse.js 客户端模态检索：无需外接检索服务即可跨端点路径、请求参数与 Markdown 章节正文即时模糊搜索"
+        ],
+        "cons": [
+          "非通用散文教程引擎：目录模型围绕 REST Tags 与 Operations 设计，多层级长篇概念文档在工程中通常与 VitePress / Starlight / Fumadocs 组合使用",
+          "前端运行时体积较重：因内置完整 CodeMirror 6、API Client 调试器与多语言代码生成器，JS Gzip 载荷显著高于纯静态预渲染 SSG",
+          "严格内网部署需显式关闭外链：必须配置 withDefaultFonts: false、telemetry: false 与 agent: { disabled: true } 并剥离默认代理域名"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "根级 openapi.yaml 声明契约骨架，docs/*.md 拆分存放六章长文并在构建期无损注入 Tag description",
+        "dirRoutingSidebar": "x-tagGroups 分层导航 + #tag/<slug> 零刷新锚点定位，调整顺序永不破坏物理路径",
+        "frontmatter": "以强类型 OpenAPI 3.1 info / servers / tags 契约头替代松散的每页 YAML Frontmatter",
+        "callouts": "通过 OpenAPI description 内嵌增强型 GFM 引用块表达接口幂等性与废弃预警",
+        "details": "原生直通 HTML <details><summary> 折叠容器",
+        "gfmAlerts": "支持标准 Markdown 引用块直通展示",
+        "mermaid": "宿主壳层按需挂载本地 mermaid@12.3.0，自动将描述块内 language-mermaid 渲染为矢量 SVG",
+        "math": "挂载本地 KaTeX 0.19.1 + 同源 WOFF2 字体，零外链渲染接口限流与数值误差公式",
+        "buildArtifact": "Node 构建合并产出 openapi.json + llms.txt + 本地化 @scalar/api-reference ESM 分片"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "docs/index.md"
+        },
+        "01-annotations": {
+          "route": "#tag/01-annotations",
+          "file": "docs/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "#tag/02-diagrams",
+          "file": "docs/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "#tag/03-math",
+          "file": "docs/03-math.md"
+        },
+        "04-directory": {
+          "route": "#tag/04-directory",
+          "file": "docs/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "#tag/05-code-blocks",
+          "file": "docs/05-code-blocks.md"
+        }
+      }
+    },
+    {
+      "id": "redoc",
+      "family": "Redoc",
+      "versionSeries": "v3.2 (React 18 三栏式 OpenAPI 奠基标杆 · ★ 26k)",
+      "tagline": "开创现代 API 文档“左导航 + 中间递归 oneOf Schema + 右栏深色代码示例”工业标准的常青树（v3.2 ESM 虚拟滚动内核）",
+      "repo": "page2401/redoc",
+      "basePath": "/redoc/",
+      "submoduleDir": "sites/redoc",
+      "distDir": "sites/redoc/dist",
+      "routeStyle": "openapi-tag",
+      "primaryPackage": "redoc",
+      "trackedPackages": [
+        "redoc",
+        "@redocly/cli",
+        "katex",
+        "mermaid"
+      ],
+      "configFiles": [
+        "openapi.yaml",
+        "scripts/build.mjs"
+      ],
+      "directoryProfile": {
+        "contentRoot": "openapi.yaml + docs/ (x-tagGroups 行业标准二级分组模型)",
+        "contentPrefix": "docs/",
+        "excludedContentFiles": [],
+        "orderingMechanism": "openapi.yaml x-tagGroups + tags 顺序驱动 (#/<slug>)",
+        "sidebarMechanism": "Redoc v3 虚拟滚动侧栏树自动按 x-tagGroups 聚合章节与 REST 端点",
+        "pros": [
+          "复杂数据契约静态可读性天花板：面对深层嵌套 JSON Schema、oneOf / anyOf 与 discriminator 多态映射时，折叠层级清晰度历经十年企业验证",
+          "首创 x-tagGroups 与 x-codeSamples 行业事实标准：支持将概念导览章节与微服务 REST 接口同树分层，并在右栏并排对齐多语言调用代码",
+          "v3.2 虚拟滚动架构应对超大 Spec：按视口动态挂载长篇章节与上百个端点，避免巨型 DOM 树一次性阻塞主线程"
+        ],
+        "cons": [
+          "开源社区版无交互发包沙盒：在线 Try-it 调试台与多页面 Markdoc 门户均划归商业闭源产品 Redocly Realm",
+          "默认捆绑多处外部 CDN 与遥测地址：上游 standalone 包内置 Google Fonts、otel.cloud.redocly.com 与 cdn.redocly.com/icons，内网零外链部署须显式清洗并传 disableGoogleFont / disableTelemetry",
+          "v3 路由锚点由旧版 #tag/<slug> 变为 #/<slug>，升级大版本时需注意外部深链兼容"
+        ]
+      },
+      "highlights": {
+        "dirIsolation": "根级 openapi.yaml 维护 Schema 与 x-tagGroups，docs/*.md 模块化维护各章 Markdown 说明",
+        "dirRoutingSidebar": "Redoc v3 Hash 路由 (#/<slug>) + 左栏 x-tagGroups 二级分组导航",
+        "frontmatter": "受 OpenAPI 3.1 Schema 严格约束的 info / license / servers / tags 元数据模型",
+        "callouts": "开源版采用标准 Markdown 引用块（商业版 Redocly Realm 则采用 Markdoc {% admonition %}）",
+        "details": "原生直通 HTML <details><summary> 折叠块",
+        "gfmAlerts": "原始 > [!NOTE] 按标准引用块直通渲染",
+        "mermaid": "针对 Redoc v3 pre[data-language=\"mermaid\"] 节点做 React 虚拟滚动兼容的原地矢量 SVG 渲染",
+        "math": "挂载本地 KaTeX 0.19.1 自动扫描视口内公式节点，零外链渲染行内与块级 LaTeX",
+        "buildArtifact": "Node 构建合并 openapi.json 并净化 Redoc v3.2 standalone ESM 包全部外部遥测/图标链接"
+      },
+      "docs": {
+        "index": {
+          "route": "",
+          "file": "docs/index.md"
+        },
+        "01-annotations": {
+          "route": "#/01-annotations",
+          "file": "docs/01-annotations.md"
+        },
+        "02-diagrams": {
+          "route": "#/02-diagrams",
+          "file": "docs/02-diagrams.md"
+        },
+        "03-math": {
+          "route": "#/03-math",
+          "file": "docs/03-math.md"
+        },
+        "04-directory": {
+          "route": "#/04-directory",
+          "file": "docs/04-directory/index.md"
+        },
+        "05-code-blocks": {
+          "route": "#/05-code-blocks",
+          "file": "docs/05-code-blocks.md"
+        }
+      }
     }
   ]
 }

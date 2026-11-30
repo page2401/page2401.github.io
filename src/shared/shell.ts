@@ -224,7 +224,7 @@ function renderInspectorDrawerContent(
       <div>
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <h3 style="margin:0;font-size:1.15rem;">${escapeHtml(row.name)}</h3>
-          <span class="status-badge ${row.mounted ? 'mounted' : 'catalog'} mono">${row.mounted ? `★ 已挂载 ${escapeHtml(row.sitePath)}` : `📦 预留 ${escapeHtml(row.sitePath)}`}</span>
+          <span class="status-badge ${row.mounted ? 'mounted' : 'catalog'} mono">${row.mounted ? `★ 已挂载 ${escapeHtml(row.sitePath)}` : `☁️ 商业云 SaaS 图鉴 (${escapeHtml(row.id)})`}</span>
         </div>
         <div class="mono" style="font-size:0.76rem;color:var(--text-muted);margin-top:0.2rem;">
           docs/sites/${escapeHtml(row.id)}.json · ${escapeHtml(row.versionNote)}

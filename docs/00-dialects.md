@@ -153,19 +153,19 @@ GitHub 在 CommonMark 基础上制定了 GFM 规范，并在 GitHub.com 网页�
 5. **MyST 科学出版跨代演进（`sphinx` / `jupyter-book-v1` vs `jupyter-book-v2`）**：第一代基于 Python Docutils；第二代 **`jupyter-book-v2`（`mystmd`）** 用 TypeScript 重写标准化 MyST AST，原生编译出鼠标悬停公式/章节预览浮窗，但也会自动剥离文件名前导序号。
 6. **企业级多仓标准 —— AsciiDoc（`antora` · `*.adoc`）**：在超大型跨仓库手册中彻底放弃分裂的 Markdown，语言层内置五类警示块、`<1>` 代码气泡标注、`include::` 片段复用与跨仓 `xref:` 强校验引用。
 7. **新一代纯函数排版语言 —— Typst（`shiroa` · `*.typ`）**：彻底告别 LaTeX 反斜杠地狱（积分直接写作 `integral_(-infinity)^(+infinity)`、矩阵写作 `mat(...)`），所有提示框 `#callout` 皆为类型安全的 `#let` 普通函数，Rust 编译期直出双色矢量公式 SVG。
-8. **OpenAPI 接口契约与商业托管 SaaS 生态（`scalar` / `redoc` / `fern` / `mintlify` / `gitbook`）**：对于 REST API 密集型文档，开源界普遍采用通用 SSG 搭配 **`scalar`**（带内置请求调试器）或经典三栏 **`redoc`**；而 **`mintlify`** 与 **`fern`**（OpenAPI 同源编译多语言 SDK + 商业文档）则代表了闭源边缘托管 SaaS 路线。
+8. **OpenAPI 接口契约双雄与商业托管 SaaS 生态（实测 `scalar` ↔ `redoc` vs 闭源 `fern` / `mintlify` / `gitbook`）**：对于 REST API 密集型文档，本站同源挂载实测了开源新一代交互标杆 **`scalar`**（内置离线调试台 + `llms.txt`）与经典三栏奠基者 **`redoc`**（`x-tagGroups` + `oneOf` 契约树）；而 **`mintlify`**、**`fern`** 与 **`gitbook`** 则代表核心编译闭源的商业云托管 SaaS 路线。
 
 ---
 
 ## 7. 第七维：实测揭示的编译管线深水区（图表零 JS 直出、AST 抢占与 Agent 双生语料）
 
-在对全部 41 座实测子站做同源构建与浏览器遥测的过程中，我们验证了三类仅靠阅读官方文档极难察觉、却深刻影响现代文档工程选型的架构分水岭：
+在对全部 43 座实测子站做同源构建与浏览器遥测的过程中，我们验证了三类仅靠阅读官方文档极难察觉、却深刻影响现代文档工程选型的架构分水岭：
 
 1. **客户端重型渲染 vs 构建期 Rust Wasm 直出（Mermaid 与公式管线冲突）**：
-   - **图表体积悬殊**：40 座子站依赖客户端加载 `mermaid.min.js` 在浏览器端异步计算布局；唯独 **`vocs` v2** 内置 Rust Wasm 引擎 **`ondine@0.0.3`**，在构建期直接将标准 ```` ```mermaid ```` 编译为绑定 CSS 变量的内联 `<svg>`，实现 **客户端图表 JS `0 B`、首屏正文与图表同时就绪（`506 ms`）**。
+   - **图表体积悬殊**：42 座子站依赖客户端加载 `mermaid.min.js` 在浏览器端异步计算布局；唯独 **`vocs` v2** 内置 Rust Wasm 引擎 **`ondine@0.0.3`**，在构建期直接将标准 ```` ```mermaid ```` 编译为绑定 CSS 变量的内联 `<svg>`，实现 **客户端图表 JS `0 B`、首屏正文与图表同时就绪（`506 ms`）**。
    - **Unified 管线插件抢占与模板预解析碰撞**：在内置 Shiki 高亮的现代框架（**`fumadocs`**、**`rspress`**、**`vocs`**）中，`rehypeShiki` 往往抢在自定义 `rehype-katex` 之前吞并 `language-math` 节点；而在默认对 `.md` 启用模板预解析的 **`cobalt`**（Liquid）或 **`bridgetown`**（Serbea）中，正文代码示例里的 `{%` / `{{` 会触发模板报错，需借助 `templated: false`、`template_engine: none` 或像 **`middleman`** 那样通过 `.html.md.erb` 多重后缀显式分层。
 2. **Human-First UI 与 Agent-First 语料双轨同源（`llms.txt` + `.md` Twins）**：
-   - 随着大模型与编码 Agent 成为技术文档的核心读者，复杂的客户端 JSX / Tabs / 双帧 `iframe`（如 Storybook）反而增加了机器抓取噪声。以 **`vocs`** 与 **`rspress` v2**（以及云端 SaaS **`mintlify`**、**`fern`**、**`scalar`**）为代表的新一代引擎，在构建富交互 HTML 的同时原生输出标准化的 `/llms.txt`、`/llms-full.txt` 及平行 `.md` 镜像，实现了“人类交互体验”与“AI 零噪消费”的同源统一。
+   - 随着大模型与编码 Agent 成为技术文档的核心读者，复杂的客户端 JSX / Tabs / 双帧 `iframe`（如 Storybook）反而增加了机器抓取噪声。以 **`vocs`**、**`rspress` v2**、**`scalar`**（以及商业云 SaaS **`mintlify`**、**`fern`**）为代表的新一代引擎，在构建富交互 HTML 的同时原生输出标准化的 `/llms.txt`、`/llms-full.txt`、`/openapi.json` 及平行 `.md` 镜像，实现了“人类交互体验”与“AI 零噪消费”的同源统一。
 
 这正是本站坚持 **「以纯正 GFM 作为母版（`docs/*.md`），各子模块独立派生、实测审计并自描述架构边界」** 的原因：唯有亲手跑通构建与无头浏览器验证，才能看清语法糖背后的真实工程代价与长期演进方向。
 
