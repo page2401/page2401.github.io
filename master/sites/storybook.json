@@ -1,0 +1,191 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "storybook",
+  "order": 38,
+  "name": "Storybook Docs",
+  "versionNote": "v10.6 (Vite + Addon Docs MDX 3 组件车间)",
+  "mounted": true,
+  "sitePath": "sites/storybook",
+  "subsiteRepoUrl": "https://github.com/page2401/storybook",
+  "previewUrl": "https://page.2401.xyz/storybook/",
+  "websiteUrl": "https://storybook.js.org/",
+  "githubUrl": "https://github.com/storybookjs/storybook",
+  "companionGithubUrls": [],
+  "packageUrl": "https://www.npmjs.com/package/storybook",
+  "ecosystem": "react-astro",
+  "tags": [
+    "ssg",
+    "react",
+    "vite",
+    "mdx",
+    "component-workshop",
+    "design-system",
+    "storybook"
+  ],
+  "lifecycle": {
+    "startedAt": "2016-03-18",
+    "activePeriod": "2016–至今超高频迭代（★ 91.7k，全球前端 UI 组件库开发车间与设计系统交互文档的绝对事实标准，已演进至 v10 ESM 轻量化架构）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2016-03 · 海外前端组件库交互车间与设计系统 MDX 文档统治者（与 dumi 双雄对照）"
+  },
+  "libs": {
+    "runtime": "Node.js >= 20",
+    "bundler": "Vite + Storybook Manager/Preview 双端独立打包管线 (storybook build)",
+    "uiFramework": "React 19 + @storybook/theming (Manager 壳层与 iframe.html 沙盒双帧隔离)",
+    "markdownEngine": "@storybook/addon-docs (MDX v3 + CSF 3 `<Meta>` / `<Canvas>` 组件契约)",
+    "codeHighlight": "Prism / Storybook SyntaxHighlighter",
+    "searchEngine": "Manager 侧边栏基于 index.json 的组件与 Docs 标题模糊过滤",
+    "mathLib": "mdxPluginOptions 注入 remark-math + rehype-katex (本地 KaTeX 0.19)",
+    "diagramLib": "MDX 自定义 Mermaid 组件封装本地 mermaid 12.3",
+    "coreLibs": [
+      "storybook",
+      "@storybook/react-vite",
+      "@storybook/addon-docs",
+      "react",
+      "vite"
+    ],
+    "pinnedPackages": {
+      "storybook": "10.6.9",
+      "@storybook/react-vite": "10.6.9",
+      "@storybook/addon-docs": "10.6.9",
+      "react": "19.3.1",
+      "vite": "8.4.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "全球前端组件库研发车间霸主：以 Manager 外壳 + 隔离 `iframe.html` 沙盒保护组件样式纯净度，与蚂蚁 `dumi` 形成中西两大组件文档路线鲜明对照",
+    "stack": "storybook 10 + @storybook/react-vite + @storybook/addon-docs (MDX 3 + CSF)",
+    "directoryModel": ".storybook/main.ts 按 glob 扫描 `**/*.mdx` 与 `**/*.stories.tsx`，通过 `<Meta title=\"A/B/C\" />` 字符串斜杠虚拟化侧栏层级而非物理目录路由",
+    "calloutDialect": "无内置散文 Admonition 语法；以自研设计系统 `<Callout>` React 组件及 `<Canvas of={...} />` 实时交互画布承载说明",
+    "diagramAndMath": "MDX 3 严格遵循 JSX 表达式规则（裸 `{` 与 `<` 须转义），Manager + Preview 双包架构带来较高首屏 JS 载荷但换取彻底的 CSS 沙盒隔离"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "storybookjs/storybook",
+    "url": "https://github.com/storybookjs/storybook",
+    "role": "",
+    "description": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "next",
+    "isArchived": false,
+    "createdAt": "2016-03-18T04:23:44Z",
+    "createdYear": 2016,
+    "pushedAt": "2026-11-30T10:55:32Z",
+    "updatedAt": "2026-11-30T10:05:53Z",
+    "stars": 91785,
+    "forks": 10595,
+    "openIssues": 1574,
+    "totalCommits": 92332,
+    "peakYear": 2026,
+    "peakCommits": 14916,
+    "latestRelease": {
+      "tagName": "v10.6.9",
+      "publishedAt": "2026-11-25T07:43:30Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v11.0.0-rc.2",
+        "publishedAt": "2026-11-30T08:49:19Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v11.0.0-rc.1",
+        "publishedAt": "2026-11-26T16:36:44Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v10.6.9",
+        "publishedAt": "2026-11-25T07:43:30Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v11.0.0-rc.0",
+        "publishedAt": "2026-11-24T13:39:25Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v11.0.0-beta.5",
+        "publishedAt": "2026-11-23T21:29:12Z",
+        "isPrerelease": true
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 11,
+      "2016": 2401,
+      "2017": 5196,
+      "2018": 7661,
+      "2019": 8908,
+      "2020": 7847,
+      "2021": 6338,
+      "2022": 8936,
+      "2023": 10144,
+      "2024": 9271,
+      "2025": 10703,
+      "2026": 14916
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T13:40:11.023Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 10974,
+    "totalFiles": 177,
+    "totalBytes": 14690534,
+    "htmlFiles": 2,
+    "htmlBytes": 27731,
+    "jsFiles": 101,
+    "jsBytes": 13150704,
+    "jsGzipBytes": 3491179,
+    "cssFiles": 1,
+    "cssBytes": 30691,
+    "cssGzipBytes": 8256,
+    "otherBytes": 1481408,
+    "entryHtmlBytes": 5323,
+    "proseScriptCount": 3,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Storybook CSF 树索引 (index.json)",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Storybook CSF 侧栏树索引 (index.json)",
+      "indexBytes": 5028,
+      "indexFiles": 1,
+      "cjkStrategy": "仅索引 <Meta title> 组件/文档标题树（不含正文与代码块全文）",
+      "cjkPhraseRecall": "partial",
+      "mixedQueryRecall": "partial",
+      "codeSymbolRecall": "none",
+      "note": "与 dumi 全文段落索引不同，Storybook 搜索框仅过滤 index.json 中的组件与章节标题树，搜正文内代码符号（如 resolveRoute）无法命中"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 1096,
+      "proseReadyMs": 2127,
+      "warmNavMs": 153,
+      "diagramReadyMs": 2127,
+      "proseTransferBytes": 2200724,
+      "proseRequests": 22
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 1.19,
+      "estimatedHtmlTokens": 6933,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": true,
+      "agentTier": "csr-shell",
+      "note": "CSR 空壳架构：文档正文编译进 JS chunk（meta/stories），纯 HTTP 抓取 HTML 无法提取正文，需 Headless 浏览器渲染"
+    }
+  }
+}

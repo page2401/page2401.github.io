@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>antora 站点与生命周期档案 (Antora AsciiDoc) — 本站母版 (Pure GFM)</title>
+    <link rel="stylesheet" href="../vendor/katex.min.css" />
+    <style>
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-nav: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --code-bg: #f6f8fa;
+        --link: #0969da;
+      }
+      html.dark, [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg-nav: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --link: #58a6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topbar-title { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .gfm-badge {
+        font-size: 11px;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(9, 105, 218, 0.12);
+        color: var(--link);
+        font-weight: 600;
+      }
+      .topbar-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .topbar-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+      .topbar-nav a:hover, .topbar-nav a.active { color: var(--link); }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3rem;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1, h2, h3 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 1.75rem; margin-top: 0.2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.3rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 85%;
+        background: var(--code-bg);
+        padding: 0.18em 0.38em;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; white-space: normal; }
+      th { background: var(--bg-nav); white-space: nowrap; }
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.2rem 1rem;
+        color: var(--muted);
+        border-left: 4px solid var(--border);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.95rem;
+        margin: 1rem 0;
+        background: var(--bg-nav);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .gfm-alert {
+        margin: 1rem 0;
+        padding: 0.65rem 1rem;
+        border-left: 4px solid #0969da;
+        background: var(--bg-nav);
+        border-radius: 0 6px 6px 0;
+      }
+      .gfm-alert-title { font-weight: 700; font-size: 13.5px; margin-bottom: 0.25rem; }
+      .gfm-alert-note { border-left-color: #0969da; }
+      .gfm-alert-note .gfm-alert-title { color: #0969da; }
+      .gfm-alert-tip { border-left-color: #1a7f37; }
+      .gfm-alert-tip .gfm-alert-title { color: #1a7f37; }
+      .gfm-alert-important { border-left-color: #8250df; }
+      .gfm-alert-important .gfm-alert-title { color: #8250df; }
+      .gfm-alert-warning { border-left-color: #9a6700; }
+      .gfm-alert-warning .gfm-alert-title { color: #9a6700; }
+      .gfm-alert-caution { border-left-color: #d1242f; }
+      .gfm-alert-caution .gfm-alert-title { color: #d1242f; }
+      .gfm-alert p:last-child { margin-bottom: 0; }
+      .gfm-math-block { overflow-x: auto; padding: 0.5rem 0; text-align: center; }
+      .gfm-mermaid {
+        margin: 1.25rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-nav);
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>★ 本站母版 (docs/sites/antora.md)</span>
+        <span class="gfm-badge">Pure GFM 参考基准</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/master/">母版首页</a>
+        <a href="/master/00-dialects">方言谱系</a>
+        <a href="/master/sites/">站点档案与活跃度 (docs/sites/)</a>
+        <a href="/master/benchmark-spec">接入规范</a>
+        <a href="/master/01-annotations">01. 标注</a>
+        <a href="/master/02-diagrams">02. 流程图</a>
+        <a href="/master/03-math">03. 公式</a>
+        <a href="/master/04-directory/">04. 目录结构</a>
+        <a href="/master/05-code-blocks">05. 代码块</a>
+        <a href="https://github.com/page2401/page2401.github.io/blob/main/docs/sites/antora.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+      </nav>
+    </header>
+    <main><h1><code>antora</code> 站点档案（Antora · AsciiDoc 企业多仓实测站）</h1>
+<ul>
+<li><strong>子模块路径</strong>：<code>sites/antora</code>（与本档案 <code>docs/sites/antora.md</code> 及 <code>antora.json</code> 严格 1:1 对应）</li>
+<li><strong>官方网站</strong>：<a href="https://antora.org/">https://antora.org/</a> · <strong>引擎仓库</strong>：<a href="https://github.com/asciidoctor/asciidoctor.js">https://github.com/asciidoctor/asciidoctor.js</a></li>
+<li><strong>底层技术栈</strong>：<code>@antora/site-generator</code> + <code>Asciidoctor.js</code> + Handlebars 静态模板 + <code>@antora/lunr-extension</code></li>
+</ul>
+<h2>1. 生命周期定位（开始 / 活跃 / 废弃时间）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">时间节点与演进状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>开始时间</strong></td>
+<td align="left">Asciidoctor 始于 <code>2013-02</code>；Antora 1.0 发布于 <code>2018-04</code></td>
+</tr>
+<tr>
+<td align="left"><strong>活跃时间</strong></td>
+<td align="left">2018 至今（Fedora、Spring、Couchbase、Apache Camel 等超大型多仓软件文档基石）</td>
+</tr>
+<tr>
+<td align="left"><strong>废弃 / 演进状态</strong></td>
+<td align="left">无（稳定演进，核心源码托管于 GitLab <code>antora/antora</code>）</td>
+</tr>
+</tbody></table></div>
+<h2>2. 独立 JSON 元数据与 GitHub 历年提交活跃度</h2>
+<!-- GITHUB_API_TABLE_START -->
+<blockquote><p>独立结构化元数据文件：<a href="./antora.json"><code>docs/sites/antora.json</code></a>（含完整元数据、Tag、依赖 Lib 与 <code>github</code> API 节点，采样日期：<code>2026-11-30</code>）</p>
+</blockquote><h3>站点元数据与底层依赖库（Libs）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">元数据属性</th>
+<th align="left">内容详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>官方网站 (Website)</strong></td>
+<td align="left"><a href="https://antora.org/">https://antora.org/</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub 源码仓库</strong></td>
+<td align="left"><a href="https://github.com/asciidoctor/asciidoctor.js">asciidoctor/asciidoctor.js</a>（协同仓库：<a href="https://github.com/asciidoctor/asciidoctor">asciidoctor/asciidoctor</a>）</td>
+</tr>
+<tr>
+<td align="left"><strong>包管理仓库 (Registry)</strong></td>
+<td align="left"><a href="https://www.npmjs.com/package/@antora/site-generator">https://www.npmjs.com/package/@antora/site-generator</a></td>
+</tr>
+<tr>
+<td align="left"><strong>分类标签 (Tags)</strong></td>
+<td align="left"><code>#ssg</code> · <code>#asciidoc</code> · <code>#enterprise-docs</code> · <code>#multi-repo</code> · <code>#nodejs</code> · <code>#xref</code> · <code>#strict-grammar</code></td>
+</tr>
+<tr>
+<td align="left"><strong>运行时与打包器</strong></td>
+<td align="left">Node.js &gt;= 18 (核心仓托管于 GitLab antora/antora) · @antora/site-generator + Handlebars UI Bundle</td>
+</tr>
+<tr>
+<td align="left"><strong>UI 与 Markdown 引擎</strong></td>
+<td align="left">Handlebars 静态模板（零前端框架运行时锁定） · <code>Asciidoctor.js (纯正 AsciiDoc *.adoc 语法规范，非 Markdown)</code></td>
+</tr>
+<tr>
+<td align="left"><strong>高亮与全文检索</strong></td>
+<td align="left">Highlight.js + AsciiDoc &lt;1&gt; 代码行号气泡标注 · @antora/lunr-extension (内置多语言 Lunr 离线索引)</td>
+</tr>
+<tr>
+<td align="left"><strong>数学公式与流程图库</strong></td>
+<td align="left">AsciiDoc :stem: latexmath + KaTeX / MathJax ； AsciiDoc [mermaid] 文本块 + Mermaid</td>
+</tr>
+<tr>
+<td align="left"><strong>核心依赖库 (Core Libs)</strong></td>
+<td align="left"><code>@antora/cli</code>、<code>@antora/site-generator</code>、<code>asciidoctor</code>、<code>@antora/lunr-extension</code>、<code>highlight.js</code></td>
+</tr>
+<tr>
+<td align="left"><strong>本子站实测锁定版本</strong></td>
+<td align="left"><code>@antora/site-generator@3.2.3</code> · <code>@antora/cli@3.2.3</code> · <code>asciidoctor@2.2.8</code> · <code>@antora/lunr-extension@1.0.0-alpha.13</code> · <code>@node-rs/jieba@2.0.4</code> · <code>highlight.js@11.12.0</code> · <code>katex@0.19.1</code> · <code>mermaid@12.3.0</code></td>
+</tr>
+</tbody></table></div>
+<h3>⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（<code>benchmark</code> 节点）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="right">冷构建耗时</th>
+<th align="right">首屏正文就绪 (FCP)</th>
+<th align="right">站内切页 / 图表渲染</th>
+<th align="right">单页传输 (Gzip)</th>
+<th align="right">整站总体积</th>
+<th align="right">JS 原始 / Gzip</th>
+<th align="right">正文 <code>&lt;script&gt;</code></th>
+<th align="left">离线搜索 / AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><strong>8.24 s (8,244 ms)</strong></td>
+<td align="right"><strong>951 ms</strong> (528 ms)</td>
+<td align="right">336 ms / 1842 ms</td>
+<td align="right">1818.0 KB (23 请求)</td>
+<td align="right">7493.9 KB (106 文件)</td>
+<td align="right">5967.4 KB / <strong>1709.1 KB</strong></td>
+<td align="right"><code>11</code> 个</td>
+<td align="left">Antora Lunr 静态索引 · HTML 6.73×</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 仓库 API 指标快照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">官方仓库</th>
+<th align="left">创建日期</th>
+<th align="left">最近推送</th>
+<th align="right">Stars</th>
+<th align="right">默认分支总提交</th>
+<th align="left">峰值年份 (提交数)</th>
+<th align="left">最新 Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/asciidoctor/asciidoctor.js"><code>asciidoctor/asciidoctor.js</code></a></td>
+<td align="left"><code>2013-05-19</code></td>
+<td align="left"><code>2026-11-17</code></td>
+<td align="right">★ 807</td>
+<td align="right">1,833</td>
+<td align="left"><code>2026</code> (342)</td>
+<td align="left"><code>v4.3.0</code> (2026-11-17)</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/asciidoctor/asciidoctor"><code>asciidoctor/asciidoctor</code></a></td>
+<td align="left"><code>2012-06-01</code></td>
+<td align="left"><code>2026-11-28</code></td>
+<td align="right">★ 5,228</td>
+<td align="right">5,918</td>
+<td align="left"><code>2013</code> (1,065)</td>
+<td align="left"><code>v2.0.26</code> (2025-10-24)</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 双仓库协同历年提交活跃度表（<code>2012–2026</code>）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">年份</th>
+<th align="right"><code>asciidoctor/asciidoctor.js</code></th>
+<th align="right"><code>asciidoctor/asciidoctor</code></th>
+<th align="right">合计提交</th>
+<th align="left">合计活跃趋势条</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>2012</code></td>
+<td align="right">—</td>
+<td align="right">343</td>
+<td align="right"><strong>343</strong></td>
+<td align="left"><code>█████░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2013</code></td>
+<td align="right">37</td>
+<td align="right">1,065</td>
+<td align="right"><strong>1,102</strong></td>
+<td align="left"><code>████████████████</code></td>
+</tr>
+<tr>
+<td align="left"><code>2014</code></td>
+<td align="right">111</td>
+<td align="right">618</td>
+<td align="right"><strong>729</strong></td>
+<td align="left"><code>███████████░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2015</code></td>
+<td align="right">64</td>
+<td align="right">237</td>
+<td align="right"><strong>301</strong></td>
+<td align="left"><code>████░░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2016</code></td>
+<td align="right">175</td>
+<td align="right">237</td>
+<td align="right"><strong>412</strong></td>
+<td align="left"><code>██████░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2017</code></td>
+<td align="right">148</td>
+<td align="right">721</td>
+<td align="right"><strong>869</strong></td>
+<td align="left"><code>█████████████░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2018</code></td>
+<td align="right">179</td>
+<td align="right">565</td>
+<td align="right"><strong>744</strong></td>
+<td align="left"><code>███████████░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2019</code></td>
+<td align="right">122</td>
+<td align="right">671</td>
+<td align="right"><strong>793</strong></td>
+<td align="left"><code>████████████░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2020</code></td>
+<td align="right">338</td>
+<td align="right">224</td>
+<td align="right"><strong>562</strong></td>
+<td align="left"><code>████████░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2021</code></td>
+<td align="right">208</td>
+<td align="right">610</td>
+<td align="right"><strong>818</strong></td>
+<td align="left"><code>████████████░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2022</code></td>
+<td align="right">55</td>
+<td align="right">176</td>
+<td align="right"><strong>231</strong></td>
+<td align="left"><code>███░░░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2023</code></td>
+<td align="right">37</td>
+<td align="right">139</td>
+<td align="right"><strong>176</strong></td>
+<td align="left"><code>███░░░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2024</code></td>
+<td align="right">12</td>
+<td align="right">76</td>
+<td align="right"><strong>88</strong></td>
+<td align="left"><code>█░░░░░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2025</code></td>
+<td align="right">5</td>
+<td align="right">105</td>
+<td align="right"><strong>110</strong></td>
+<td align="left"><code>██░░░░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2026</code></td>
+<td align="right">342</td>
+<td align="right">131</td>
+<td align="right"><strong>473</strong></td>
+<td align="left"><code>███████░░░░░░░░░</code></td>
+</tr>
+</tbody></table></div>
+<!-- GITHUB_API_TABLE_END --><h2>3. 核心差异化特色与选型边界</h2>
+<ol>
+<li><strong>彻底终结 Markdown 方言碎片化</strong>：AsciiDoc 在语言规范层原生内置五类警示块（<code>[NOTE]</code> / <code>[TIP]</code> / <code>[IMPORTANT]</code> / <code>[WARNING]</code> / <code>[CAUTION]</code>）、<code>[%collapsible]</code> 折叠块、<code>&lt;1&gt;</code> 代码行号气泡标注、跨行合并表格与 <code>include::</code> 文件片段复用，零三方补丁冲突。</li>
+<li><strong>严格的四层多仓库工程拓扑</strong>：强制采用 <code>antora-playbook.yml</code> + <code>antora.yml</code> + <code>modules/ROOT/pages/*.adoc</code> + <code>nav.adoc</code> 架构，搭配 <code>xref:04-directory/nested/01-order-and-url.adoc[]</code> 强语义交叉引用，专为跨十余个 Git 仓库、多版本并行的企业文档而生。</li>
+<li><strong>实测工程细节（<code>@node-rs/jieba</code> 构建期预分词与 UI Bundle 零外链改造）</strong>：① 启用 <code>@antora/lunr-extension</code> 并配置 <code>languages: [en, zh]</code> + <code>@node-rs/jieba</code> 后，中文词条会在构建期直接预切分为离散词元（如 <code>[&quot;数学公式&quot;</code>）写入 <code>search-index.js</code>，无需向浏览器下发沉重的中文分词词典即可实现精准 CJK 离线召回；② 官方默认 <code>ui-bundle.zip</code> 内含 Google Fonts（<code>Roboto</code>）外链引用，遵循 <code>strictZeroCdn</code> 部署时需通过 <code>supplemental-ui</code> 覆写 <code>head-styles.hbs</code> 与本地 KaTeX / Mermaid 静态资源；③ 既有 <code>.md</code> 迁入须完整重写为 <code>.adoc</code> 语法。</li>
+</ol>
+</main>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      function decodeB64(b64) {
+        const bin = atob(b64)
+        return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+      }
+      async function renderMermaid() {
+        const boxes = document.querySelectorAll('.gfm-mermaid[data-b64]')
+        if (!boxes.length || !window.mermaid) return
+        const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'
+        window.mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' })
+        let i = 0
+        for (const box of boxes) {
+          const src = decodeB64(box.getAttribute('data-b64'))
+          const { svg } = await window.mermaid.render('master-mmd-' + Date.now() + '-' + i++, src)
+          box.innerHTML = svg
+        }
+      }
+      renderMermaid()
+      new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class']
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "jupyter-book-v1",
+  "order": 30,
+  "name": "Jupyter Book",
+  "versionNote": "v1 Legacy (1.0.4.post1 · Sphinx)",
+  "mounted": true,
+  "sitePath": "sites/jupyter-book-v1",
+  "subsiteRepoUrl": "https://github.com/page2401/jupyter-book-v1",
+  "previewUrl": "https://page.2401.xyz/jupyter-book-v1/",
+  "websiteUrl": "https://jupyterbook.org/v1/",
+  "githubUrl": "https://github.com/jupyter-book/jupyter-book",
+  "companionGithubUrls": [
+    "https://github.com/executablebooks/MyST-NB",
+    "https://github.com/executablebooks/sphinx-book-theme"
+  ],
+  "packageUrl": "https://pypi.org/project/jupyter-book/1.0.4.post1/",
+  "ecosystem": "python-classic",
+  "tags": [
+    "ssg",
+    "python",
+    "jupyter",
+    "sphinx",
+    "myst-markdown",
+    "scientific-publishing",
+    "toc-yml",
+    "legacy-v1",
+    "superseded"
+  ],
+  "lifecycle": {
+    "startedAt": "2018-06-14",
+    "activePeriod": "2019–2024（Python 科研教材、高校课程讲义与可执行电子书主力一代）",
+    "deprecatedAt": "2025–2026（随 Jupyter Book 2.0 全面重写为 Node.js mystmd 引擎，v1 Sphinx 分支转入冻结维护）",
+    "isEol": true,
+    "summary": "始于 2018-06 · 基于 Sphinx + MyST-NB 的初代科研电子书标杆（已被 v2 mystmd 取代）"
+  },
+  "libs": {
+    "runtime": "Python >= 3.9",
+    "bundler": "Sphinx 7 Builder + MyST-NB + PyData Sphinx Theme",
+    "uiFramework": "Bootstrap 5 + Jinja2 (sphinx-book-theme 三栏学术布局)",
+    "markdownEngine": "Docutils + MyST-Parser + MyST-NB",
+    "codeHighlight": "Pygments",
+    "searchEngine": "Sphinx 内置静态中文分词索引 (searchindex.js)",
+    "mathLib": "sphinx.ext.mathjax (MathJax 3 矢量 SVG + 公式自动编号与 {eq} 交叉引用)",
+    "diagramLib": "sphinxcontrib-mermaid (桥接本地 Mermaid 12.3)",
+    "coreLibs": [
+      "jupyter-book",
+      "sphinx",
+      "myst-nb",
+      "myst-parser",
+      "sphinx-book-theme",
+      "sphinx-design",
+      "pygments"
+    ],
+    "pinnedPackages": {
+      "jupyter-book": "1.0.4.post1",
+      "sphinx": "7.4.7",
+      "myst-nb": "1.4.0",
+      "myst-parser": "3.0.1",
+      "sphinx-book-theme": "1.3.0",
+      "sphinx-design": "0.8.0",
+      "sphinxcontrib-mermaid": "2.1.1",
+      "pygments": "2.21.0",
+      "jieba": "0.42.1"
+    }
+  },
+  "matrix": {
+    "tagline": "封装 Sphinx 复杂配置的第一代 Jupyter 科研电子书生成器，以 _config.yml + _toc.yml 降低了 Python 学术出版门槛，但受限于 Sphinx 单线程构建瓶颈",
+    "stack": "Python + jupyter-book 1.0.4 + Sphinx 7 + MyST-NB + sphinx-book-theme",
+    "directoryModel": "_config.yml 全局配置 + 集中式 _toc.yml (format: jb-book) 统一编排 root 与 chapters/sections 层级，免写分布式 {toctree}",
+    "calloutDialect": "MyST 指令体系：```{note} / :::{admonition} + :class: tip / ::::{dropdown}",
+    "diagramAndMath": "继承 Sphinx 强大的 $$...$$ (label) 公式编号与 {eq} 引用 + sphinxcontrib-mermaid 图表指令"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "jupyter-book/jupyter-book",
+    "url": "https://github.com/jupyter-book/jupyter-book",
+    "role": "Jupyter Book 官方主仓库",
+    "description": "Create beautiful, publication-quality books and documents from computational content.",
+    "primaryLanguage": "TypeScript",
+    "license": "BSD-3-Clause",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2018-06-14T01:55:51Z",
+    "createdYear": 2018,
+    "pushedAt": "2026-11-25T15:18:20Z",
+    "updatedAt": "2026-11-25T15:32:34Z",
+    "stars": 4296,
+    "forks": 736,
+    "openIssues": 656,
+    "totalCommits": 217,
+    "peakYear": 2025,
+    "peakCommits": 95,
+    "latestRelease": {
+      "tagName": "v2.2.0",
+      "publishedAt": "2026-11-25T15:18:48Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v2.2.0",
+        "publishedAt": "2026-11-25T15:18:48Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.1.7",
+        "publishedAt": "2026-09-23T12:55:40Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.1.6",
+        "publishedAt": "2026-07-05T16:15:01Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.1.5",
+        "publishedAt": "2026-05-02T00:06:55Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.1.4",
+        "publishedAt": "2026-04-01T17:50:58Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 70,
+      "2025": 95,
+      "2026": 52
+    },
+    "companionRepos": [
+      {
+        "repo": "executablebooks/MyST-NB",
+        "url": "https://github.com/executablebooks/MyST-NB",
+        "role": "Jupyter Book v1 Notebook 执行引擎 (MyST-NB)",
+        "description": "Parse and execute ipynb files in Sphinx",
+        "primaryLanguage": "Jupyter Notebook",
+        "license": "BSD-3-Clause",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2020-02-18T04:01:18Z",
+        "createdYear": 2020,
+        "pushedAt": "2026-11-02T16:49:03Z",
+        "updatedAt": "2026-11-17T21:13:59Z",
+        "stars": 242,
+        "forks": 96,
+        "openIssues": 140,
+        "totalCommits": 455,
+        "peakYear": 2020,
+        "peakCommits": 225,
+        "latestRelease": {
+          "tagName": "v1.4.0",
+          "publishedAt": "2026-03-02T21:25:53Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "v1.4.0",
+            "publishedAt": "2026-03-02T21:25:53Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.3.0",
+            "publishedAt": "2025-07-13T22:50:51Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.2.0",
+            "publishedAt": "2025-02-20T15:16:23Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.1.2",
+            "publishedAt": "2024-09-24T13:24:28Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.1.1",
+            "publishedAt": "2024-06-27T15:14:49Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 0,
+          "2020": 225,
+          "2021": 31,
+          "2022": 51,
+          "2023": 63,
+          "2024": 32,
+          "2025": 35,
+          "2026": 18
+        }
+      },
+      {
+        "repo": "executablebooks/sphinx-book-theme",
+        "url": "https://github.com/executablebooks/sphinx-book-theme",
+        "role": "Jupyter Book v1 官方学术主题 (sphinx-book-theme)",
+        "description": "A clean book theme for scientific explanations and documentation with Sphinx",
+        "primaryLanguage": "Jupyter Notebook",
+        "license": "BSD-3-Clause",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2020-03-02T23:20:45Z",
+        "createdYear": 2020,
+        "pushedAt": "2026-11-02T16:51:11Z",
+        "updatedAt": "2026-11-29T17:21:10Z",
+        "stars": 495,
+        "forks": 217,
+        "openIssues": 101,
+        "totalCommits": 896,
+        "peakYear": 2020,
+        "peakCommits": 447,
+        "latestRelease": {
+          "tagName": "v1.4.0",
+          "publishedAt": "2026-07-19T21:16:19Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "v1.4.0",
+            "publishedAt": "2026-07-19T21:16:19Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.3.0",
+            "publishedAt": "2026-07-19T20:57:53Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.2.0",
+            "publishedAt": "2026-03-09T23:13:01Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.1.4",
+            "publishedAt": "2025-02-20T16:24:49Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.1.3",
+            "publishedAt": "2024-06-12T13:59:49Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 0,
+          "2020": 447,
+          "2021": 83,
+          "2022": 116,
+          "2023": 85,
+          "2024": 73,
+          "2025": 10,
+          "2026": 82
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "jupyter-book build .",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 5235,
+    "totalFiles": 159,
+    "totalBytes": 14964907,
+    "htmlFiles": 12,
+    "htmlBytes": 303973,
+    "jsFiles": 19,
+    "jsBytes": 9508247,
+    "jsGzipBytes": 2911165,
+    "cssFiles": 10,
+    "cssBytes": 545712,
+    "cssGzipBytes": 89828,
+    "otherBytes": 4606975,
+    "entryHtmlBytes": 31466,
+    "proseScriptCount": 25,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Sphinx 静态分词索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Sphinx 内置中文检索索引",
+      "indexBytes": 28840,
+      "indexFiles": 1,
+      "cjkStrategy": "Sphinx zh_CN 内置结巴/字元切词器",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "配置 html_search_language = \"zh_CN\" 后构建期直接产出中文切词倒排表，零外部服务实现高精度学术全文检索"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 448,
+      "proseReadyMs": 687,
+      "warmNavMs": 354,
+      "diagramReadyMs": 2298,
+      "proseTransferBytes": 868195,
+      "proseRequests": 27
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 13.05,
+      "estimatedHtmlTokens": 75993,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（13.05× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
+    }
+  }
+}

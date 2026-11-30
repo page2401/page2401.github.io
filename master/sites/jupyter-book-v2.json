@@ -1,0 +1,415 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "jupyter-book-v2",
+  "order": 31,
+  "name": "Jupyter Book",
+  "versionNote": "v2 (2.2.0 · mystmd Engine)",
+  "mounted": true,
+  "sitePath": "sites/jupyter-book-v2",
+  "subsiteRepoUrl": "https://github.com/page2401/jupyter-book-v2",
+  "previewUrl": "https://page.2401.xyz/jupyter-book-v2/",
+  "websiteUrl": "https://jupyterbook.org/",
+  "githubUrl": "https://github.com/jupyter-book/mystmd",
+  "companionGithubUrls": [
+    "https://github.com/jupyter-book/jupyter-book"
+  ],
+  "packageUrl": "https://www.npmjs.com/package/jupyter-book",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "jupyter",
+    "myst-markdown",
+    "scientific-publishing",
+    "react",
+    "cross-reference",
+    "myst-yml",
+    "latex-pdf"
+  ],
+  "lifecycle": {
+    "startedAt": "2020-07-21",
+    "activePeriod": "2024 mystmd 成熟并在 2025–2026 正式接棒成为 Jupyter Book 2.x 新一代核心引擎",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "mystmd 始于 2020-07 · 彻底脱离 Python Sphinx 的新一代 MyST AST 科研出版引擎"
+  },
+  "libs": {
+    "runtime": "Node.js >= 18 (亦提供 pip 壳层封装自动调用 Node CLI)",
+    "bundler": "mystmd CLI + @myst-theme/book (React Router / Remix 静态导出)",
+    "uiFramework": "React 18 + Tailwind CSS + Radix UI (@myst-theme)",
+    "markdownEngine": "myst-parser (TypeScript Unified / MyST Spec AST，非 Python Docutils)",
+    "codeHighlight": "Shiki",
+    "searchEngine": "MyST 内置静态全文检索索引 (myst-search.json + MiniSearch/Fuse)",
+    "mathLib": "KaTeX (构建期 AST 校验 + 悬停公式交叉引用卡片)",
+    "diagramLib": "原生内置 Mermaid 代码块与指令渲染",
+    "coreLibs": [
+      "jupyter-book",
+      "mystmd",
+      "@myst-theme/book",
+      "react",
+      "katex",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "jupyter-book": "2.2.0",
+      "mystmd": "1.14.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "抛弃十年 Sphinx 历史包袱的断代重构之作：基于 TypeScript 统一 MyST AST 与 React 现代学术主题，原生内置维基百科式交叉引用悬停预览卡片",
+    "stack": "jupyter-book 2.2 + mystmd 1.14 + @myst-theme/book (React + Tailwind) + KaTeX + Mermaid",
+    "directoryModel": "单一 myst.yml (version: 1) 合一取代 v1 的 _config.yml 与 _toc.yml，通过 project.toc 精确控制章节层级与 URL slug",
+    "calloutDialect": "标准 MyST Spec 容器：:::{note} / :::{tip} 自定义标题 / :::{dropdown}，并原生兼容 GitHub > [!NOTE] 警报",
+    "diagramAndMath": "一等公民 ```mermaid 与 $$...$$ :label: 公式编号，鼠标悬停引用链接即弹出实时公式/图表预览浮窗"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "jupyter-book/mystmd",
+    "url": "https://github.com/jupyter-book/mystmd",
+    "role": "Jupyter Book v2 底层核心编译器仓库 (mystmd)",
+    "description": "Command line tools for working with MyST Markdown.",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2020-07-21T22:02:07Z",
+    "createdYear": 2020,
+    "pushedAt": "2026-11-28T19:44:16Z",
+    "updatedAt": "2026-11-24T23:23:09Z",
+    "stars": 538,
+    "forks": 193,
+    "openIssues": 812,
+    "totalCommits": 4053,
+    "peakYear": 2022,
+    "peakCommits": 2115,
+    "latestRelease": {
+      "tagName": "mystmd@1.14.0",
+      "publishedAt": "2026-11-24T19:15:55Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "mystmd@1.14.0",
+        "publishedAt": "2026-11-24T19:15:55Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "mystmd@1.13.0",
+        "publishedAt": "2026-11-12T11:42:26Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "mystmd@1.12.0",
+        "publishedAt": "2026-11-03T00:43:35Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "mystmd@1.11.0",
+        "publishedAt": "2026-09-21T16:33:13Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "mystmd@1.10.1",
+        "publishedAt": "2026-06-05T17:07:32Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 40,
+      "2021": 143,
+      "2022": 2115,
+      "2023": 774,
+      "2024": 441,
+      "2025": 333,
+      "2026": 207
+    },
+    "companionRepos": [
+      {
+        "repo": "jupyter-book/jupyter-book",
+        "url": "https://github.com/jupyter-book/jupyter-book",
+        "role": "Jupyter Book 2.x 发行版入口仓库",
+        "description": "Create beautiful, publication-quality books and documents from computational content.",
+        "primaryLanguage": "TypeScript",
+        "license": "BSD-3-Clause",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2018-06-14T01:55:51Z",
+        "createdYear": 2018,
+        "pushedAt": "2026-11-25T15:18:20Z",
+        "updatedAt": "2026-11-25T15:32:34Z",
+        "stars": 4296,
+        "forks": 736,
+        "openIssues": 656,
+        "totalCommits": 217,
+        "peakYear": 2025,
+        "peakCommits": 95,
+        "latestRelease": {
+          "tagName": "v2.2.0",
+          "publishedAt": "2026-11-25T15:18:48Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "v2.2.0",
+            "publishedAt": "2026-11-25T15:18:48Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.1.7",
+            "publishedAt": "2026-09-23T12:55:40Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.1.6",
+            "publishedAt": "2026-07-05T16:15:01Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.1.5",
+            "publishedAt": "2026-05-02T00:06:55Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.1.4",
+            "publishedAt": "2026-04-01T17:50:58Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 0,
+          "2020": 0,
+          "2021": 0,
+          "2022": 0,
+          "2023": 0,
+          "2024": 70,
+          "2025": 95,
+          "2026": 52
+        },
+        "companionRepos": [
+          {
+            "repo": "executablebooks/MyST-NB",
+            "url": "https://github.com/executablebooks/MyST-NB",
+            "role": "Jupyter Book v1 Notebook 执行引擎 (MyST-NB)",
+            "description": "Parse and execute ipynb files in Sphinx",
+            "primaryLanguage": "Jupyter Notebook",
+            "license": "BSD-3-Clause",
+            "defaultBranch": "main",
+            "isArchived": false,
+            "createdAt": "2020-02-18T04:01:18Z",
+            "createdYear": 2020,
+            "pushedAt": "2026-11-02T16:49:03Z",
+            "updatedAt": "2026-11-17T21:13:59Z",
+            "stars": 242,
+            "forks": 96,
+            "openIssues": 140,
+            "totalCommits": 455,
+            "peakYear": 2020,
+            "peakCommits": 225,
+            "latestRelease": {
+              "tagName": "v1.4.0",
+              "publishedAt": "2026-03-02T21:25:53Z",
+              "isPrerelease": false
+            },
+            "recentReleases": [
+              {
+                "tagName": "v1.4.0",
+                "publishedAt": "2026-03-02T21:25:53Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.3.0",
+                "publishedAt": "2025-07-13T22:50:51Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.2.0",
+                "publishedAt": "2025-02-20T15:16:23Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.1.2",
+                "publishedAt": "2024-09-24T13:24:28Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.1.1",
+                "publishedAt": "2024-06-27T15:14:49Z",
+                "isPrerelease": false
+              }
+            ],
+            "yearlyCommits": {
+              "2008": 0,
+              "2009": 0,
+              "2010": 0,
+              "2011": 0,
+              "2012": 0,
+              "2013": 0,
+              "2014": 0,
+              "2015": 0,
+              "2016": 0,
+              "2017": 0,
+              "2018": 0,
+              "2019": 0,
+              "2020": 225,
+              "2021": 31,
+              "2022": 51,
+              "2023": 63,
+              "2024": 32,
+              "2025": 35,
+              "2026": 18
+            }
+          },
+          {
+            "repo": "executablebooks/sphinx-book-theme",
+            "url": "https://github.com/executablebooks/sphinx-book-theme",
+            "role": "Jupyter Book v1 官方学术主题 (sphinx-book-theme)",
+            "description": "A clean book theme for scientific explanations and documentation with Sphinx",
+            "primaryLanguage": "Jupyter Notebook",
+            "license": "BSD-3-Clause",
+            "defaultBranch": "main",
+            "isArchived": false,
+            "createdAt": "2020-03-02T23:20:45Z",
+            "createdYear": 2020,
+            "pushedAt": "2026-11-02T16:51:11Z",
+            "updatedAt": "2026-11-29T17:21:10Z",
+            "stars": 495,
+            "forks": 217,
+            "openIssues": 101,
+            "totalCommits": 896,
+            "peakYear": 2020,
+            "peakCommits": 447,
+            "latestRelease": {
+              "tagName": "v1.4.0",
+              "publishedAt": "2026-07-19T21:16:19Z",
+              "isPrerelease": false
+            },
+            "recentReleases": [
+              {
+                "tagName": "v1.4.0",
+                "publishedAt": "2026-07-19T21:16:19Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.3.0",
+                "publishedAt": "2026-07-19T20:57:53Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.2.0",
+                "publishedAt": "2026-03-09T23:13:01Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.1.4",
+                "publishedAt": "2025-02-20T16:24:49Z",
+                "isPrerelease": false
+              },
+              {
+                "tagName": "v1.1.3",
+                "publishedAt": "2024-06-12T13:59:49Z",
+                "isPrerelease": false
+              }
+            ],
+            "yearlyCommits": {
+              "2008": 0,
+              "2009": 0,
+              "2010": 0,
+              "2011": 0,
+              "2012": 0,
+              "2013": 0,
+              "2014": 0,
+              "2015": 0,
+              "2016": 0,
+              "2017": 0,
+              "2018": 0,
+              "2019": 0,
+              "2020": 447,
+              "2021": 83,
+              "2022": 116,
+              "2023": 85,
+              "2024": 73,
+              "2025": 10,
+              "2026": 82
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 4410,
+    "totalFiles": 648,
+    "totalBytes": 26727266,
+    "htmlFiles": 8,
+    "htmlBytes": 721218,
+    "jsFiles": 550,
+    "jsBytes": 24189077,
+    "jsGzipBytes": 7261161,
+    "cssFiles": 7,
+    "cssBytes": 363373,
+    "cssGzipBytes": 56971,
+    "otherBytes": 1453598,
+    "entryHtmlBytes": 90517,
+    "proseScriptCount": 11,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "MyST 静态索引 (myst.search.json)",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "MyST 静态检索 (myst.search.json)",
+      "indexBytes": 36700,
+      "indexFiles": 1,
+      "cjkStrategy": "构建期导出结构化章节文本记录 + Fuse/前缀模糊匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "mystmd 构建期统一产出 myst.search.json 全文段落索引，客户端即时检索中文短语、混排词汇与代码标识符"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 464,
+      "proseReadyMs": 579,
+      "warmNavMs": 544,
+      "diagramReadyMs": 900,
+      "proseTransferBytes": 727526,
+      "proseRequests": 25
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 30.97,
+      "estimatedHtmlTokens": 180305,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "heavy-hydration",
+      "note": "高膨胀率 HTML（达母版 Markdown 的 30.97×，含 RSC Flight 序列化树、全量内联 SVG 字形或 JSON 状态块），直接喂给 LLM 将消耗约 180,305 tokens"
+    }
+  }
+}

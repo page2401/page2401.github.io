@@ -1,0 +1,264 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "shiroa",
+  "order": 34,
+  "name": "Shiroa (Typst)",
+  "versionNote": "v0.4 + Typst 0.15 (纯 .typ 在线书)",
+  "mounted": true,
+  "sitePath": "sites/shiroa",
+  "subsiteRepoUrl": "https://github.com/page2401/shiroa",
+  "previewUrl": "https://page.2401.xyz/shiroa/",
+  "websiteUrl": "https://myriad-dreamin.github.io/shiroa/",
+  "githubUrl": "https://github.com/Myriad-Dreamin/shiroa",
+  "companionGithubUrls": [
+    "https://github.com/typst/typst"
+  ],
+  "packageUrl": "https://crates.io/crates/shiroa",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "rust",
+    "typst",
+    "single-binary",
+    "scientific-publishing",
+    "ebook",
+    "strict-grammar"
+  ],
+  "lifecycle": {
+    "startedAt": "2023-08-22",
+    "activePeriod": "2023–至今持续演进（伴随 Typst 0.13–0.15 HTML 导出成熟，成为纯 Typst 在线技术书籍与讲义代表）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2023-08 · 基于 Rust 新一代学术排版语言 Typst (.typ) 的在线电子书编译器"
+  },
+  "libs": {
+    "runtime": "Rust Single Binary (内嵌 Typst 编译器内核)",
+    "bundler": "shiroa CLI (--mode static-html 静态编译)",
+    "uiFramework": "mdBook 衍生静态壳层 (Handlebars + Vanilla JS)",
+    "markdownEngine": "Typst Compiler (纯正 *.typ 图灵完备标记与脚本语言，非 Markdown)",
+    "codeHighlight": "Typst Syntect (Rust 词法语法着色)",
+    "searchEngine": "Elasticlunr 静态离线索引 (searchindex.js)",
+    "mathLib": "Typst 原生数学排版引擎（零 LaTeX 反斜杠语法，编译期直出高精度内联 SVG）",
+    "diagramLib": "Typst html.elem 桥接本地 Mermaid 12.3",
+    "coreLibs": [
+      "shiroa",
+      "typst",
+      "syntect",
+      "elasticlunr",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "shiroa": "0.4.0-rc2",
+      "typst": "0.15.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "降维打击 LaTeX 双反斜杠与 Markdown 补丁乱象：用纯正 Rust Typst (*.typ) 函数化脚本统一编写在线网页与出版级书籍",
+    "stack": "shiroa 0.4 (Rust 单二进制) + Typst 0.15 HTML Export + Syntect + Elasticlunr",
+    "directoryModel": "book.typ (#book-meta 编程式声明章节树) + *.typ 源码页 + templates/ 纯函数排版模块",
+    "calloutDialect": "零三方语法扩展冲突：提示框本身就是几行自定义 Typst 纯函数 #callout(kind: \"tip\")[...]",
+    "diagramAndMath": "灵魂杀手锏：零反斜杠直觉数学语法 $integral_0^(+oo) e^(-x^2) dif x$ 编译期直出矢量公式 + html.elem 挂载 Mermaid"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "Myriad-Dreamin/shiroa",
+    "url": "https://github.com/Myriad-Dreamin/shiroa",
+    "role": "Shiroa (云笺) 官方仓库",
+    "description": "shiroa is a simple tool for creating modern online books in pure typst.",
+    "primaryLanguage": "Typst",
+    "license": "Apache-2.0",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2023-05-06T10:19:14Z",
+    "createdYear": 2023,
+    "pushedAt": "2026-10-08T08:03:48Z",
+    "updatedAt": "2026-11-28T15:43:55Z",
+    "stars": 673,
+    "forks": 32,
+    "openIssues": 22,
+    "totalCommits": 333,
+    "peakYear": 2023,
+    "peakCommits": 146,
+    "latestRelease": {
+      "tagName": "v0.3.0",
+      "publishedAt": "2025-03-06T11:22:36Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v0.4.0-rc2",
+        "publishedAt": "2026-06-29T14:30:27Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v0.4.0-rc1",
+        "publishedAt": "2026-06-22T15:01:50Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v0.3.1-rc4",
+        "publishedAt": "2025-12-06T04:53:49Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v0.3.1-rc3",
+        "publishedAt": "2025-06-30T06:47:57Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v0.3.1-rc2",
+        "publishedAt": "2025-04-25T04:57:40Z",
+        "isPrerelease": true
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 146,
+      "2024": 51,
+      "2025": 114,
+      "2026": 22
+    },
+    "companionRepos": [
+      {
+        "repo": "typst/typst",
+        "url": "https://github.com/typst/typst",
+        "role": "Typst 新一代 Rust 排版引擎核心仓库",
+        "description": "A markup-based typesetting system that is powerful and easy to learn.",
+        "primaryLanguage": "Rust",
+        "license": "Apache-2.0",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2019-09-24T21:41:56Z",
+        "createdYear": 2019,
+        "pushedAt": "2026-11-30T03:27:07Z",
+        "updatedAt": "2026-11-30T10:41:31Z",
+        "stars": 57543,
+        "forks": 1812,
+        "openIssues": 1290,
+        "totalCommits": 5003,
+        "peakYear": 2023,
+        "peakCommits": 1284,
+        "latestRelease": {
+          "tagName": "v0.15.1",
+          "publishedAt": "2026-07-17T11:12:06Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "v0.15.1",
+            "publishedAt": "2026-07-17T11:12:06Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v0.15.0",
+            "publishedAt": "2026-06-15T17:07:58Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v0.15.0-rc.1",
+            "publishedAt": "2026-06-09T17:56:55Z",
+            "isPrerelease": true
+          },
+          {
+            "tagName": "v0.14.2",
+            "publishedAt": "2025-12-12T17:49:37Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v0.14.1",
+            "publishedAt": "2025-12-03T17:10:21Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 178,
+          "2020": 239,
+          "2021": 511,
+          "2022": 449,
+          "2023": 1284,
+          "2024": 835,
+          "2025": 762,
+          "2026": 745
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T11:25:06.916Z",
+    "buildCommand": "shiroa build --mode static-html",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 4438,
+    "totalFiles": 17,
+    "totalBytes": 8382812,
+    "htmlFiles": 8,
+    "htmlBytes": 1428187,
+    "jsFiles": 7,
+    "jsBytes": 5852940,
+    "jsGzipBytes": 1655136,
+    "cssFiles": 0,
+    "cssBytes": 0,
+    "cssGzipBytes": 0,
+    "otherBytes": 1101685,
+    "entryHtmlBytes": 139864,
+    "proseScriptCount": 7,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Elasticlunr 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Elasticlunr 静态树索引",
+      "indexBytes": 103359,
+      "indexFiles": 1,
+      "cjkStrategy": "仅按英文空格标点切词 (无原生中文分词)",
+      "cjkPhraseRecall": "partial",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "mdBook 内置 elasticlunr 面向英文词干设计，英文与代码符号秒级命中，但纯中文连续句子缺乏分词器易漏检句中词"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 168,
+      "proseReadyMs": 265,
+      "warmNavMs": 138,
+      "diagramReadyMs": 1753,
+      "proseTransferBytes": 69197,
+      "proseRequests": 5
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 61.33,
+      "estimatedHtmlTokens": 357047,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "heavy-hydration",
+      "note": "高膨胀率 HTML（达母版 Markdown 的 61.33×，含 RSC Flight 序列化树、全量内联 SVG 字形或 JSON 状态块），直接喂给 LLM 将消耗约 357,047 tokens"
+    }
+  }
+}

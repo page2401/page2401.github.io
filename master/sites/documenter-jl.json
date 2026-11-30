@@ -1,0 +1,187 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "documenter-jl",
+  "order": 39,
+  "name": "Documenter.jl",
+  "versionNote": "v1.20 (Julia 1.11 官方科研计算文档引擎)",
+  "mounted": true,
+  "sitePath": "sites/documenter-jl",
+  "subsiteRepoUrl": "https://github.com/page2401/documenter-jl",
+  "previewUrl": "https://page.2401.xyz/documenter-jl/",
+  "websiteUrl": "https://documenter.juliadocs.org/",
+  "githubUrl": "https://github.com/JuliaDocs/Documenter.jl",
+  "companionGithubUrls": [],
+  "packageUrl": "https://juliahub.com/ui/Packages/General/Documenter",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "julia",
+    "scientific",
+    "academic",
+    "latex-math",
+    "doctest",
+    "offline-search"
+  ],
+  "lifecycle": {
+    "startedAt": "2016-02-23",
+    "activePeriod": "2016–至今稳健活跃（Julia 语言标准库手册及 SciML、JuMP、Flux.jl 等整个 Julia 科学计算生态的唯一官方文档标准）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2016-02 · Julia 科学计算生态官方钦定文档引擎（与 Sphinx / Quarto 跨语言科研三足鼎立）"
+  },
+  "libs": {
+    "runtime": "Julia 1.11 LTS (JIT 编译运行时 + Project.toml / Manifest.toml 精确复现)",
+    "bundler": "Documenter.makedocs(prerender = true) 原生静态 HTML 生成器",
+    "uiFramework": "Bulma CSS 定制科研主题 (原生支持 documenter-light / documenter-dark 主题切换)",
+    "markdownEngine": "Julia Markdown 标准库 + MarkdownAST.jl (@meta / @docs / @example / @raw 块级宏)",
+    "codeHighlight": "highlight.js 11.8 (启用 prerender = true 构建期静态预渲染，客户端 0 B 高亮 JS)",
+    "searchEngine": "内置静态 search_index.js 分节索引 + CJK 全文适配层",
+    "mathLib": "偶数反引号 ``...`` 与 ```math 围栏 + 本地化 KaTeX 0.19",
+    "diagramLib": "本地化 Mermaid 12.3 图表渲染",
+    "coreLibs": [
+      "Documenter.jl",
+      "MarkdownAST.jl",
+      "katex",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "Documenter.jl": "1.20.0",
+      "julia": "1.11.5",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "Julia 科学计算皇冠上的文档基石：以 `@example` 编译期实时求值、Doctest 与双反引号无转义公式，与 Python Sphinx 分庭抗礼",
+    "stack": "Julia 1.11.5 + Documenter.jl 1.20 + Project.toml + prerender 零 CDN 科研主题",
+    "directoryModel": "make.jl 编程式声明 `pages = [...]` 嵌套有序数组驱动侧边栏（注意 `04.` 开头标题须转义 `04\\.` 防误判有序列表）",
+    "calloutDialect": "不识别 YAML 头（改用 ```@meta 块）；原生内置 `!!! note` / `!!! tip \"标题\"` 缩进块，原生 HTML 须置于 `@raw html` 块",
+    "diagramAndMath": "禁止 GFM `$$...$$`（触发 Julia `$` 插值报错），偶数反引号 ``E = mc^2`` 为公式、奇数反引号为代码；须重写默认 cdnjs 外链"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "JuliaDocs/Documenter.jl",
+    "url": "https://github.com/JuliaDocs/Documenter.jl",
+    "role": "",
+    "description": "A documentation generator for Julia.",
+    "primaryLanguage": "Julia",
+    "license": "MIT",
+    "defaultBranch": "master",
+    "isArchived": false,
+    "createdAt": "2016-01-08T21:33:00Z",
+    "createdYear": 2016,
+    "pushedAt": "2026-11-24T14:29:50Z",
+    "updatedAt": "2026-11-19T19:50:33Z",
+    "stars": 924,
+    "forks": 520,
+    "openIssues": 337,
+    "totalCommits": 2021,
+    "peakYear": 2016,
+    "peakCommits": 520,
+    "latestRelease": {
+      "tagName": "v1.20.0",
+      "publishedAt": "2026-11-06T01:24:57Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v1.20.0",
+        "publishedAt": "2026-11-06T01:24:57Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v1.19.0",
+        "publishedAt": "2026-09-02T06:41:52Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v1.18.0",
+        "publishedAt": "2026-08-31T08:17:22Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v1.17.0",
+        "publishedAt": "2026-02-20T21:17:22Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v1.16.1",
+        "publishedAt": "2025-11-22T22:39:07Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 520,
+      "2017": 155,
+      "2018": 207,
+      "2019": 177,
+      "2020": 131,
+      "2021": 111,
+      "2022": 173,
+      "2023": 175,
+      "2024": 104,
+      "2025": 161,
+      "2026": 107
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T13:45:33.128Z",
+    "buildCommand": "julia --project=. make.jl",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 13466,
+    "totalFiles": 46,
+    "totalBytes": 8520073,
+    "htmlFiles": 8,
+    "htmlBytes": 101467,
+    "jsFiles": 8,
+    "jsBytes": 5862964,
+    "jsGzipBytes": 1687717,
+    "cssFiles": 8,
+    "cssBytes": 2292638,
+    "cssGzipBytes": 231571,
+    "otherBytes": 263004,
+    "entryHtmlBytes": 12923,
+    "proseScriptCount": 8,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Documenter.jl 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Documenter.jl 内置离线索引 (search_index.js)",
+      "indexBytes": 26443,
+      "indexFiles": 1,
+      "cjkStrategy": "search_index.js UTF-8 全文分节载荷 + 本地 CJK 子串检索适配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "实测上游 search_index.js 完整导出了中文段落，但官方默认 search.js 正则 [^a-zA-Z0-9...] 会把纯中文词条清空；本子站在本地无外链适配器中直接读取 documenterSearchIndex 打通完整中英召回"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 1096,
+      "proseReadyMs": 1108,
+      "warmNavMs": 950,
+      "diagramReadyMs": 1939,
+      "proseTransferBytes": 1936182,
+      "proseRequests": 16
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 4.36,
+      "estimatedHtmlTokens": 25367,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "lean-ssg",
+      "note": "纯净静态语义 HTML（仅 4.36× 标记膨胀），无 RSC Flight 载荷与重型内联脚本，极度友好于网页转 Markdown 提取器"
+    }
+  }
+}

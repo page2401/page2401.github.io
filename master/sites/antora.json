@@ -1,0 +1,269 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "antora",
+  "order": 28,
+  "name": "Antora (AsciiDoc)",
+  "versionNote": "v3.2 (Asciidoctor.js)",
+  "mounted": true,
+  "sitePath": "sites/antora",
+  "subsiteRepoUrl": "https://github.com/page2401/antora",
+  "previewUrl": "https://page.2401.xyz/antora/",
+  "websiteUrl": "https://antora.org/",
+  "githubUrl": "https://github.com/asciidoctor/asciidoctor.js",
+  "companionGithubUrls": [
+    "https://github.com/asciidoctor/asciidoctor"
+  ],
+  "packageUrl": "https://www.npmjs.com/package/@antora/site-generator",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "asciidoc",
+    "enterprise-docs",
+    "multi-repo",
+    "nodejs",
+    "xref",
+    "strict-grammar"
+  ],
+  "lifecycle": {
+    "startedAt": "2013-02-01",
+    "activePeriod": "2018 Antora 1.0 至今（Fedora、Spring、Couchbase、Camel 等大型多仓企业文档事实标准）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "Asciidoctor 始于 2013 · 彻底跳出 Markdown 方言泥潭的企业级多仓库文档标杆"
+  },
+  "libs": {
+    "runtime": "Node.js >= 18 (核心仓托管于 GitLab antora/antora)",
+    "bundler": "@antora/site-generator + Handlebars UI Bundle",
+    "uiFramework": "Handlebars 静态模板（零前端框架运行时锁定）",
+    "markdownEngine": "Asciidoctor.js (纯正 AsciiDoc *.adoc 语法规范，非 Markdown)",
+    "codeHighlight": "Highlight.js + AsciiDoc <1> 代码行号气泡标注",
+    "searchEngine": "@antora/lunr-extension (内置多语言 Lunr 离线索引)",
+    "mathLib": "AsciiDoc :stem: latexmath + KaTeX / MathJax",
+    "diagramLib": "AsciiDoc [mermaid] 文本块 + Mermaid",
+    "coreLibs": [
+      "@antora/cli",
+      "@antora/site-generator",
+      "asciidoctor",
+      "@antora/lunr-extension",
+      "highlight.js"
+    ],
+    "pinnedPackages": {
+      "@antora/site-generator": "3.2.3",
+      "@antora/cli": "3.2.3",
+      "asciidoctor": "2.2.8",
+      "@antora/lunr-extension": "1.0.0-alpha.13",
+      "@node-rs/jieba": "2.0.4",
+      "highlight.js": "11.12.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "彻底抛弃 Markdown 碎片化补丁的企业级多仓文档编译器，以严谨统一的 AsciiDoc (*.adoc) 语法治理百人级多版本工程",
+    "stack": "@antora/site-generator 3.1 + Asciidoctor.js + Handlebars UI Bundle",
+    "directoryModel": "强契约四层结构：antora-playbook.yml + antora.yml + modules/<模块>/pages/*.adoc + nav.adoc",
+    "calloutDialect": "原生语言级五类警示块：[NOTE] / [TIP] / [IMPORTANT] / [WARNING] / [CAUTION] + ====",
+    "diagramAndMath": ":stem: latexmath 原生防反斜杠吞噬公式块 + [mermaid] 围栏扩展"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "asciidoctor/asciidoctor.js",
+    "url": "https://github.com/asciidoctor/asciidoctor.js",
+    "role": "Asciidoctor.js 编译引擎官方仓库（Antora CLI 主仓位于 gitlab.com/antora/antora）",
+    "description": ":scroll: A JavaScript port of Asciidoctor, a modern implementation of AsciiDoc",
+    "primaryLanguage": "JavaScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2013-05-19T08:46:05Z",
+    "createdYear": 2013,
+    "pushedAt": "2026-11-17T10:29:54Z",
+    "updatedAt": "2026-11-29T10:06:20Z",
+    "stars": 807,
+    "forks": 152,
+    "openIssues": 10,
+    "totalCommits": 1833,
+    "peakYear": 2026,
+    "peakCommits": 342,
+    "latestRelease": {
+      "tagName": "v4.3.0",
+      "publishedAt": "2026-11-17T10:30:09Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v4.3.0",
+        "publishedAt": "2026-11-17T10:30:09Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v4.2.1",
+        "publishedAt": "2026-11-02T14:08:19Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v4.2.0",
+        "publishedAt": "2026-11-02T13:44:09Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v4.1.1",
+        "publishedAt": "2026-10-05T10:44:29Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v4.1.0",
+        "publishedAt": "2026-09-22T15:39:17Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 37,
+      "2014": 111,
+      "2015": 64,
+      "2016": 175,
+      "2017": 148,
+      "2018": 179,
+      "2019": 122,
+      "2020": 338,
+      "2021": 208,
+      "2022": 55,
+      "2023": 37,
+      "2024": 12,
+      "2025": 5,
+      "2026": 342
+    },
+    "companionRepos": [
+      {
+        "repo": "asciidoctor/asciidoctor",
+        "url": "https://github.com/asciidoctor/asciidoctor",
+        "role": "Asciidoctor 核心语法与规范实现仓库",
+        "description": ":gem: A fast, open source text processor and publishing toolchain, written in Ruby, for converting AsciiDoc content to HTML 5, DocBook 5, and other formats.",
+        "primaryLanguage": "Ruby",
+        "license": "NOASSERTION",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2012-06-01T19:09:20Z",
+        "createdYear": 2012,
+        "pushedAt": "2026-11-28T20:21:16Z",
+        "updatedAt": "2026-11-29T10:11:44Z",
+        "stars": 5228,
+        "forks": 850,
+        "openIssues": 593,
+        "totalCommits": 5918,
+        "peakYear": 2013,
+        "peakCommits": 1065,
+        "latestRelease": {
+          "tagName": "v2.0.26",
+          "publishedAt": "2025-10-24T01:52:31Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "v2.0.26",
+            "publishedAt": "2025-10-24T01:52:31Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.0.25",
+            "publishedAt": "2025-10-17T00:03:42Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.0.24",
+            "publishedAt": "2025-10-13T20:24:10Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.0.23",
+            "publishedAt": "2024-05-17T22:21:06Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v2.0.22",
+            "publishedAt": "2024-03-08T08:02:44Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 343,
+          "2013": 1065,
+          "2014": 618,
+          "2015": 237,
+          "2016": 237,
+          "2017": 721,
+          "2018": 565,
+          "2019": 671,
+          "2020": 224,
+          "2021": 610,
+          "2022": 176,
+          "2023": 139,
+          "2024": 76,
+          "2025": 105,
+          "2026": 131
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 8244,
+    "totalFiles": 106,
+    "totalBytes": 7673731,
+    "htmlFiles": 9,
+    "htmlBytes": 156764,
+    "jsFiles": 9,
+    "jsBytes": 6110573,
+    "jsGzipBytes": 1750082,
+    "cssFiles": 4,
+    "cssBytes": 77539,
+    "cssGzipBytes": 14857,
+    "otherBytes": 1328855,
+    "entryHtmlBytes": 22605,
+    "proseScriptCount": 11,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Antora Lunr 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "@antora/lunr-extension",
+      "indexBytes": 130205,
+      "indexFiles": 1,
+      "cjkStrategy": "@node-rs/jieba + lunr.zh 中文分词",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "@antora/lunr-extension 构建期预编译多语种倒排索引并支持按组件版本过滤，开启 languages: [en, zh] + @node-rs/jieba 后精准切分中文词汇"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 528,
+      "proseReadyMs": 951,
+      "warmNavMs": 336,
+      "diagramReadyMs": 1842,
+      "proseTransferBytes": 1861595,
+      "proseRequests": 23
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 6.73,
+      "estimatedHtmlTokens": 39191,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "lean-ssg",
+      "note": "纯净静态语义 HTML（仅 6.73× 标记膨胀），无 RSC Flight 载荷与重型内联脚本，极度友好于网页转 Markdown 提取器"
+    }
+  }
+}

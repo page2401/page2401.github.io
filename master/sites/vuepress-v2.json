@@ -1,0 +1,258 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "vuepress-v2",
+  "order": 4,
+  "name": "VuePress",
+  "versionNote": "v2 RC (2.0.0-rc.32)",
+  "mounted": true,
+  "sitePath": "sites/vuepress-v2",
+  "subsiteRepoUrl": "https://github.com/page2401/vuepress-v2",
+  "previewUrl": "https://page.2401.xyz/vuepress-v2/",
+  "websiteUrl": "https://vuejs.press/",
+  "githubUrl": "https://github.com/vuepress/core",
+  "companionGithubUrls": [
+    "https://github.com/vuepress/ecosystem"
+  ],
+  "packageUrl": "https://www.npmjs.com/package/vuepress",
+  "ecosystem": "vue",
+  "tags": [
+    "ssg",
+    "vue3",
+    "vite",
+    "official-plugins",
+    "markdown-it",
+    "gfm-alerts",
+    "katex",
+    "mermaid12",
+    "readme-index",
+    "rc"
+  ],
+  "lifecycle": {
+    "startedAt": "2020-05-06",
+    "activePeriod": "2020–至今（core + ecosystem 双仓协同活跃）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2020-05 · core+ecosystem 双仓活跃"
+  },
+  "libs": {
+    "runtime": "Node.js >= 18.19",
+    "bundler": "@vuepress/bundler-vite（可选 bundler-webpack）",
+    "uiFramework": "Vue 3 + Vue Router 4",
+    "markdownEngine": "markdown-it + @mdit/plugin-*",
+    "codeHighlight": "@vuepress/plugin-prismjs / shiki",
+    "searchEngine": "@vuepress/plugin-search / docsearch",
+    "mathLib": "@vuepress/plugin-markdown-math + katex",
+    "diagramLib": "@vuepress/plugin-markdown-chart + mermaid@12.3",
+    "coreLibs": [
+      "vue",
+      "vite",
+      "markdown-it",
+      "@vuepress/theme-default",
+      "@mdit/plugin-alert",
+      "@mdit/plugin-katex"
+    ],
+    "pinnedPackages": {
+      "vuepress": "2.0.0-rc.32",
+      "@vuepress/bundler-vite": "2.0.0-rc.32",
+      "@vuepress/theme-default": "2.0.0-rc.141",
+      "@vuepress/plugin-markdown-hint": "2.0.0-rc.141",
+      "@vuepress/plugin-markdown-math": "2.0.0-rc.139",
+      "@vuepress/plugin-markdown-chart": "2.0.0-rc.139",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "vuepress/core",
+    "url": "https://github.com/vuepress/core",
+    "role": "VuePress v2 核心引擎仓库",
+    "description": "Vue-Powered Static Site Generator",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2020-05-06T13:00:22Z",
+    "createdYear": 2020,
+    "pushedAt": "2026-11-26T05:06:58Z",
+    "updatedAt": "2026-11-30T09:36:31Z",
+    "stars": 2835,
+    "forks": 884,
+    "openIssues": 22,
+    "totalCommits": 2081,
+    "peakYear": 2021,
+    "peakCommits": 705,
+    "latestRelease": null,
+    "recentReleases": [
+      {
+        "tagName": "v2.0.0-rc.33",
+        "publishedAt": "2026-11-25T09:56:39Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v2.0.0-rc.32",
+        "publishedAt": "2026-11-12T03:59:44Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v2.0.0-rc.31",
+        "publishedAt": "2026-07-24T09:21:08Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v2.0.0-rc.30",
+        "publishedAt": "2026-05-14T08:47:33Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v2.0.0-rc.29",
+        "publishedAt": "2026-05-08T06:14:11Z",
+        "isPrerelease": true
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 510,
+      "2021": 705,
+      "2022": 375,
+      "2023": 150,
+      "2024": 217,
+      "2025": 47,
+      "2026": 77
+    },
+    "companionRepos": [
+      {
+        "repo": "vuepress/ecosystem",
+        "url": "https://github.com/vuepress/ecosystem",
+        "role": "VuePress v2 官方默认主题与插件矩阵仓库（2023-09 拆分独立）",
+        "description": "Official plugins and themes for VuePress2",
+        "primaryLanguage": "TypeScript",
+        "license": "MIT",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2023-09-05T16:57:31Z",
+        "createdYear": 2023,
+        "pushedAt": "2026-11-30T08:51:54Z",
+        "updatedAt": "2026-11-09T15:05:36Z",
+        "stars": 61,
+        "forks": 90,
+        "openIssues": 16,
+        "totalCommits": 1535,
+        "peakYear": 2024,
+        "peakCommits": 674,
+        "latestRelease": null,
+        "recentReleases": [
+          {
+            "tagName": "v2.0.0-rc.142",
+            "publishedAt": "2026-11-26T03:23:23Z",
+            "isPrerelease": true
+          },
+          {
+            "tagName": "v2.0.0-rc.141",
+            "publishedAt": "2026-11-23T01:15:09Z",
+            "isPrerelease": true
+          },
+          {
+            "tagName": "v2.0.0-rc.140",
+            "publishedAt": "2026-11-22T02:35:09Z",
+            "isPrerelease": true
+          },
+          {
+            "tagName": "v2.0.0-rc.139",
+            "publishedAt": "2026-11-21T07:42:32Z",
+            "isPrerelease": true
+          },
+          {
+            "tagName": "v2.0.0-rc.138",
+            "publishedAt": "2026-11-13T08:03:00Z",
+            "isPrerelease": true
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 0,
+          "2020": 0,
+          "2021": 0,
+          "2022": 0,
+          "2023": 7,
+          "2024": 674,
+          "2025": 466,
+          "2026": 388
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-24T08:11:01.558Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 11127,
+    "totalFiles": 184,
+    "totalBytes": 7849647,
+    "htmlFiles": 9,
+    "htmlBytes": 200942,
+    "jsFiles": 99,
+    "jsBytes": 5546195,
+    "jsGzipBytes": 1592387,
+    "cssFiles": 1,
+    "cssBytes": 161074,
+    "cssGzipBytes": 30806,
+    "otherBytes": 1941436,
+    "entryHtmlBytes": 8716,
+    "proseScriptCount": 2,
+    "hasOfflineSearch": false,
+    "offlineSearchKind": null,
+    "hasLlmsTxt": false,
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 372,
+      "proseReadyMs": 410,
+      "warmNavMs": 232,
+      "diagramReadyMs": 4462,
+      "proseTransferBytes": 134916,
+      "proseRequests": 6
+    },
+    "searchAudit": {
+      "supported": false,
+      "engine": "无内置离线检索 (需外接插件/CLI)",
+      "indexBytes": 0,
+      "indexFiles": 0,
+      "cjkStrategy": "—",
+      "cjkPhraseRecall": "none",
+      "mixedQueryRecall": "none",
+      "codeSymbolRecall": "none",
+      "note": "默认主题未捆绑离线索引，可按需挂载官方 @vuepress/plugin-slimsearch 或 @vuepress/plugin-docsearch"
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 8.63,
+      "estimatedHtmlTokens": 50236,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（8.63× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
+    }
+  }
+}

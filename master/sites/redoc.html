@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>redoc 站点与生命周期档案 (Redoc) — 本站母版 (Pure GFM)</title>
+    <link rel="stylesheet" href="../vendor/katex.min.css" />
+    <style>
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-nav: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --code-bg: #f6f8fa;
+        --link: #0969da;
+      }
+      html.dark, [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg-nav: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --link: #58a6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topbar-title { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .gfm-badge {
+        font-size: 11px;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(9, 105, 218, 0.12);
+        color: var(--link);
+        font-weight: 600;
+      }
+      .topbar-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .topbar-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+      .topbar-nav a:hover, .topbar-nav a.active { color: var(--link); }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3rem;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1, h2, h3 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 1.75rem; margin-top: 0.2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.3rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 85%;
+        background: var(--code-bg);
+        padding: 0.18em 0.38em;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; white-space: normal; }
+      th { background: var(--bg-nav); white-space: nowrap; }
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.2rem 1rem;
+        color: var(--muted);
+        border-left: 4px solid var(--border);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.95rem;
+        margin: 1rem 0;
+        background: var(--bg-nav);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .gfm-alert {
+        margin: 1rem 0;
+        padding: 0.65rem 1rem;
+        border-left: 4px solid #0969da;
+        background: var(--bg-nav);
+        border-radius: 0 6px 6px 0;
+      }
+      .gfm-alert-title { font-weight: 700; font-size: 13.5px; margin-bottom: 0.25rem; }
+      .gfm-alert-note { border-left-color: #0969da; }
+      .gfm-alert-note .gfm-alert-title { color: #0969da; }
+      .gfm-alert-tip { border-left-color: #1a7f37; }
+      .gfm-alert-tip .gfm-alert-title { color: #1a7f37; }
+      .gfm-alert-important { border-left-color: #8250df; }
+      .gfm-alert-important .gfm-alert-title { color: #8250df; }
+      .gfm-alert-warning { border-left-color: #9a6700; }
+      .gfm-alert-warning .gfm-alert-title { color: #9a6700; }
+      .gfm-alert-caution { border-left-color: #d1242f; }
+      .gfm-alert-caution .gfm-alert-title { color: #d1242f; }
+      .gfm-alert p:last-child { margin-bottom: 0; }
+      .gfm-math-block { overflow-x: auto; padding: 0.5rem 0; text-align: center; }
+      .gfm-mermaid {
+        margin: 1.25rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-nav);
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>★ 本站母版 (docs/sites/redoc.md)</span>
+        <span class="gfm-badge">Pure GFM 参考基准</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/master/">母版首页</a>
+        <a href="/master/00-dialects">方言谱系</a>
+        <a href="/master/sites/">站点档案与活跃度 (docs/sites/)</a>
+        <a href="/master/benchmark-spec">接入规范</a>
+        <a href="/master/01-annotations">01. 标注</a>
+        <a href="/master/02-diagrams">02. 流程图</a>
+        <a href="/master/03-math">03. 公式</a>
+        <a href="/master/04-directory/">04. 目录结构</a>
+        <a href="/master/05-code-blocks">05. 代码块</a>
+        <a href="https://github.com/page2401/page2401.github.io/blob/main/docs/sites/redoc.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+      </nav>
+    </header>
+    <main><h1><code>redoc</code> 站点档案（Redoc · 三栏式 OpenAPI 参考奠基标杆）</h1>
+<ul>
+<li><strong>子站路径与独立仓</strong>：<code>sites/redoc</code> → <a href="https://github.com/page2401/redoc"><code>page2401/redoc</code></a> · <strong>在线实测预览</strong>：<a href="https://page.2401.xyz/redoc/"><code>https://page.2401.xyz/redoc/</code></a></li>
+<li><strong>官方网站</strong>：<a href="https://redocly.com/redoc">https://redocly.com/redoc</a> · <strong>上游仓库</strong>：<a href="https://github.com/Redocly/redoc">https://github.com/Redocly/redoc</a></li>
+<li><strong>底层技术栈</strong>：OpenAPI 3.1 单源契约（<code>openapi.yaml</code> + <code>x-tagGroups</code> 二级分组）+ <code>redoc@3.2.0</code>（React 18 虚拟滚动 ESM 内核）+ <code>@redocly/cli@2.84.0</code></li>
+</ul>
+<h2>1. 生命周期定位（开始 / 活跃 / 废弃时间）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">时间节点与演进状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>开始时间</strong></td>
+<td align="left"><code>2015-09</code> 首次提交（早于 OpenAPI 3.0 正式发布）</td>
+</tr>
+<tr>
+<td align="left"><strong>活跃时间</strong></td>
+<td align="left">2016–2023 为开源核心演进高峰；近年开源仓转入维护期，研发主力集中于 <code>@redocly/cli</code>（OpenAPI Linter/Bundler）与商业门户 <strong>Redocly Realm</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>开源与商业切分边界</strong></td>
+<td align="left">开源版 <code>redoc</code> 仅限渲染单份 OpenAPI 静态参考页（且不含在线发送请求的交互式控制台）；多章节文档站与 Try-it 沙盒均属商业订阅功能</td>
+</tr>
+</tbody></table></div>
+<h2>2. 独立 JSON 元数据与 GitHub 历年提交活跃度</h2>
+<!-- GITHUB_API_TABLE_START -->
+<blockquote><p>独立结构化元数据文件：<a href="./redoc.json"><code>docs/sites/redoc.json</code></a>（含完整元数据、Tag、依赖 Lib 与 <code>github</code> API 节点，采样日期：<code>2026-11-30</code>）</p>
+</blockquote><h3>站点元数据与底层依赖库（Libs）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">元数据属性</th>
+<th align="left">内容详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>官方网站 (Website)</strong></td>
+<td align="left"><a href="https://redocly.com/redoc">https://redocly.com/redoc</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub 源码仓库</strong></td>
+<td align="left"><a href="https://github.com/Redocly/redoc">Redocly/redoc</a>（协同仓库：<a href="https://github.com/Redocly/redocly-cli">Redocly/redocly-cli</a>）</td>
+</tr>
+<tr>
+<td align="left"><strong>包管理仓库 (Registry)</strong></td>
+<td align="left"><a href="https://www.npmjs.com/package/redoc">https://www.npmjs.com/package/redoc</a></td>
+</tr>
+<tr>
+<td align="left"><strong>分类标签 (Tags)</strong></td>
+<td align="left"><code>#openapi</code> · <code>#api-reference</code> · <code>#react</code> · <code>#three-panel</code> · <code>#commercial-pivot</code> · <code>#historical-pioneer</code></td>
+</tr>
+<tr>
+<td align="left"><strong>运行时与打包器</strong></td>
+<td align="left">Browser ESM / Node.js (<a href="mailto:redoc@3.2.0">redoc@3.2.0</a> standalone ESM + @redocly/cli) · Node 构建合并 OpenAPI 3.1 + Redoc 3.2 standalone ESM 零外链净化包</td>
+</tr>
+<tr>
+<td align="left"><strong>UI 与 Markdown 引擎</strong></td>
+<td align="left">React 18 + 虚拟滚动视图引擎 · <code>内置 CommonMark/GFM 解析器 (渲染 OpenAPI info.description 与 tags 描述)</code></td>
+</tr>
+<tr>
+<td align="left"><strong>高亮与全文检索</strong></td>
+<td align="left">内置静态语法高亮 + x-codeSamples 多语言面板 · 内置客户端接口路径、参数与章节关键字检索</td>
+</tr>
+<tr>
+<td align="left"><strong>数学公式与流程图库</strong></td>
+<td align="left">本地 KaTeX 0.19.1 自动扫描扩展 + oneOf/discriminator 契约树 ； 本地 <a href="mailto:mermaid@12.3.0">mermaid@12.3.0</a> 原地矢量 SVG 渲染 + 深层嵌套 Schema 折叠树</td>
+</tr>
+<tr>
+<td align="left"><strong>核心依赖库 (Core Libs)</strong></td>
+<td align="left"><code>redoc</code>、<code>@redocly/cli</code>、<code>react</code>、<code>katex</code>、<code>mermaid</code></td>
+</tr>
+<tr>
+<td align="left"><strong>本子站实测锁定版本</strong></td>
+<td align="left"><code>redoc@3.2.0</code> · <code>@redocly/cli@2.84.0</code> · <code>katex@0.19.1</code> · <code>mermaid@12.3.0</code></td>
+</tr>
+</tbody></table></div>
+<h3>⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（<code>benchmark</code> 节点）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="right">冷构建耗时</th>
+<th align="right">首屏正文就绪 (FCP)</th>
+<th align="right">站内切页 / 图表渲染</th>
+<th align="right">单页传输 (Gzip)</th>
+<th align="right">整站总体积</th>
+<th align="right">JS 原始 / Gzip</th>
+<th align="right">正文 <code>&lt;script&gt;</code></th>
+<th align="left">离线搜索 / AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><strong>337 ms</strong></td>
+<td align="right"><strong>1866 ms</strong> (1556 ms)</td>
+<td align="right">53 ms / 3078 ms</td>
+<td align="right">2317.4 KB (7 请求)</td>
+<td align="right">8336.9 KB (28 文件)</td>
+<td align="right">8012.3 KB / <strong>2294.4 KB</strong></td>
+<td align="right"><code>4</code> 个</td>
+<td align="left">Redoc 客户端契约检索 (openapi.json) · HTML 0.18×</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 仓库 API 指标快照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">官方仓库</th>
+<th align="left">创建日期</th>
+<th align="left">最近推送</th>
+<th align="right">Stars</th>
+<th align="right">默认分支总提交</th>
+<th align="left">峰值年份 (提交数)</th>
+<th align="left">最新 Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/Redocly/redoc"><code>Redocly/redoc</code></a></td>
+<td align="left"><code>2015-10-30</code></td>
+<td align="left"><code>2026-11-20</code></td>
+<td align="right">★ 26,037</td>
+<td align="right">2,685</td>
+<td align="left"><code>2016</code> (674)</td>
+<td align="left"><code>redoc@3.2.0</code> (2026-11-19)</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Redocly/redocly-cli"><code>Redocly/redocly-cli</code></a></td>
+<td align="left"><code>2019-09-10</code></td>
+<td align="left"><code>2026-11-30</code></td>
+<td align="right">★ 1,566</td>
+<td align="right">2,595</td>
+<td align="left"><code>2026</code> (703)</td>
+<td align="left"><code>@redocly/recheck@2.85.0</code> (2026-11-30)</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 双仓库协同历年提交活跃度表（<code>2015–2026</code>）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">年份</th>
+<th align="right"><code>Redocly/redoc</code></th>
+<th align="right"><code>Redocly/redocly-cli</code></th>
+<th align="right">合计提交</th>
+<th align="left">合计活跃趋势条</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>2015</code></td>
+<td align="right">246</td>
+<td align="right">—</td>
+<td align="right"><strong>246</strong></td>
+<td align="left"><code>█████░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2016</code></td>
+<td align="right">674</td>
+<td align="right">—</td>
+<td align="right"><strong>674</strong></td>
+<td align="left"><code>██████████████░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2017</code></td>
+<td align="right">372</td>
+<td align="right">—</td>
+<td align="right"><strong>372</strong></td>
+<td align="left"><code>████████░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2018</code></td>
+<td align="right">490</td>
+<td align="right">—</td>
+<td align="right"><strong>490</strong></td>
+<td align="left"><code>██████████░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2019</code></td>
+<td align="right">218</td>
+<td align="right">80</td>
+<td align="right"><strong>298</strong></td>
+<td align="left"><code>██████░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2020</code></td>
+<td align="right">165</td>
+<td align="right">357</td>
+<td align="right"><strong>522</strong></td>
+<td align="left"><code>███████████░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2021</code></td>
+<td align="right">141</td>
+<td align="right">284</td>
+<td align="right"><strong>425</strong></td>
+<td align="left"><code>█████████░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2022</code></td>
+<td align="right">206</td>
+<td align="right">314</td>
+<td align="right"><strong>520</strong></td>
+<td align="left"><code>███████████░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2023</code></td>
+<td align="right">53</td>
+<td align="right">221</td>
+<td align="right"><strong>274</strong></td>
+<td align="left"><code>██████░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2024</code></td>
+<td align="right">35</td>
+<td align="right">260</td>
+<td align="right"><strong>295</strong></td>
+<td align="left"><code>██████░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2025</code></td>
+<td align="right">33</td>
+<td align="right">376</td>
+<td align="right"><strong>409</strong></td>
+<td align="left"><code>█████████░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2026</code></td>
+<td align="right">52</td>
+<td align="right">703</td>
+<td align="right"><strong>755</strong></td>
+<td align="left"><code>████████████████</code></td>
+</tr>
+</tbody></table></div>
+<!-- GITHUB_API_TABLE_END --><h2>3. 核心差异化特色与选型边界（<code>Redoc</code> vs <code>Scalar</code> &amp; <code>Markdoc</code> 渊源）</h2>
+<ol>
+<li><strong>三栏式 API 排版的行业祖师爷</strong>：在 2015 年之前，API 文档几乎被单栏折叠表格的 <code>Swagger UI</code> 垄断；<code>Redoc</code>（连同早期的 <code>Slate</code>）普及了 <strong>左栏 Tag 导航树 + 中栏递归可折叠 <code>oneOf</code>/<code>allOf</code>/<code>discriminator</code> Schema 契约 + 右栏深色请求/响应 Payload 对照</strong> 的三栏范式，至今仍是 <code>Mintlify</code>、<code>Fern</code> 与 <code>Scalar</code> 的共同视觉母本。</li>
+<li><strong>商业版 Redocly 选择了 Stripe <code>Markdoc</code> 而非 MDX</strong>：极具启发性的工程细节是，Redocly 在构建其商业企业级文档平台 Redocly Realm 时，明确拒绝了自由度过高、难以静态校验的 MDX，转而全面采用本基准库实测收录的 <strong>Stripe <code>Markdoc</code>（<code>{% admonition %}</code> 标签语法）</strong> 作为企业治理底座。</li>
+<li><strong>经典外链陷阱（<code>disableGoogleFont</code>）</strong>：使用 <code>@redocly/cli build-docs</code> 生成独立 HTML 时，Redoc 默认向 <code>&lt;head&gt;</code> 注入 <code>fonts.googleapis.com</code>（加载 <code>Roboto</code> 与 <code>Montserrat</code>），在内网离线环境打开会触发字体请求超时阻塞，必须显式传入 <code>theme.typography.googleFonts: false</code> / <code>--options.disableGoogleFont</code>。</li>
+</ol>
+</main>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      function decodeB64(b64) {
+        const bin = atob(b64)
+        return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+      }
+      async function renderMermaid() {
+        const boxes = document.querySelectorAll('.gfm-mermaid[data-b64]')
+        if (!boxes.length || !window.mermaid) return
+        const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'
+        window.mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' })
+        let i = 0
+        for (const box of boxes) {
+          const src = decodeB64(box.getAttribute('data-b64'))
+          const { svg } = await window.mermaid.render('master-mmd-' + Date.now() + '-' + i++, src)
+          box.innerHTML = svg
+        }
+      }
+      renderMermaid()
+      new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class']
+      })
+    </script>
+  </body>
+</html>

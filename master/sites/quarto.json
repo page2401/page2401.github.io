@@ -1,0 +1,191 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "quarto",
+  "order": 27,
+  "name": "Quarto",
+  "versionNote": "v1.x (Posit / Pandoc AST)",
+  "mounted": true,
+  "sitePath": "sites/quarto",
+  "subsiteRepoUrl": "https://github.com/page2401/quarto",
+  "previewUrl": "https://page.2401.xyz/quarto/",
+  "websiteUrl": "https://quarto.org/",
+  "githubUrl": "https://github.com/quarto-dev/quarto-cli",
+  "packageUrl": "https://github.com/quarto-dev/quarto-cli/releases",
+  "ecosystem": "hetero-adoc",
+  "tags": [
+    "ssg",
+    "scientific-publishing",
+    "pandoc",
+    "qmd",
+    "deno",
+    "cross-reference",
+    "jupyter",
+    "latex-pdf"
+  ],
+  "lifecycle": {
+    "startedAt": "2020-10-16",
+    "activePeriod": "2022 正式发布至今（Posit / RStudio 团队倾力打造的新一代跨语言科研出版标杆）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2020-10 · Pandoc AST 驱动的科研与数据科学出版新霸主"
+  },
+  "libs": {
+    "runtime": "Deno + Haskell Pandoc 单目录发行包",
+    "bundler": "Quarto CLI + Pandoc + Bootstrap 5 Sass",
+    "uiFramework": "Bootstrap 5 + Quarto HTML Filters",
+    "markdownEngine": "Pandoc Markdown (.qmd) + Lua Filters",
+    "codeHighlight": "Pandoc Skylighting",
+    "searchEngine": "Fuse.js / Algolia (内置 search.json 离线索引)",
+    "mathLib": "KaTeX / MathJax（Pandoc 原生公式 AST 与 #eq- 交叉引用）",
+    "diagramLib": "内置原生 ```{mermaid} 与 Graphviz DOT 渲染管线",
+    "coreLibs": [
+      "quarto",
+      "pandoc",
+      "deno",
+      "bootstrap",
+      "katex",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "quarto": "1.11.9",
+      "pandoc": "3.10.0",
+      "deno": "2.9.8",
+      "bootstrap": "5.3.1",
+      "katex": "0.19.1",
+      "mermaid": "11.12.0"
+    }
+  },
+  "matrix": {
+    "tagline": "Posit 出品的 Pandoc AST 科研与技术出版引擎，以 .qmd 统一打通可执行代码、交叉引用与 HTML/PDF/Word 多格式输出",
+    "stack": "Quarto CLI (Deno + Pandoc 二进制内聚包) + Lua AST 过滤器 + Bootstrap 5",
+    "directoryModel": "_quarto.yml 集中编排 website / book 两种工程拓扑，支持自动生成 search.json 与多格式同步导出",
+    "calloutDialect": "Pandoc Fenced Div 类属性语法：:::{.callout-warning collapse=\"true\"} ... :::",
+    "diagramAndMath": "内置一等公民 ```{mermaid} 代码块与 Pandoc $$...$$ {#eq-id} 公式自动编号交叉引用"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "quarto-dev/quarto-cli",
+    "url": "https://github.com/quarto-dev/quarto-cli",
+    "role": "Posit 官方 Quarto CLI 核心仓库",
+    "description": "Open-source scientific and technical publishing system built on Pandoc.",
+    "primaryLanguage": "JavaScript",
+    "license": "NOASSERTION",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2020-09-25T13:25:46Z",
+    "createdYear": 2020,
+    "pushedAt": "2026-11-30T10:09:08Z",
+    "updatedAt": "2026-11-30T10:49:57Z",
+    "stars": 6224,
+    "forks": 496,
+    "openIssues": 1888,
+    "totalCommits": 20950,
+    "peakYear": 2021,
+    "peakCommits": 5369,
+    "latestRelease": {
+      "tagName": "v1.11.9",
+      "publishedAt": "2026-10-30T16:05:23Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v1.12.3",
+        "publishedAt": "2026-11-17T15:08:11Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.12.2",
+        "publishedAt": "2026-11-12T17:29:41Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.12.1",
+        "publishedAt": "2026-11-06T16:48:36Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.12.0",
+        "publishedAt": "2026-11-02T10:36:02Z",
+        "isPrerelease": true
+      },
+      {
+        "tagName": "v1.11.9",
+        "publishedAt": "2026-10-30T16:05:23Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 1154,
+      "2021": 5369,
+      "2022": 4581,
+      "2023": 4402,
+      "2024": 2622,
+      "2025": 1883,
+      "2026": 939
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T09:48:04.954Z",
+    "buildCommand": "quarto render",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 12802,
+    "totalFiles": 96,
+    "totalBytes": 6241808,
+    "htmlFiles": 8,
+    "htmlBytes": 412472,
+    "jsFiles": 16,
+    "jsBytes": 3392161,
+    "jsGzipBytes": 976323,
+    "cssFiles": 8,
+    "cssBytes": 1147110,
+    "cssGzipBytes": 155120,
+    "otherBytes": 1290065,
+    "entryHtmlBytes": 50738,
+    "proseScriptCount": 22,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Quarto Fuse.js 静态索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Quarto Fuse.js (search.json)",
+      "indexBytes": 31985,
+      "indexFiles": 1,
+      "cjkStrategy": "Fuse.js 客户端模糊子串匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "按章节段落平铺导出 search.json，由客户端 Fuse.js 做子串模糊检索，天然不受中文分词词典限制"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 436,
+      "proseReadyMs": 473,
+      "warmNavMs": 357,
+      "diagramReadyMs": 1505,
+      "proseTransferBytes": 458837,
+      "proseRequests": 21
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 17.71,
+      "estimatedHtmlTokens": 103118,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（17.71× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
+    }
+  }
+}

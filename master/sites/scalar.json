@@ -1,0 +1,187 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "scalar",
+  "order": 45,
+  "name": "Scalar",
+  "versionNote": "v1.85 (Vue 3 OpenAPI 3.1 + 内置 API Client + llms.txt)",
+  "mounted": true,
+  "sitePath": "sites/scalar",
+  "subsiteRepoUrl": "https://github.com/page2401/scalar",
+  "previewUrl": "https://page.2401.xyz/scalar/",
+  "websiteUrl": "https://scalar.com/",
+  "githubUrl": "https://github.com/scalar/scalar",
+  "companionGithubUrls": [],
+  "packageUrl": "https://www.npmjs.com/package/@scalar/api-reference",
+  "ecosystem": "vue",
+  "tags": [
+    "openapi",
+    "api-reference",
+    "vue3",
+    "interactive-playground",
+    "llms-txt",
+    "ai-native"
+  ],
+  "lifecycle": {
+    "startedAt": "2023-09-29",
+    "activePeriod": "2023–至今爆发式增长（迅速成为 FastAPI / Hono / Elysia / NestJS / Nitro 现代后端框架内置或首选的 Swagger UI 替代标杆）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2023-09 · 新一代高颜值交互式 OpenAPI 3.1 参考文档与内置 HTTP 调试台标杆"
+  },
+  "libs": {
+    "runtime": "Universal Browser / Node.js / Edge（单 HTML 挂载或嵌入 Vue / React / Astro / VitePress）",
+    "bundler": "Node 构建合并 OpenAPI 3.1 + @scalar/api-reference 1.85 ESM 分片打包",
+    "uiFramework": "Vue 3 (组合式 API 构建核心渲染层，并提供 @scalar/api-reference-react 跨框架封装)",
+    "markdownEngine": "OpenAPI 3.0 / 3.1 JSON/YAML Schema 驱动 + 内嵌 GFM 描述解析",
+    "codeHighlight": "CodeMirror 6 + @scalar/snippetz (25+ 语言请求代码生成)",
+    "searchEngine": "内置客户端 Fuse.js 端点/Schema 模态检索 (⌘K) + llms.txt 导出",
+    "mathLib": "本地 KaTeX 0.19.1 自动扫描扩展",
+    "diagramLib": "本地 mermaid@12.3.0 矢量图扩展 + OpenAPI 数据模型树",
+    "coreLibs": [
+      "@scalar/api-reference",
+      "@scalar/api-client",
+      "@scalar/openapi-parser",
+      "@scalar/snippetz",
+      "vue"
+    ],
+    "pinnedPackages": {
+      "@scalar/api-reference": "1.85.0",
+      "js-yaml": "4.1.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "终结陈旧 Swagger UI 的现代开源标杆：三栏式高密度交互布局 + 开箱即用离线 API Client 调试器 + 25+ 语言代码生成",
+    "stack": "OpenAPI 3.1 Spec + @scalar/api-reference (Vue 3 内核) + @scalar/api-client",
+    "directoryModel": "以 openapi.yaml / openapi.json 的 tags 与 paths 自动派生左侧树状分组，而非传统文件夹 *.md 路由",
+    "calloutDialect": "主要通过 OpenAPI description 字段内的标准 Markdown 及 x-scalar-* 扩展字段表达接口契约告警",
+    "diagramAndMath": "专精 REST / OpenAPI 交互沙盒与请求代码拼装，工程实践中常作为插件嵌入 VitePress、Starlight、Docusaurus 或 Fumadocs"
+  },
+  "github": {
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "scalar/scalar",
+    "url": "https://github.com/scalar/scalar",
+    "role": "",
+    "description": "Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2023-08-16T13:42:32Z",
+    "createdYear": 2023,
+    "pushedAt": "2026-11-30T10:49:45Z",
+    "updatedAt": "2026-11-30T10:38:22Z",
+    "stars": 16478,
+    "forks": 984,
+    "openIssues": 3,
+    "totalCommits": 8344,
+    "peakYear": 2026,
+    "peakCommits": 2624,
+    "latestRelease": {
+      "tagName": "release-2026-11-26-b4a8e17",
+      "publishedAt": "2026-11-26T17:03:28Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "release-2026-11-26-b4a8e17",
+        "publishedAt": "2026-11-26T17:03:28Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-25-2f1bf7b",
+        "publishedAt": "2026-11-25T11:35:11Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-22-d43558d",
+        "publishedAt": "2026-11-22T22:42:19Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-20-6cc3db1",
+        "publishedAt": "2026-11-20T05:35:06Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-19-8abbb53",
+        "publishedAt": "2026-11-19T22:22:40Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 1203,
+      "2024": 2436,
+      "2025": 2081,
+      "2026": 2624
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-30T08:28:40.128Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 353,
+    "totalFiles": 154,
+    "totalBytes": 11333499,
+    "htmlFiles": 1,
+    "htmlBytes": 3565,
+    "jsFiles": 128,
+    "jsBytes": 10636900,
+    "jsGzipBytes": 3111039,
+    "cssFiles": 2,
+    "cssBytes": 379744,
+    "cssGzipBytes": 58842,
+    "otherBytes": 313290,
+    "entryHtmlBytes": 3565,
+    "proseScriptCount": 4,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Scalar Fuse.js 模态检索 (openapi.json)",
+    "hasLlmsTxt": true,
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 0.15,
+      "estimatedHtmlTokens": 891,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": true,
+      "agentTier": "native-llms",
+      "note": "构建期原生直出 /llms.txt 与 /llms-full.txt 纯净语料，AI Agent 可绕过 0.15× HTML 水合膨胀实现 1.0× 零噪点摄取"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 2408,
+      "proseReadyMs": 3478,
+      "warmNavMs": 59,
+      "diagramReadyMs": 3478,
+      "proseTransferBytes": 2803434,
+      "proseRequests": 47
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Scalar Fuse.js 模态检索 (⌘K)",
+      "indexBytes": 21846,
+      "indexFiles": 1,
+      "cjkStrategy": "内存解析 openapi.json (Endpoints + Tags + Schemas) + Fuse.js 模糊匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Scalar 直接基于同源 openapi.json 构建内存索引，⌘K 搜索框同时覆盖 REST 端点路径、Schema 字段及内嵌中文 Markdown 章节"
+    }
+  }
+}
