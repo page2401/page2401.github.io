@@ -1214,7 +1214,7 @@
         "gfmAlerts": "默认仅启用基础 remark-gfm（> [!NOTE] / [!CAUTION] 退化为普通引用块）",
         "mermaid": "内置 remarkMdxMermaid 将 ```mermaid 编译为 <Mermaid chart=\"...\" /> + 本地 mermaid@12.3",
         "math": "remark-math@6 + 前置函数注入 rehype-katex@7（绕过内置 Shiki 抢占）+ 本地 KaTeX 0.19",
-        "buildArtifact": "Next.js 16 Turbopack 静态导出至 out/（零外部 CDN 请求）"
+        "buildArtifact": "Next.js 16 静态导出至 out/（含内置 <TypeTable> 接口属性面板与 <Files> 交互目录树）"
       },
       "docs": {
         "index": {
@@ -1615,6 +1615,7 @@
       ],
       "configFiles": [
         "conf.py",
+        "benchmark_api.py",
         "_static/vendor/mermaid-esm.mjs",
         "_static/custom.css"
       ],
@@ -1646,7 +1647,7 @@
         "gfmAlerts": "myst-parser 5.2 (mdit-py-plugins 0.7) 新增内置 'alert' 扩展，零插件原生渲染全部 5 类 GFM 警报！",
         "mermaid": "sphinxcontrib-mermaid 2.1 ```{mermaid} 指令（带图题编号）+ 本地 ES 模块桥接 mermaid@12.3.0",
         "math": "杀手级学术能力：$$...$$ (label) / ```{math} :label: 自动公式编号 + {eq} 交叉引用 + 本地 MathJax 3 SVG",
-        "buildArtifact": "Python 3.12 极速编译至 _build/dirhtml（内置中文全文检索索引，零外部 CDN 请求）"
+        "buildArtifact": "Sphinx 9 + autodoc/napoleon/viewcode 源码反射卡片与 [source] 双向跳转"
       },
       "docs": {
         "index": {
@@ -2382,6 +2383,7 @@
       ],
       "configFiles": [
         ".dumirc.ts",
+        "src/RouteBadge/index.tsx",
         ".dumi/global.ts",
         ".dumi/global.less",
         ".dumi/theme/builtins/SourceCode/index.tsx"
@@ -2412,7 +2414,7 @@
         "gfmAlerts": "默认未内置 GFM Alert 解析插件，原样 > [!NOTE] 退化为普通引用块并露出标记文本",
         "mermaid": "覆写 .dumi/theme/builtins/SourceCode 拦截 mermaid 代码块 + 本地打包 mermaid@12.3.0",
         "math": "extraRemarkPlugins (remark-math@5) + rehype-katex@6 构建期预渲染 + 本地 KaTeX 0.19 字体",
-        "buildArtifact": "Umi 4 + Webpack 5 编译至 dist/（自动拆分 meta__docs.*.async.js 离线中英全文索引）"
+        "buildArtifact": "Umi 4 + apiParser (<API> 自动抽取 TS Props 表) + Live TSX 实时组件沙盒"
       },
       "docs": {
         "index": {
@@ -3076,7 +3078,7 @@
         "gfmAlerts": "未内置 GFM Alert 插件，原样 > [!NOTE] 退化为普通 blockquote",
         "mermaid": "通过 parameters.docs.components.code 拦截 language-mermaid 围栏交由本地 mermaid@12.3.0 渲染",
         "math": "避开 Stage 1 Acorn 花括号冲突后，由 Stage 2 rehype-katex + 本地 KaTeX 0.19 WOFF2 静态渲染",
-        "buildArtifact": "Vite 8 双管线输出至 storybook-static/（disableTelemetry + postbuild 零外链审计）"
+        "buildArtifact": "Vite 8 双管线 + <Canvas>/<Controls> 实时调参台 + <ArgTypes> 自动属性表"
       },
       "docs": {
         "index": {
