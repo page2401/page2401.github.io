@@ -62,7 +62,7 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-11-23T11:47:11.123Z",
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "withastro/starlight",
     "url": "https://github.com/withastro/starlight",
@@ -74,20 +74,25 @@
     "isArchived": false,
     "createdAt": "2023-03-16T15:55:33Z",
     "createdYear": 2023,
-    "pushedAt": "2026-11-23T11:35:54Z",
-    "updatedAt": "2026-11-23T09:15:02Z",
-    "stars": 9641,
-    "forks": 1096,
-    "openIssues": 10,
-    "totalCommits": 3945,
+    "pushedAt": "2026-11-27T08:26:58Z",
+    "updatedAt": "2026-11-30T08:25:53Z",
+    "stars": 9679,
+    "forks": 1100,
+    "openIssues": 11,
+    "totalCommits": 3958,
     "peakYear": 2023,
     "peakCommits": 1336,
     "latestRelease": {
-      "tagName": "@astrojs/starlight@0.43.1",
-      "publishedAt": "2026-11-13T20:43:02Z",
+      "tagName": "@astrojs/starlight@0.43.2",
+      "publishedAt": "2026-11-26T11:15:16Z",
       "isPrerelease": false
     },
     "recentReleases": [
+      {
+        "tagName": "@astrojs/starlight@0.43.2",
+        "publishedAt": "2026-11-26T11:15:16Z",
+        "isPrerelease": false
+      },
       {
         "tagName": "@astrojs/starlight@0.43.1",
         "publishedAt": "2026-11-13T20:43:02Z",
@@ -106,11 +111,6 @@
       {
         "tagName": "@astrojs/starlight@0.42.11",
         "publishedAt": "2026-11-12T14:03:05Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "@astrojs/starlight-docsearch@0.8.1",
-        "publishedAt": "2026-11-06T18:13:21Z",
         "isPrerelease": false
       }
     ],
@@ -133,7 +133,7 @@
       "2023": 1336,
       "2024": 1272,
       "2025": 706,
-      "2026": 631
+      "2026": 644
     },
     "companionRepos": [
       {
@@ -147,12 +147,12 @@
         "isArchived": false,
         "createdAt": "2021-03-15T17:19:47Z",
         "createdYear": 2021,
-        "pushedAt": "2026-11-23T11:47:04Z",
-        "updatedAt": "2026-11-23T11:30:19Z",
-        "stars": 64144,
-        "forks": 3914,
-        "openIssues": 26,
-        "totalCommits": 15468,
+        "pushedAt": "2026-11-30T10:53:42Z",
+        "updatedAt": "2026-11-30T09:30:21Z",
+        "stars": 64337,
+        "forks": 3944,
+        "openIssues": 44,
+        "totalCommits": 15483,
         "peakYear": 2023,
         "peakCommits": 3622,
         "latestRelease": {
@@ -206,7 +206,7 @@
           "2023": 3622,
           "2024": 2797,
           "2025": 1373,
-          "2026": 2224
+          "2026": 2239
         }
       }
     ]

@@ -20,7 +20,7 @@ description: "预留扩展位 sites/hexo：中文静态技术博客启蒙框架�
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/hexo.json`](./hexo.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-23`）
+> 独立结构化元数据文件：[`docs/sites/hexo.json`](./hexo.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "预留扩展位 sites/hexo：中文静态技术博客启蒙框架�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`hexojs/hexo`](https://github.com/hexojs/hexo) | `2012-09-23` | `2026-10-26` | ★ 41,782 | 3,769 | `2013` (1,136) | `v8.1.2` (2026-05-06) |
+| [`hexojs/hexo`](https://github.com/hexojs/hexo) | `2012-09-23` | `2026-10-26` | ★ 41,784 | 3,769 | `2013` (1,136) | `v8.1.2` (2026-05-06) |
 
 ### GitHub 主分支历年提交活跃度表（`2012–2026`）
 

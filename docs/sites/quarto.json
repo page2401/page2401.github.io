@@ -63,7 +63,7 @@
     "diagramAndMath": "内置一等公民 ```{mermaid} 代码块与 Pandoc $$...$$ {#eq-id} 公式自动编号交叉引用"
   },
   "github": {
-    "fetchedAt": "2026-11-29T09:50:46.132Z",
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "quarto-dev/quarto-cli",
     "url": "https://github.com/quarto-dev/quarto-cli",
@@ -75,12 +75,12 @@
     "isArchived": false,
     "createdAt": "2020-09-25T13:25:46Z",
     "createdYear": 2020,
-    "pushedAt": "2026-11-27T15:48:29Z",
-    "updatedAt": "2026-11-29T06:26:25Z",
-    "stars": 6221,
+    "pushedAt": "2026-11-30T10:09:08Z",
+    "updatedAt": "2026-11-30T10:49:57Z",
+    "stars": 6224,
     "forks": 496,
     "openIssues": 1888,
-    "totalCommits": 20949,
+    "totalCommits": 20950,
     "peakYear": 2021,
     "peakCommits": 5369,
     "latestRelease": {
@@ -134,7 +134,7 @@
       "2023": 4402,
       "2024": 2622,
       "2025": 1883,
-      "2026": 938
+      "2026": 939
     }
   },
   "benchmark": {

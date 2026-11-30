@@ -21,7 +21,7 @@ description: "对应子模块 sites/vitepress-v2：Vite 8 Rolldown 3.4 倍提速
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/vitepress-v2.json`](./vitepress-v2.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-23`）
+> 独立结构化元数据文件：[`docs/sites/vitepress-v2.json`](./vitepress-v2.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -48,7 +48,7 @@ description: "对应子模块 sites/vitepress-v2：Vite 8 Rolldown 3.4 倍提速
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`vuejs/vitepress`](https://github.com/vuejs/vitepress) | `2020-04-30` | `2026-11-12` | ★ 18,521 | 2,958 | `2023` (824) | `v2.0.0-alpha.21` (2026-10-25) |
+| [`vuejs/vitepress`](https://github.com/vuejs/vitepress) | `2020-04-30` | `2026-11-12` | ★ 18,538 | 2,958 | `2023` (824) | `v2.0.0-alpha.21` (2026-10-25) |
 
 ### GitHub 主分支历年提交活跃度表（`2020–2026`）
 

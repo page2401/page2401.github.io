@@ -20,7 +20,7 @@ description: "实测子模块 sites/sveltepress：基于 Svelte 5 Runes + Svelte
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/sveltepress.json`](./sveltepress.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+> 独立结构化元数据文件：[`docs/sites/sveltepress.json`](./sveltepress.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,8 +47,8 @@ description: "实测子模块 sites/sveltepress：基于 Svelte 5 Runes + Svelte
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`SveltePress/sveltepress`](https://github.com/SveltePress/sveltepress) | `2022-12-23` | `2026-11-29` | ★ 538 | 2,058 | `2023` (1,020) | `@sveltepress/cli@0.5.2` (2026-11-25) |
-| [`sveltejs/kit`](https://github.com/sveltejs/kit) | `2020-10-15` | `2026-11-27` | ★ 20,931 | 8,067 | `2022` (2,118) | `@sveltejs/adapter-node@6.0.6` (2026-11-25) |
+| [`SveltePress/sveltepress`](https://github.com/SveltePress/sveltepress) | `2022-12-23` | `2026-11-30` | ★ 538 | 2,067 | `2023` (1,020) | `@sveltepress/theme-default@8.12.3` (2026-11-30) |
+| [`sveltejs/kit`](https://github.com/sveltejs/kit) | `2020-10-15` | `2026-11-29` | ★ 20,932 | 8,068 | `2022` (2,118) | `@sveltejs/adapter-node@6.0.6` (2026-11-25) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2020–2026`）
 
@@ -60,7 +60,7 @@ description: "实测子模块 sites/sveltepress：基于 Svelte 5 Runes + Svelte
 | `2023` | 1,020 | 1,145 | **2,165** | `███████████████░` |
 | `2024` | 222 | 615 | **837** | `██████░░░░░░░░░░` |
 | `2025` | 164 | 738 | **902** | `██████░░░░░░░░░░` |
-| `2026` | 531 | 1,673 | **2,204** | `████████████████` |
+| `2026` | 540 | 1,674 | **2,214** | `████████████████` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与实测工程发现（自描述）

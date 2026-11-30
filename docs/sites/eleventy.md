@@ -20,7 +20,7 @@ description: "预留扩展位 sites/eleventy：前端纯粹主义者的最爱：
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/eleventy.json`](./eleventy.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-23`）
+> 独立结构化元数据文件：[`docs/sites/eleventy.json`](./eleventy.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "预留扩展位 sites/eleventy：前端纯粹主义者的最爱：
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`11ty/buildawesome`](https://github.com/11ty/buildawesome) | `2017-11-27` | `2026-11-20` | ★ 20,055 | 3,972 | `2024` (597) | `v3.1.8` (2026-11-03) |
+| [`11ty/buildawesome`](https://github.com/11ty/buildawesome) | `2017-11-27` | `2026-11-27` | ★ 20,064 | 3,972 | `2024` (597) | `v3.1.8` (2026-11-03) |
 
 ### GitHub 主分支历年提交活跃度表（`2017–2026`）
 

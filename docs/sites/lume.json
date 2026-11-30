@@ -64,24 +64,24 @@
     "diagramAndMath": "官方标准库自带 `import katex from \"lume/plugins/katex.ts\"` 与 `pagefind()` 插件，体验极丝滑"
   },
   "github": {
-    "fetchedAt": "2026-11-23T11:47:11.123Z",
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "lumeland/lume",
     "url": "https://github.com/lumeland/lume",
     "role": "Lume 官方源码仓库",
-    "description": "🔥🪰 Static site generator for Deno",
+    "description": "🔥🪰 Fast and flexible static site generator",
     "primaryLanguage": "TypeScript",
     "license": "MIT",
     "defaultBranch": "main",
     "isArchived": false,
     "createdAt": "2020-09-07T19:20:28Z",
     "createdYear": 2020,
-    "pushedAt": "2026-11-22T22:38:56Z",
-    "updatedAt": "2026-11-23T04:50:21Z",
-    "stars": 2284,
+    "pushedAt": "2026-11-29T00:08:32Z",
+    "updatedAt": "2026-11-29T04:20:30Z",
+    "stars": 2286,
     "forks": 123,
     "openIssues": 45,
-    "totalCommits": 4614,
+    "totalCommits": 4624,
     "peakYear": 2021,
     "peakCommits": 957,
     "latestRelease": {
@@ -135,7 +135,7 @@
       "2023": 716,
       "2024": 612,
       "2025": 609,
-      "2026": 675
+      "2026": 685
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/lume",

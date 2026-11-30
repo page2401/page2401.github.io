@@ -65,7 +65,7 @@
     "diagramAndMath": "构建产物默认输出至 `output/`（告别下划线 `_site`）；在含大量 `{` / `{{` 的数学或代码页可通过 `template_engine: none` 精准关闭模板预解析"
   },
   "github": {
-    "fetchedAt": "2026-11-29T13:45:47.126Z",
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "bridgetownrb/bridgetown",
     "url": "https://github.com/bridgetownrb/bridgetown",

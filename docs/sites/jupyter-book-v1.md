@@ -20,7 +20,7 @@ description: "实测子模块 sites/jupyter-book-v1：基于 Python Sphinx + MyS
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/jupyter-book-v1.json`](./jupyter-book-v1.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+> 独立结构化元数据文件：[`docs/sites/jupyter-book-v1.json`](./jupyter-book-v1.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -49,7 +49,7 @@ description: "实测子模块 sites/jupyter-book-v1：基于 Python Sphinx + MyS
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | [`jupyter-book/jupyter-book`](https://github.com/jupyter-book/jupyter-book) | `2018-06-14` | `2026-11-25` | ★ 4,296 | 217 | `2025` (95) | `v2.2.0` (2026-11-25) |
 | [`executablebooks/MyST-NB`](https://github.com/executablebooks/MyST-NB) | `2020-02-18` | `2026-11-02` | ★ 242 | 455 | `2020` (225) | `v1.4.0` (2026-03-02) |
-| [`executablebooks/sphinx-book-theme`](https://github.com/executablebooks/sphinx-book-theme) | `2020-03-02` | `2026-11-02` | ★ 494 | 896 | `2020` (447) | `v1.4.0` (2026-07-19) |
+| [`executablebooks/sphinx-book-theme`](https://github.com/executablebooks/sphinx-book-theme) | `2020-03-02` | `2026-11-02` | ★ 495 | 896 | `2020` (447) | `v1.4.0` (2026-07-19) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2018–2026`）
 

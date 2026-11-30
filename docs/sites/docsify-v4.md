@@ -21,7 +21,7 @@ description: "对应子模块 sites/docsify-v4：零编译运行时经典版、2
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/docsify-v4.json`](./docsify-v4.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-23`）
+> 独立结构化元数据文件：[`docs/sites/docsify-v4.json`](./docsify-v4.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -48,7 +48,7 @@ description: "对应子模块 sites/docsify-v4：零编译运行时经典版、2
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`docsifyjs/docsify`](https://github.com/docsifyjs/docsify) | `2016-11-20` | `2026-11-14` | ★ 31,609 | 2,025 | `2017` (657) | `v5.1.0` (2026-10-30) |
+| [`docsifyjs/docsify`](https://github.com/docsifyjs/docsify) | `2016-11-20` | `2026-11-29` | ★ 31,611 | 2,025 | `2017` (657) | `v5.1.0` (2026-10-30) |
 
 ### GitHub 主分支历年提交活跃度表（`2016–2026`）
 

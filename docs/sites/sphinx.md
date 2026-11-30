@@ -20,7 +20,7 @@ description: "预留扩展位 sites/sphinx：Python 官方与 Linux 内核同款
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/sphinx.json`](./sphinx.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-23`）
+> 独立结构化元数据文件：[`docs/sites/sphinx.json`](./sphinx.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -35,7 +35,7 @@ description: "预留扩展位 sites/sphinx：Python 官方与 Linux 内核同款
 | **高亮与全文检索** | Pygments · Sphinx 内置静态语言分词全文索引 |
 | **数学公式与流程图库** | sphinx.ext.mathjax（原生内置 amsmath 编号与公式交叉引用！） ； sphinxcontrib-mermaid |
 | **核心依赖库 (Core Libs)** | `sphinx`、`docutils`、`myst-parser`、`markdown-it-py`、`pygments`、`jinja2` |
-| **本子站实测锁定版本** | `sphinx@9.1.1` · `myst-parser@5.2.0` · `furo@2025.12.19` · `sphinx-design@0.8.0` · `sphinxcontrib-mermaid@2.1.1` · `docutils@0.22.4` · `markdown-it-py@4.3.0` · `mdit-py-plugins@0.7.0` · `pygments@2.21.0` |
+| **本子站实测锁定版本** | `sphinx@9.1.1` · `myst-parser@5.2.0` · `furo@2025.12.19` · `sphinx-design@0.8.0` · `sphinxcontrib-mermaid@2.1.1` · `docutils@0.22.4` · `pygments@2.21.0` |
 
 ### ⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（`benchmark` 节点）
 
@@ -47,8 +47,8 @@ description: "预留扩展位 sites/sphinx：Python 官方与 Linux 内核同款
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) | `2015-01-02` | `2026-11-23` | ★ 8,104 | 22,461 | `2018` (2,633) | `v9.2.0` (2026-10-21) |
-| [`executablebooks/MyST-Parser`](https://github.com/executablebooks/MyST-Parser) | `2020-02-13` | `2026-11-16` | ★ 904 | 594 | `2020` (209) | `v5.2.0` (2026-11-10) |
+| [`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) | `2015-01-02` | `2026-11-30` | ★ 8,104 | 22,461 | `2018` (2,633) | `v9.2.0` (2026-10-21) |
+| [`executablebooks/MyST-Parser`](https://github.com/executablebooks/MyST-Parser) | `2020-02-13` | `2026-11-26` | ★ 907 | 596 | `2020` (209) | `v5.2.0` (2026-11-10) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2015–2026`）
 
@@ -65,7 +65,7 @@ description: "预留扩展位 sites/sphinx：Python 官方与 Linux 内核同款
 | `2023` | 692 | 95 | **787** | `█████░░░░░░░░░░░` |
 | `2024` | 1,146 | 49 | **1,195** | `███████░░░░░░░░░` |
 | `2025` | 775 | 17 | **792** | `█████░░░░░░░░░░░` |
-| `2026` | 62 | 65 | **127** | `█░░░░░░░░░░░░░░░` |
+| `2026` | 62 | 67 | **129** | `█░░░░░░░░░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

@@ -20,7 +20,7 @@ description: "预留扩展位 sites/fumadocs：Shadcn UI 时代的 Next.js 新�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/fumadocs.json`](./fumadocs.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-23`）
+> 独立结构化元数据文件：[`docs/sites/fumadocs.json`](./fumadocs.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "预留扩展位 sites/fumadocs：Shadcn UI 时代的 Next.js 新�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`fuma-nama/fumadocs`](https://github.com/fuma-nama/fumadocs) | `2023-07-03` | `2026-11-22` | ★ 13,697 | 6,343 | `2024` (1,927) | `fumadocs@16.19.7` (2026-11-22) |
+| [`fuma-nama/fumadocs`](https://github.com/fuma-nama/fumadocs) | `2023-07-03` | `2026-11-30` | ★ 13,740 | 6,359 | `2024` (1,927) | `fumadocs-typescript@5.6.3` (2026-11-30) |
 
 ### GitHub 主分支历年提交活跃度表（`2023–2026`）
 
@@ -56,7 +56,7 @@ description: "预留扩展位 sites/fumadocs：Shadcn UI 时代的 Next.js 新�
 | `2023` | **1,223** | 63.5% | `██████████░░░░░░` | 🟢 高频活跃 |
 | `2024` | **1,927** | 100.0% | `████████████████` | 🔥 历史最高峰 |
 | `2025` | **1,729** | 89.7% | `██████████████░░` | 🟢 高频活跃 |
-| `2026` | **1,464** | 76.0% | `████████████░░░░` | 🟢 高频活跃 |
+| `2026` | **1,480** | 76.8% | `████████████░░░░` | 🟢 高频活跃 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

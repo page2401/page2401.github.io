@@ -20,7 +20,7 @@ description: "图鉴档案 sites/fern：与 Mintlify 并驾齐驱的 API 优先�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/fern.json`](./fern.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+> 独立结构化元数据文件：[`docs/sites/fern.json`](./fern.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -40,7 +40,7 @@ description: "图鉴档案 sites/fern：与 Mintlify 并驾齐驱的 API 优先�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`fern-api/fern`](https://github.com/fern-api/fern) | `2022-04-01` | `2026-11-28` | ★ 3,844 | 18,604 | `2026` (7,663) | `5.23.3` (2026-05-12) |
+| [`fern-api/fern`](https://github.com/fern-api/fern) | `2022-04-01` | `2026-11-30` | ★ 3,844 | 18,604 | `2026` (7,663) | `5.23.3` (2026-05-12) |
 
 ### GitHub 主分支历年提交活跃度表（`2022–2026`）
 

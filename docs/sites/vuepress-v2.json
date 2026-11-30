@@ -63,7 +63,7 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-11-23T11:47:11.123Z",
+    "fetchedAt": "2026-11-30T10:57:25.916Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "vuepress/core",
     "url": "https://github.com/vuepress/core",
@@ -75,16 +75,21 @@
     "isArchived": false,
     "createdAt": "2020-05-06T13:00:22Z",
     "createdYear": 2020,
-    "pushedAt": "2026-11-23T10:01:59Z",
-    "updatedAt": "2026-11-20T08:37:40Z",
-    "stars": 2833,
+    "pushedAt": "2026-11-26T05:06:58Z",
+    "updatedAt": "2026-11-30T09:36:31Z",
+    "stars": 2835,
     "forks": 884,
-    "openIssues": 11,
-    "totalCommits": 2071,
+    "openIssues": 22,
+    "totalCommits": 2081,
     "peakYear": 2021,
     "peakCommits": 705,
     "latestRelease": null,
     "recentReleases": [
+      {
+        "tagName": "v2.0.0-rc.33",
+        "publishedAt": "2026-11-25T09:56:39Z",
+        "isPrerelease": true
+      },
       {
         "tagName": "v2.0.0-rc.32",
         "publishedAt": "2026-11-12T03:59:44Z",
@@ -103,11 +108,6 @@
       {
         "tagName": "v2.0.0-rc.29",
         "publishedAt": "2026-05-08T06:14:11Z",
-        "isPrerelease": true
-      },
-      {
-        "tagName": "v2.0.0-rc.28",
-        "publishedAt": "2026-04-01T06:14:00Z",
         "isPrerelease": true
       }
     ],
@@ -130,7 +130,7 @@
       "2023": 150,
       "2024": 217,
       "2025": 47,
-      "2026": 67
+      "2026": 77
     },
     "companionRepos": [
       {
@@ -144,16 +144,21 @@
         "isArchived": false,
         "createdAt": "2023-09-05T16:57:31Z",
         "createdYear": 2023,
-        "pushedAt": "2026-11-23T09:06:20Z",
+        "pushedAt": "2026-11-30T08:51:54Z",
         "updatedAt": "2026-11-09T15:05:36Z",
         "stars": 61,
         "forks": 90,
-        "openIssues": 17,
-        "totalCommits": 1511,
+        "openIssues": 16,
+        "totalCommits": 1535,
         "peakYear": 2024,
         "peakCommits": 674,
         "latestRelease": null,
         "recentReleases": [
+          {
+            "tagName": "v2.0.0-rc.142",
+            "publishedAt": "2026-11-26T03:23:23Z",
+            "isPrerelease": true
+          },
           {
             "tagName": "v2.0.0-rc.141",
             "publishedAt": "2026-11-23T01:15:09Z",
@@ -172,11 +177,6 @@
           {
             "tagName": "v2.0.0-rc.138",
             "publishedAt": "2026-11-13T08:03:00Z",
-            "isPrerelease": true
-          },
-          {
-            "tagName": "v2.0.0-rc.137",
-            "publishedAt": "2026-09-28T05:03:28Z",
             "isPrerelease": true
           }
         ],
@@ -199,7 +199,7 @@
           "2023": 7,
           "2024": 674,
           "2025": 466,
-          "2026": 364
+          "2026": 388
         }
       }
     ]

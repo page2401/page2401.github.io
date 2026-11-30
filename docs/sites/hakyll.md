@@ -20,7 +20,7 @@ description: "实测子模块 sites/hakyll：纯函数式 Haskell Monad EDSL 静
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/hakyll.json`](./hakyll.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+> 独立结构化元数据文件：[`docs/sites/hakyll.json`](./hakyll.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -48,7 +48,7 @@ description: "实测子模块 sites/hakyll：纯函数式 Haskell Monad EDSL 静
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | [`jaspervdj/hakyll`](https://github.com/jaspervdj/hakyll) | `2009-12-02` | `2026-11-17` | ★ 2,878 | 2,134 | `2011` (359) | — |
-| [`jgm/pandoc`](https://github.com/jgm/pandoc) | `2010-03-20` | `2026-11-29` | ★ 47,125 | 19,906 | `2017` (2,142) | `3.14` (2026-11-12) |
+| [`jgm/pandoc`](https://github.com/jgm/pandoc) | `2010-03-20` | `2026-11-30` | ★ 47,139 | 19,934 | `2017` (2,142) | `3.14` (2026-11-12) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2009–2026`）
 
@@ -71,7 +71,7 @@ description: "实测子模块 sites/hakyll：纯函数式 Haskell Monad EDSL 静
 | `2023` | 42 | 917 | **959** | `███████░░░░░░░░░` |
 | `2024` | 48 | 831 | **879** | `██████░░░░░░░░░░` |
 | `2025` | 35 | 729 | **764** | `██████░░░░░░░░░░` |
-| `2026` | 23 | 1,248 | **1,271** | `█████████░░░░░░░` |
+| `2026` | 23 | 1,276 | **1,299** | `█████████░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与实测工程发现（`Hakyll` vs `Quarto` / 配置驱动型 SSG）

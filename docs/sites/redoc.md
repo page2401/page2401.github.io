@@ -20,7 +20,7 @@ description: "已挂载实测子站 sites/redoc：奠定三栏式 OpenAPI 参考
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/redoc.json`](./redoc.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+> 独立结构化元数据文件：[`docs/sites/redoc.json`](./redoc.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -35,7 +35,7 @@ description: "已挂载实测子站 sites/redoc：奠定三栏式 OpenAPI 参考
 | **高亮与全文检索** | 内置静态语法高亮 + x-codeSamples 多语言面板 · 内置客户端接口路径、参数与章节关键字检索 |
 | **数学公式与流程图库** | 本地 KaTeX 0.19.1 自动扫描扩展 + oneOf/discriminator 契约树 ； 本地 mermaid@12.3.0 原地矢量 SVG 渲染 + 深层嵌套 Schema 折叠树 |
 | **核心依赖库 (Core Libs)** | `redoc`、`@redocly/cli`、`react`、`katex`、`mermaid` |
-| **本子站实测锁定版本** | `redoc@3.2.0` · `@redocly/cli@2.84.0` · `js-yaml@4.1.0` · `katex@0.19.1` · `mermaid@12.3.0` |
+| **本子站实测锁定版本** | `redoc@3.2.0` · `@redocly/cli@2.84.0` · `katex@0.19.1` · `mermaid@12.3.0` |
 
 ### ⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（`benchmark` 节点）
 
@@ -47,8 +47,8 @@ description: "已挂载实测子站 sites/redoc：奠定三栏式 OpenAPI 参考
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`Redocly/redoc`](https://github.com/Redocly/redoc) | `2015-10-30` | `2026-11-20` | ★ 26,035 | 2,685 | `2016` (674) | `redoc@3.2.0` (2026-11-19) |
-| [`Redocly/redocly-cli`](https://github.com/Redocly/redocly-cli) | `2019-09-10` | `2026-11-27` | ★ 1,564 | 2,593 | `2026` (701) | `@redocly/platform-integration@2.84.0` (2026-11-26) |
+| [`Redocly/redoc`](https://github.com/Redocly/redoc) | `2015-10-30` | `2026-11-20` | ★ 26,037 | 2,685 | `2016` (674) | `redoc@3.2.0` (2026-11-19) |
+| [`Redocly/redocly-cli`](https://github.com/Redocly/redocly-cli) | `2019-09-10` | `2026-11-30` | ★ 1,566 | 2,595 | `2026` (703) | `@redocly/recheck@2.85.0` (2026-11-30) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2015–2026`）
 
@@ -65,7 +65,7 @@ description: "已挂载实测子站 sites/redoc：奠定三栏式 OpenAPI 参考
 | `2023` | 53 | 221 | **274** | `██████░░░░░░░░░░` |
 | `2024` | 35 | 260 | **295** | `██████░░░░░░░░░░` |
 | `2025` | 33 | 376 | **409** | `█████████░░░░░░░` |
-| `2026` | 52 | 701 | **753** | `████████████████` |
+| `2026` | 52 | 703 | **755** | `████████████████` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界（`Redoc` vs `Scalar` & `Markdoc` 渊源）

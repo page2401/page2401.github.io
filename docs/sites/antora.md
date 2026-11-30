@@ -20,7 +20,7 @@ description: "实测子模块 sites/antora：彻底跳出 Markdown 方言碎片�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/antora.json`](./antora.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-29`）
+> 独立结构化元数据文件：[`docs/sites/antora.json`](./antora.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,8 +47,8 @@ description: "实测子模块 sites/antora：彻底跳出 Markdown 方言碎片�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`asciidoctor/asciidoctor.js`](https://github.com/asciidoctor/asciidoctor.js) | `2013-05-19` | `2026-11-17` | ★ 808 | 1,833 | `2026` (342) | `v4.3.0` (2026-11-17) |
-| [`asciidoctor/asciidoctor`](https://github.com/asciidoctor/asciidoctor) | `2012-06-01` | `2026-11-28` | ★ 5,229 | 5,918 | `2013` (1,065) | `v2.0.26` (2025-10-24) |
+| [`asciidoctor/asciidoctor.js`](https://github.com/asciidoctor/asciidoctor.js) | `2013-05-19` | `2026-11-17` | ★ 807 | 1,833 | `2026` (342) | `v4.3.0` (2026-11-17) |
+| [`asciidoctor/asciidoctor`](https://github.com/asciidoctor/asciidoctor) | `2012-06-01` | `2026-11-28` | ★ 5,228 | 5,918 | `2013` (1,065) | `v2.0.26` (2025-10-24) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2012–2026`）
 
