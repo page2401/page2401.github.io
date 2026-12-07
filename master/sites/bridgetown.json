@@ -1,0 +1,193 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "bridgetown",
+  "order": 41,
+  "name": "Bridgetown",
+  "versionNote": "v2.2 (Ruby 3.3+ 现代进化分支 · Serbea + Kramdown)",
+  "mounted": true,
+  "sitePath": "sites/bridgetown",
+  "subsiteRepoUrl": "https://github.com/page2401/bridgetown",
+  "previewUrl": "https://page.2401.xyz/bridgetown/",
+  "websiteUrl": "https://www.bridgetownrb.com/",
+  "githubUrl": "https://github.com/bridgetownrb/bridgetown",
+  "companionGithubUrls": [],
+  "packageUrl": "https://rubygems.org/gems/bridgetown",
+  "ecosystem": "python-classic",
+  "tags": [
+    "ssg",
+    "ruby",
+    "serbea",
+    "kramdown",
+    "rouge",
+    "jekyll-fork",
+    "components"
+  ],
+  "lifecycle": {
+    "startedAt": "2020-03-19",
+    "activePeriod": "2020–至今现代迭代（2020 年从 Jekyll 4 主干分叉独立，彻底抛弃历史包袱，升级 Ruby 3.3+、Zeitwerk 自动加载、Roda 全栈路由与 Serbea 管道模板）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2020-03 · Ruby 生态继 Jekyll 之后脱胎换骨的现代化静态/全栈进化分支"
+  },
+  "libs": {
+    "runtime": "Ruby >= 3.3.0 (v2.2 强制要求现代 Ruby 3.3+)",
+    "bundler": "Bridgetown Resource Engine + Zeitwerk (可选挂载 esbuild 前端资产管线)",
+    "uiFramework": "Serbea 模板 (.serb 管道语法) + Ruby ViewComponent 风格组件",
+    "markdownEngine": "Kramdown + kramdown-parser-gfm",
+    "codeHighlight": "Rouge 4.x (服务端纯静态词法高亮)",
+    "searchEngine": "SiteBuilder Ruby 插件构建期生成 search_index.json 离线索引",
+    "mathLib": "Kramdown 数学保护 + 本地 KaTeX 0.19",
+    "diagramLib": "本地 Mermaid 12.3 图表渲染",
+    "coreLibs": [
+      "bridgetown",
+      "serbea",
+      "kramdown",
+      "kramdown-parser-gfm",
+      "rouge"
+    ],
+    "pinnedPackages": {
+      "bridgetown": "2.2.2",
+      "bridgetown-core": "2.2.2",
+      "serbea": "2.4.1",
+      "kramdown": "2.6.1",
+      "kramdown-parser-gfm": "1.1.0",
+      "rouge": "4.7.0",
+      "liquid": "5.4.0",
+      "roda": "3.110.0",
+      "zeitwerk": "2.8.3"
+    }
+  },
+  "matrix": {
+    "tagline": "Jekyll 停滞后的现代 Ruby 答案：将内容收敛进 `src/` 终结根级污染，以 Serbea `{%= %}` 管道模板与强类型 Ruby Component 取代陈旧的 Liquid 4",
+    "stack": "Ruby 3.3 + Bridgetown 2.2 + Serbea + Kramdown + Rouge",
+    "directoryModel": "默认以 `src/` 为纯净源码根（天然隔离根 README.md 与 Gemfile）+ `config/initializers.rb` Ruby DSL 配置",
+    "calloutDialect": "Ruby 组件化标签 `{%= render Callout.new(type: \"warning\", title: \"...\") do %}` 与 Kramdown `{: .callout}` 双轨并存",
+    "diagramAndMath": "构建产物默认输出至 `output/`（告别下划线 `_site`）；在含大量 `{` / `{{` 的数学或代码页可通过 `template_engine: none` 精准关闭模板预解析"
+  },
+  "github": {
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "bridgetownrb/bridgetown",
+    "url": "https://github.com/bridgetownrb/bridgetown",
+    "role": "",
+    "description": "A next-generation progressive site generator & fullstack framework, powered by Ruby",
+    "primaryLanguage": "Ruby",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2020-04-07T03:35:46Z",
+    "createdYear": 2020,
+    "pushedAt": "2026-12-04T19:36:26Z",
+    "updatedAt": "2026-12-02T15:29:50Z",
+    "stars": 1381,
+    "forks": 133,
+    "openIssues": 37,
+    "totalCommits": 1345,
+    "peakYear": 2020,
+    "peakCommits": 418,
+    "latestRelease": {
+      "tagName": "v2.2.2",
+      "publishedAt": "2026-07-06T20:45:15Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v2.2.2",
+        "publishedAt": "2026-07-06T20:45:15Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.2.1",
+        "publishedAt": "2026-06-14T17:23:12Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.2.0",
+        "publishedAt": "2026-05-20T17:27:30Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.1.2",
+        "publishedAt": "2026-03-17T18:51:50Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v2.1.1",
+        "publishedAt": "2026-01-13T02:58:30Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 418,
+      "2021": 248,
+      "2022": 225,
+      "2023": 94,
+      "2024": 140,
+      "2025": 113,
+      "2026": 107
+    }
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T13:40:11.023Z",
+    "buildCommand": "bundle exec bridgetown build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 2162,
+    "totalFiles": 35,
+    "totalBytes": 6239269,
+    "htmlFiles": 8,
+    "htmlBytes": 90424,
+    "jsFiles": 4,
+    "jsBytes": 5823394,
+    "jsGzipBytes": 1673108,
+    "cssFiles": 2,
+    "cssBytes": 38396,
+    "cssGzipBytes": 6637,
+    "otherBytes": 287055,
+    "entryHtmlBytes": 17504,
+    "proseScriptCount": 5,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Bridgetown SiteBuilder 索引",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Bridgetown SiteBuilder 索引 (search_index.json)",
+      "indexBytes": 27263,
+      "indexFiles": 1,
+      "cjkStrategy": "构建期全站快照导出 + 客户端中英子串即时匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "利用编译器构建期规则（Haskell Rules / Ruby SiteBuilder / Sitemap / Liquid）直接输出全站 JSON 快照，客户端中英子串匹配无分词死角"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 408,
+      "proseReadyMs": 874,
+      "warmNavMs": 81,
+      "diagramReadyMs": 1709,
+      "proseTransferBytes": 1693956,
+      "proseRequests": 7
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 3.88,
+      "estimatedHtmlTokens": 22606,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "lean-ssg",
+      "note": "纯净静态语义 HTML（仅 3.88× 标记膨胀），无 RSC Flight 载荷与重型内联脚本，极度友好于网页转 Markdown 提取器"
+    }
+  }
+}

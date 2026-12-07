@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sveltepress 站点与生命周期档案 (SveltePress) — 本站母版 (Pure GFM)</title>
+    <link rel="stylesheet" href="../vendor/katex.min.css" />
+    <style>
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-nav: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --code-bg: #f6f8fa;
+        --link: #0969da;
+      }
+      html.dark, [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg-nav: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --link: #58a6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topbar-title { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .gfm-badge {
+        font-size: 11px;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(9, 105, 218, 0.12);
+        color: var(--link);
+        font-weight: 600;
+      }
+      .topbar-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .topbar-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+      .topbar-nav a:hover, .topbar-nav a.active { color: var(--link); }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3rem;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1, h2, h3 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 1.75rem; margin-top: 0.2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.3rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 85%;
+        background: var(--code-bg);
+        padding: 0.18em 0.38em;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; white-space: normal; }
+      th { background: var(--bg-nav); white-space: nowrap; }
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.2rem 1rem;
+        color: var(--muted);
+        border-left: 4px solid var(--border);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.95rem;
+        margin: 1rem 0;
+        background: var(--bg-nav);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .gfm-alert {
+        margin: 1rem 0;
+        padding: 0.65rem 1rem;
+        border-left: 4px solid #0969da;
+        background: var(--bg-nav);
+        border-radius: 0 6px 6px 0;
+      }
+      .gfm-alert-title { font-weight: 700; font-size: 13.5px; margin-bottom: 0.25rem; }
+      .gfm-alert-note { border-left-color: #0969da; }
+      .gfm-alert-note .gfm-alert-title { color: #0969da; }
+      .gfm-alert-tip { border-left-color: #1a7f37; }
+      .gfm-alert-tip .gfm-alert-title { color: #1a7f37; }
+      .gfm-alert-important { border-left-color: #8250df; }
+      .gfm-alert-important .gfm-alert-title { color: #8250df; }
+      .gfm-alert-warning { border-left-color: #9a6700; }
+      .gfm-alert-warning .gfm-alert-title { color: #9a6700; }
+      .gfm-alert-caution { border-left-color: #d1242f; }
+      .gfm-alert-caution .gfm-alert-title { color: #d1242f; }
+      .gfm-alert p:last-child { margin-bottom: 0; }
+      .gfm-math-block { overflow-x: auto; padding: 0.5rem 0; text-align: center; }
+      .gfm-mermaid {
+        margin: 1.25rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-nav);
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>★ 本站母版 (docs/sites/sveltepress.md)</span>
+        <span class="gfm-badge">Pure GFM 参考基准</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/master/">母版首页</a>
+        <a href="/master/00-dialects">方言谱系</a>
+        <a href="/master/sites/">站点档案与活跃度 (docs/sites/)</a>
+        <a href="/master/benchmark-spec">接入规范</a>
+        <a href="/master/01-annotations">01. 标注</a>
+        <a href="/master/02-diagrams">02. 流程图</a>
+        <a href="/master/03-math">03. 公式</a>
+        <a href="/master/04-directory/">04. 目录结构</a>
+        <a href="/master/05-code-blocks">05. 代码块</a>
+        <a href="https://github.com/page2401/page2401.github.io/blob/main/docs/sites/sveltepress.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+      </nav>
+    </header>
+    <main><h1><code>sveltepress</code> 站点档案（SveltePress · Svelte 5 Runes 文档实测站）</h1>
+<ul>
+<li><strong>子模块路径</strong>：<code>sites/sveltepress</code>（与本档案 <code>docs/sites/sveltepress.md</code> 及 <code>sveltepress.json</code> 严格 1:1 对应）</li>
+<li><strong>官方网站</strong>：<a href="https://sveltepress.site/">https://sveltepress.site/</a> · <strong>上游仓库</strong>：<a href="https://github.com/SveltePress/sveltepress">https://github.com/SveltePress/sveltepress</a></li>
+<li><strong>底层技术栈</strong>：<code>@sveltepress/vite</code> + <code>@sveltepress/theme-default</code> + Svelte 5 + SvelteKit 3 + Vite 8 + Shiki + Pagefind</li>
+</ul>
+<h2>1. 生命周期定位（开始 / 活跃 / 废弃时间）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">时间节点与演进状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>开始时间</strong></td>
+<td align="left"><code>2022-12-23</code> 立项（受 VitePress 启发，专为 SvelteKit 量身打造的文档与博客引擎）</td>
+</tr>
+<tr>
+<td align="left"><strong>活跃时间</strong></td>
+<td align="left">2023–2026 紧跟上游前沿（第一时间完成 Svelte 5 Runes、SvelteKit 3 与 Vite 8 全面适配）</td>
+</tr>
+<tr>
+<td align="left"><strong>废弃 / 演进状态</strong></td>
+<td align="left">无（当前 Svelte 社区最活跃的官方文档框架代表）</td>
+</tr>
+</tbody></table></div>
+<h2>2. 独立 JSON 元数据与 GitHub 历年提交活跃度</h2>
+<!-- GITHUB_API_TABLE_START -->
+<blockquote><p>独立结构化元数据文件：<a href="./sveltepress.json"><code>docs/sites/sveltepress.json</code></a>（含完整元数据、Tag、依赖 Lib 与 <code>github</code> API 节点，采样日期：<code>2026-12-07</code>）</p>
+</blockquote><h3>站点元数据与底层依赖库（Libs）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">元数据属性</th>
+<th align="left">内容详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>官方网站 (Website)</strong></td>
+<td align="left"><a href="https://sveltepress.site/">https://sveltepress.site/</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub 源码仓库</strong></td>
+<td align="left"><a href="https://github.com/SveltePress/sveltepress">SveltePress/sveltepress</a>（协同仓库：<a href="https://github.com/sveltejs/kit">sveltejs/kit</a>）</td>
+</tr>
+<tr>
+<td align="left"><strong>包管理仓库 (Registry)</strong></td>
+<td align="left"><a href="https://www.npmjs.com/package/@sveltepress/vite">https://www.npmjs.com/package/@sveltepress/vite</a></td>
+</tr>
+<tr>
+<td align="left"><strong>分类标签 (Tags)</strong></td>
+<td align="left"><code>#ssg</code> · <code>#svelte5</code> · <code>#sveltekit</code> · <code>#vite</code> · <code>#rolldown</code> · <code>#shiki</code> · <code>#pagefind</code></td>
+</tr>
+<tr>
+<td align="left"><strong>运行时与打包器</strong></td>
+<td align="left">Node.js &gt;= 22.17 · Vite 8 (Rolldown) + SvelteKit 3 (@sveltejs/adapter-static)</td>
+</tr>
+<tr>
+<td align="left"><strong>UI 与 Markdown 引擎</strong></td>
+<td align="left">Svelte 5 (Runes 编译期无虚拟 DOM 响应式) · <code>Unified (remark + rehype) -&gt; Svelte 5 组件编译器</code></td>
+</tr>
+<tr>
+<td align="left"><strong>高亮与全文检索</strong></td>
+<td align="left">Shiki (内置 Twoslash 与行级指令) · Pagefind (Rust Wasm 中文离线分词索引)</td>
+</tr>
+<tr>
+<td align="left"><strong>数学公式与流程图库</strong></td>
+<td align="left">remark-math + rehype-katex (本地 KaTeX 0.19) ； Svelte 5 客户端钩子 + 本地 Mermaid 12.3</td>
+</tr>
+<tr>
+<td align="left"><strong>核心依赖库 (Core Libs)</strong></td>
+<td align="left"><code>@sveltepress/vite</code>、<code>@sveltepress/theme-default</code>、<code>svelte</code>、<code>@sveltejs/kit</code>、<code>vite</code>、<code>shiki</code>、<code>pagefind</code></td>
+</tr>
+<tr>
+<td align="left"><strong>本子站实测锁定版本</strong></td>
+<td align="left"><code>@sveltepress/vite@1.10.0</code> · <code>@sveltepress/theme-default@8.12.0</code> · <code>svelte@5.59.2</code> · <code>@sveltejs/kit@3.4.1</code> · <code>vite@8.4.0</code> · <code>katex@0.19.1</code> · <code>mermaid@12.3.0</code></td>
+</tr>
+</tbody></table></div>
+<h3>⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（<code>benchmark</code> 节点）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="right">冷构建耗时</th>
+<th align="right">首屏正文就绪 (FCP)</th>
+<th align="right">站内切页 / 图表渲染</th>
+<th align="right">单页传输 (Gzip)</th>
+<th align="right">整站总体积</th>
+<th align="right">JS 原始 / Gzip</th>
+<th align="right">正文 <code>&lt;script&gt;</code></th>
+<th align="left">离线搜索 / AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><strong>25.09 s (25,094 ms)</strong></td>
+<td align="right"><strong>444 ms</strong> (384 ms)</td>
+<td align="right">121 ms / 521 ms</td>
+<td align="right">142.7 KB (24 请求)</td>
+<td align="right">8276.6 KB (214 文件)</td>
+<td align="right">6464.2 KB / <strong>1801.0 KB</strong></td>
+<td align="right"><code>3</code> 个</td>
+<td align="left">Pagefind (Wasm) · HTML 17.57×</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 仓库 API 指标快照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">官方仓库</th>
+<th align="left">创建日期</th>
+<th align="left">最近推送</th>
+<th align="right">Stars</th>
+<th align="right">默认分支总提交</th>
+<th align="left">峰值年份 (提交数)</th>
+<th align="left">最新 Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/SveltePress/sveltepress"><code>SveltePress/sveltepress</code></a></td>
+<td align="left"><code>2022-12-23</code></td>
+<td align="left"><code>2026-12-02</code></td>
+<td align="right">★ 539</td>
+<td align="right">2,068</td>
+<td align="left"><code>2023</code> (1,020)</td>
+<td align="left"><code>@sveltepress/theme-default@8.12.3</code> (2026-11-30)</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/sveltejs/kit"><code>sveltejs/kit</code></a></td>
+<td align="left"><code>2020-10-15</code></td>
+<td align="left"><code>2026-12-07</code></td>
+<td align="right">★ 20,938</td>
+<td align="right">8,076</td>
+<td align="left"><code>2022</code> (2,118)</td>
+<td align="left"><code>@sveltejs/kit@3.5.0</code> (2026-12-04)</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 双仓库协同历年提交活跃度表（<code>2020–2026</code>）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">年份</th>
+<th align="right"><code>SveltePress/sveltepress</code></th>
+<th align="right"><code>sveltejs/kit</code></th>
+<th align="right">合计提交</th>
+<th align="left">合计活跃趋势条</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>2020</code></td>
+<td align="right">—</td>
+<td align="right">444</td>
+<td align="right"><strong>444</strong></td>
+<td align="left"><code>███░░░░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2021</code></td>
+<td align="right">—</td>
+<td align="right">1,334</td>
+<td align="right"><strong>1,334</strong></td>
+<td align="left"><code>██████████░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2022</code></td>
+<td align="right">121</td>
+<td align="right">2,118</td>
+<td align="right"><strong>2,239</strong></td>
+<td align="left"><code>████████████████</code></td>
+</tr>
+<tr>
+<td align="left"><code>2023</code></td>
+<td align="right">1,020</td>
+<td align="right">1,145</td>
+<td align="right"><strong>2,165</strong></td>
+<td align="left"><code>███████████████░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2024</code></td>
+<td align="right">222</td>
+<td align="right">615</td>
+<td align="right"><strong>837</strong></td>
+<td align="left"><code>██████░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2025</code></td>
+<td align="right">164</td>
+<td align="right">738</td>
+<td align="right"><strong>902</strong></td>
+<td align="left"><code>██████░░░░░░░░░░</code></td>
+</tr>
+<tr>
+<td align="left"><code>2026</code></td>
+<td align="right">541</td>
+<td align="right">1,682</td>
+<td align="right"><strong>2,223</strong></td>
+<td align="left"><code>████████████████</code></td>
+</tr>
+</tbody></table></div>
+<!-- GITHUB_API_TABLE_END --><h2>3. 核心差异化特色与实测工程发现（自描述）</h2>
+<ol>
+<li><strong>Markdown 即 Svelte 5 组件（补齐 Vue / React / Svelte 三大前端框架拼图）</strong>：与 VitePress 将 <code>.md</code> 编译为 Vue SFC、Docusaurus 将 <code>.mdx</code> 编译为 React JSX 并列，SveltePress 将每篇 <code>+page.md</code> 直接编译为无虚拟 DOM 开销的 Svelte 5 组件，原生支持 <code>```svelte live</code> 交互式响应式沙盒（直接在代码块中运行 <code>let count = $state(0)</code>）以及 <code>[svp! hl]</code> / <code>[svp! ++]</code> 专属代码行指令。</li>
+<li><strong>实测发现一：SvelteKit 3 彻底废除 <code>svelte.config.js</code> 的单文件配置契约（<code>assertNoSvelteConfigFile</code>）</strong>：升级至 <code>@sveltejs/kit@3.4.1</code> + <code>@sveltepress/vite@1.10.0</code> 后，框架在启动期显式执行 <code>assertNoSvelteConfigFile</code>（若项目根目录残留传统 <code>svelte.config.js</code> 会直接抛出致命错误）并移除了旧版嵌套 <code>kit</code> 命名空间；所有 <code>paths.base</code>、<code>@sveltejs/adapter-static</code> 与预渲染开关均须扁平收敛至单一 <code>vite.config.ts</code> 的 <code>sveltepress({ svelteKitOptions })</code> 中，同时严格遵循 SvelteKit 每篇文档独占子目录 <code>src/routes/&lt;slug&gt;/+page.md</code> 的文件系统路由约定。</li>
+<li><strong>实测发现二：KaTeX <code>&lt;annotation&gt;</code> 原始花括号与行内反引号 <code>${</code> 触发 Svelte 5 模板编译报错</strong>：由于 <code>+page.md</code> 经 Unified（Remark/Rehype）转成 HTML 后仍会被送入 Svelte 5 编译器做组件编译，实测暴露出两处隐蔽边界：<ul>
+<li><code>rehype-katex</code> 在 MathML <code>&lt;annotation encoding=&quot;application/x-tex&quot;&gt;</code> 节点中保留了原始 LaTeX 源码（如 <code>e^{i\pi}</code>、<code>\mathcal{O}</code>），其中的 <code>{...}</code> 会被 Svelte 5 当作 JavaScript 表达式求值而直接报语法错误；需挂载后置 HAST 插件 <code>rehypeSvelteSafeHtml</code> 将 <code>.katex</code> 子树内的 <code>{</code> / <code>}</code> 统一转义为 <code>&amp;#123;</code> / <code>&amp;#125;</code> 方可实现母版公式零改动直通。</li>
+<li><code>@sveltepress/vite</code> 在编译行内反引号代码时会包裹为 Svelte 模板字面量 <code>&lt;code&gt;{`...`}&lt;/code&gt;</code>，若反引号内出现未转义的 <code>${</code> 同样会触发插值解析，需在 AST 层一并防护。</li>
+</ul>
+</li>
+</ol>
+</main>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      function decodeB64(b64) {
+        const bin = atob(b64)
+        return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+      }
+      async function renderMermaid() {
+        const boxes = document.querySelectorAll('.gfm-mermaid[data-b64]')
+        if (!boxes.length || !window.mermaid) return
+        const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'
+        window.mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' })
+        let i = 0
+        for (const box of boxes) {
+          const src = decodeB64(box.getAttribute('data-b64'))
+          const { svg } = await window.mermaid.render('master-mmd-' + Date.now() + '-' + i++, src)
+          box.innerHTML = svg
+        }
+      }
+      renderMermaid()
+      new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class']
+      })
+    </script>
+  </body>
+</html>

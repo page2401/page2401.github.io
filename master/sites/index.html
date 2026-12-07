@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>docs/sites/ 站点元数据 JSON、构建性能与 GitHub 活跃度总览（46 款） — 本站母版 (Pure GFM)</title>
+    <link rel="stylesheet" href="../vendor/katex.min.css" />
+    <style>
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-nav: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --code-bg: #f6f8fa;
+        --link: #0969da;
+      }
+      html.dark, [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg-nav: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --link: #58a6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topbar-title { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .gfm-badge {
+        font-size: 11px;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(9, 105, 218, 0.12);
+        color: var(--link);
+        font-weight: 600;
+      }
+      .topbar-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .topbar-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+      .topbar-nav a:hover, .topbar-nav a.active { color: var(--link); }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3rem;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1, h2, h3 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 1.75rem; margin-top: 0.2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.3rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 85%;
+        background: var(--code-bg);
+        padding: 0.18em 0.38em;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; white-space: normal; }
+      th { background: var(--bg-nav); white-space: nowrap; }
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.2rem 1rem;
+        color: var(--muted);
+        border-left: 4px solid var(--border);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.95rem;
+        margin: 1rem 0;
+        background: var(--bg-nav);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .gfm-alert {
+        margin: 1rem 0;
+        padding: 0.65rem 1rem;
+        border-left: 4px solid #0969da;
+        background: var(--bg-nav);
+        border-radius: 0 6px 6px 0;
+      }
+      .gfm-alert-title { font-weight: 700; font-size: 13.5px; margin-bottom: 0.25rem; }
+      .gfm-alert-note { border-left-color: #0969da; }
+      .gfm-alert-note .gfm-alert-title { color: #0969da; }
+      .gfm-alert-tip { border-left-color: #1a7f37; }
+      .gfm-alert-tip .gfm-alert-title { color: #1a7f37; }
+      .gfm-alert-important { border-left-color: #8250df; }
+      .gfm-alert-important .gfm-alert-title { color: #8250df; }
+      .gfm-alert-warning { border-left-color: #9a6700; }
+      .gfm-alert-warning .gfm-alert-title { color: #9a6700; }
+      .gfm-alert-caution { border-left-color: #d1242f; }
+      .gfm-alert-caution .gfm-alert-title { color: #d1242f; }
+      .gfm-alert p:last-child { margin-bottom: 0; }
+      .gfm-math-block { overflow-x: auto; padding: 0.5rem 0; text-align: center; }
+      .gfm-mermaid {
+        margin: 1.25rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-nav);
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>★ 本站母版 (docs/sites/index.md)</span>
+        <span class="gfm-badge">Pure GFM 参考基准</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/master/">母版首页</a>
+        <a href="/master/00-dialects">方言谱系</a>
+        <a href="/master/sites/">站点档案与活跃度 (docs/sites/)</a>
+        <a href="/master/benchmark-spec">接入规范</a>
+        <a href="/master/01-annotations">01. 标注</a>
+        <a href="/master/02-diagrams">02. 流程图</a>
+        <a href="/master/03-math">03. 公式</a>
+        <a href="/master/04-directory/">04. 目录结构</a>
+        <a href="/master/05-code-blocks">05. 代码块</a>
+        <a href="https://github.com/page2401/page2401.github.io/blob/main/docs/sites/index.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+      </nav>
+    </header>
+    <main><h1><code>docs/sites/</code> 站点独立元数据 JSON、构建性能与 GitHub 活跃度总览（46 款）</h1>
+<p>本目录（<code>docs/sites/</code>）与仓库子模块目录 <strong><code>sites/&lt;id&gt;</code> 严格保持 1:1 对齐</strong>，当前共收录 <strong>46 款主流静态网站生成器 / 大版本与 API 平台</strong>（包含 <strong>43 个跨语言同源实测子站</strong> 与 <strong>3 个商业云 SaaS 闭源对照图鉴 <code>gitbook</code>、<code>mintlify</code>、<code>fern</code></strong>），每个站点均成对维护两份文件：</p>
+<ol>
+<li><strong>结构化元数据与实测数据文件 <code>docs/sites/&lt;id&gt;.json</code></strong>：<ul>
+<li><strong>站点自身元数据</strong>：<code>websiteUrl</code>（官方网站）、<code>githubUrl</code>（GitHub 源码地址）、<code>packageUrl</code>（包仓库地址）、<code>tags</code>（特性与流派标签数组）、<code>lifecycle</code>（开始 / 活跃 / 废弃时间）、<code>libs</code>（运行时、打包器、UI 框架、Markdown 引擎、代码高亮、全文检索、公式与图表库及 <code>coreLibs</code> / <code>pinnedPackages</code>）；</li>
+<li><strong><code>benchmark</code> 节点</strong>（已挂载实测子站）：通过 <code>npm run sync:benchmarks</code>（<a href="https://github.com/page2401/page2401.github.io/blob/main/scripts/measure-benchmarks.mjs"><code>scripts/measure-benchmarks.mjs</code></a>）在同一环境空缓存实测的冷构建耗时（<code>coldBuildMs</code>）、总产物大小、HTML/JS/CSS/字体拆分、Gzip 体积、正文 <code>&lt;script&gt;</code> 数及离线搜索索引形态；</li>
+<li><strong><code>github</code> 节点</strong>：通过 <code>npm run sync:github</code>（<a href="https://github.com/page2401/page2401.github.io/blob/main/scripts/fetch-github-activity.mjs"><code>scripts/fetch-github-activity.mjs</code></a>）查询 GitHub GraphQL API 持久化的仓库统计与 <code>2008–2026</code> 历年提交数。</li>
+</ul>
+</li>
+<li><strong>深度剖析文档 <code>docs/sites/&lt;id&gt;.md</code></strong>：自动读取同名 <code>./&lt;id&gt;.json</code> 渲染元数据卡片、构建性能实测表与历年提交活跃度表格，并补充架构优劣与排障实录。</li>
+</ol>
+<hr>
+<h2>1. 上游 GitHub 仓库历年提交数全景表（2008–2026）</h2>
+<!-- GITHUB_API_INDEX_START -->
+<blockquote><p>数据聚合自本目录下 46 个独立的 <code>docs/sites/&lt;id&gt;.json</code> 中的 <code>github</code> 节点（采样日期：<code>2026-12-07</code>）。粗体为单年历史峰值，<code>·</code> 表示当年尚未建仓。</p>
+</blockquote><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">上游 GitHub 仓库</th>
+<th align="left">1:1 关联档案 &amp; JSON</th>
+<th align="left">立项月份</th>
+<th align="right">Stars</th>
+<th align="right">总提交</th>
+<th align="right"><code>08-15</code>累计</th>
+<th align="right"><code>16年</code></th>
+<th align="right"><code>17年</code></th>
+<th align="right"><code>18年</code></th>
+<th align="right"><code>19年</code></th>
+<th align="right"><code>20年</code></th>
+<th align="right"><code>21年</code></th>
+<th align="right"><code>22年</code></th>
+<th align="right"><code>23年</code></th>
+<th align="right"><code>24年</code></th>
+<th align="right"><code>25年</code></th>
+<th align="right"><code>26年</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/vuejs/vitepress"><code>vuejs/vitepress</code></a></td>
+<td align="left"><a href="./vitepress-v1"><code>vitepress-v1</code></a>(<a href="./vitepress-v1.json">json</a>) <a href="./vitepress-v2"><code>vitepress-v2</code></a>(<a href="./vitepress-v2.json">json</a>)</td>
+<td align="left"><code>2020-04</code></td>
+<td align="right">★ 18,557</td>
+<td align="right">2,959</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">334</td>
+<td align="right">260</td>
+<td align="right">554</td>
+<td align="right"><strong>824</strong></td>
+<td align="right">369</td>
+<td align="right">255</td>
+<td align="right">363</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/vuejs/vuepress"><code>vuejs/vuepress</code></a></td>
+<td align="left"><a href="./vuepress-v1"><code>vuepress-v1</code></a>(<a href="./vuepress-v1.json">json</a>)</td>
+<td align="left"><code>2018-04</code></td>
+<td align="right">★ 22,712</td>
+<td align="right">2,152</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>1297</strong></td>
+<td align="right">521</td>
+<td align="right">202</td>
+<td align="right">92</td>
+<td align="right">16</td>
+<td align="right">23</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/vuepress/core"><code>vuepress/core</code></a></td>
+<td align="left"><a href="./vuepress-v2"><code>vuepress-v2</code></a>(<a href="./vuepress-v2.json">json</a>)</td>
+<td align="left"><code>2020-05</code></td>
+<td align="right">★ 2,836</td>
+<td align="right">2,081</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">510</td>
+<td align="right"><strong>705</strong></td>
+<td align="right">375</td>
+<td align="right">150</td>
+<td align="right">217</td>
+<td align="right">47</td>
+<td align="right">77</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/vuepress/ecosystem"><code>vuepress/ecosystem</code></a></td>
+<td align="left"><a href="./vuepress-v2"><code>vuepress-v2</code></a>(<a href="./vuepress-v2.json">json</a>)</td>
+<td align="left"><code>2023-09</code></td>
+<td align="right">★ 62</td>
+<td align="right">1,777</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">7</td>
+<td align="right"><strong>674</strong></td>
+<td align="right">466</td>
+<td align="right">630</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/docsifyjs/docsify"><code>docsifyjs/docsify</code></a></td>
+<td align="left"><a href="./docsify-v4"><code>docsify-v4</code></a>(<a href="./docsify-v4.json">json</a>) <a href="./docsify-v5"><code>docsify-v5</code></a>(<a href="./docsify-v5.json">json</a>)</td>
+<td align="left"><code>2016-11</code></td>
+<td align="right">★ 31,627</td>
+<td align="right">2,028</td>
+<td align="right">·</td>
+<td align="right">175</td>
+<td align="right"><strong>657</strong></td>
+<td align="right">208</td>
+<td align="right">135</td>
+<td align="right">299</td>
+<td align="right">102</td>
+<td align="right">68</td>
+<td align="right">132</td>
+<td align="right">54</td>
+<td align="right">87</td>
+<td align="right">111</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/withastro/starlight"><code>withastro/starlight</code></a></td>
+<td align="left"><a href="./astro7-starlight"><code>astro7-starlight</code></a>(<a href="./astro7-starlight.json">json</a>)</td>
+<td align="left"><code>2023-03</code></td>
+<td align="right">★ 9,713</td>
+<td align="right">3,966</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>1336</strong></td>
+<td align="right">1272</td>
+<td align="right">706</td>
+<td align="right">652</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/withastro/astro"><code>withastro/astro</code></a></td>
+<td align="left"><a href="./astro7-starlight"><code>astro7-starlight</code></a>(<a href="./astro7-starlight.json">json</a>)</td>
+<td align="left"><code>2021-03</code></td>
+<td align="right">★ 64,585</td>
+<td align="right">15,525</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">1991</td>
+<td align="right">3461</td>
+<td align="right"><strong>3622</strong></td>
+<td align="right">2797</td>
+<td align="right">1373</td>
+<td align="right">2281</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/meta/docusaurus"><code>meta/docusaurus</code></a></td>
+<td align="left"><a href="./docusaurus-v3"><code>docusaurus-v3</code></a>(<a href="./docusaurus-v3.json">json</a>)</td>
+<td align="left"><code>2017-06</code></td>
+<td align="right">★ 66,866</td>
+<td align="right">7,203</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">556</td>
+<td align="right">693</td>
+<td align="right">879</td>
+<td align="right">1084</td>
+<td align="right"><strong>1139</strong></td>
+<td align="right">1085</td>
+<td align="right">350</td>
+<td align="right">400</td>
+<td align="right">290</td>
+<td align="right">727</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/gohugoio/hugo"><code>gohugoio/hugo</code></a></td>
+<td align="left"><a href="./hugo"><code>hugo</code></a>(<a href="./hugo.json">json</a>)</td>
+<td align="left"><code>2013-07</code></td>
+<td align="right">★ 90,661</td>
+<td align="right">10,153</td>
+<td align="right">1,820</td>
+<td align="right"><strong>1057</strong></td>
+<td align="right">986</td>
+<td align="right">1025</td>
+<td align="right">567</td>
+<td align="right">703</td>
+<td align="right">575</td>
+<td align="right">633</td>
+<td align="right">658</td>
+<td align="right">730</td>
+<td align="right">652</td>
+<td align="right">747</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/squidfunk/mkdocs-material"><code>squidfunk/mkdocs-material</code></a></td>
+<td align="left"><a href="./mkdocs-material"><code>mkdocs-material</code></a>(<a href="./mkdocs-material.json">json</a>) <a href="./zensical"><code>zensical</code></a>(<a href="./zensical.json">json</a>)</td>
+<td align="left"><code>2016-01</code></td>
+<td align="right">★ 27,659</td>
+<td align="right">6,795</td>
+<td align="right">·</td>
+<td align="right">240</td>
+<td align="right">656</td>
+<td align="right">195</td>
+<td align="right">502</td>
+<td align="right"><strong>1321</strong></td>
+<td align="right">1004</td>
+<td align="right">882</td>
+<td align="right">1171</td>
+<td align="right">484</td>
+<td align="right">250</td>
+<td align="right">90</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/web-infra-dev/rspress"><code>web-infra-dev/rspress</code></a></td>
+<td align="left"><a href="./rspress"><code>rspress</code></a>(<a href="./rspress.json">json</a>)</td>
+<td align="left"><code>2023-06</code></td>
+<td align="right">★ 2,372</td>
+<td align="right">2,987</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">534</td>
+<td align="right">782</td>
+<td align="right"><strong>875</strong></td>
+<td align="right">796</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/shuding/nextra"><code>shuding/nextra</code></a></td>
+<td align="left"><a href="./nextra"><code>nextra</code></a>(<a href="./nextra.json">json</a>)</td>
+<td align="left"><code>2020-06</code></td>
+<td align="right">★ 13,956</td>
+<td align="right">2,332</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">93</td>
+<td align="right">221</td>
+<td align="right">577</td>
+<td align="right"><strong>578</strong></td>
+<td align="right">300</td>
+<td align="right">553</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/getzola/zola"><code>getzola/zola</code></a></td>
+<td align="left"><a href="./zola"><code>zola</code></a>(<a href="./zola.json">json</a>)</td>
+<td align="left"><code>2016-12</code></td>
+<td align="right">★ 17,650</td>
+<td align="right">2,627</td>
+<td align="right">·</td>
+<td align="right">11</td>
+<td align="right">366</td>
+<td align="right"><strong>521</strong></td>
+<td align="right">286</td>
+<td align="right">296</td>
+<td align="right">271</td>
+<td align="right">170</td>
+<td align="right">204</td>
+<td align="right">120</td>
+<td align="right">154</td>
+<td align="right">228</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/rust-lang/mdBook"><code>rust-lang/mdBook</code></a></td>
+<td align="left"><a href="./mdbook"><code>mdbook</code></a>(<a href="./mdbook.json">json</a>)</td>
+<td align="left"><code>2015-07</code></td>
+<td align="right">★ 22,356</td>
+<td align="right">3,404</td>
+<td align="right">205</td>
+<td align="right">154</td>
+<td align="right">438</td>
+<td align="right">324</td>
+<td align="right">252</td>
+<td align="right">219</td>
+<td align="right">244</td>
+<td align="right">200</td>
+<td align="right">230</td>
+<td align="right">146</td>
+<td align="right"><strong>688</strong></td>
+<td align="right">304</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/hexojs/hexo"><code>hexojs/hexo</code></a></td>
+<td align="left"><a href="./hexo"><code>hexo</code></a>(<a href="./hexo.json">json</a>)</td>
+<td align="left"><code>2012-09</code></td>
+<td align="right">★ 41,788</td>
+<td align="right">3,770</td>
+<td align="right">2,247</td>
+<td align="right">86</td>
+<td align="right">120</td>
+<td align="right">204</td>
+<td align="right">462</td>
+<td align="right">333</td>
+<td align="right">43</td>
+<td align="right">90</td>
+<td align="right">44</td>
+<td align="right">45</td>
+<td align="right">51</td>
+<td align="right">45</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/jekyll/jekyll"><code>jekyll/jekyll</code></a></td>
+<td align="left"><a href="./jekyll"><code>jekyll</code></a>(<a href="./jekyll.json">json</a>)</td>
+<td align="left"><code>2008-10</code></td>
+<td align="right">★ 51,816</td>
+<td align="right">11,881</td>
+<td align="right">6,369</td>
+<td align="right">2106</td>
+<td align="right">1044</td>
+<td align="right">743</td>
+<td align="right">452</td>
+<td align="right">517</td>
+<td align="right">202</td>
+<td align="right">163</td>
+<td align="right">109</td>
+<td align="right">97</td>
+<td align="right">55</td>
+<td align="right">24</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/11ty/buildawesome"><code>11ty/buildawesome</code></a></td>
+<td align="left"><a href="./eleventy"><code>eleventy</code></a>(<a href="./eleventy.json">json</a>)</td>
+<td align="left"><code>2017-11</code></td>
+<td align="right">★ 20,074</td>
+<td align="right">3,984</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">135</td>
+<td align="right">488</td>
+<td align="right">346</td>
+<td align="right">293</td>
+<td align="right">424</td>
+<td align="right">458</td>
+<td align="right">252</td>
+<td align="right"><strong>597</strong></td>
+<td align="right">530</td>
+<td align="right">461</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/fuma-nama/fumadocs"><code>fuma-nama/fumadocs</code></a></td>
+<td align="left"><a href="./fumadocs"><code>fumadocs</code></a>(<a href="./fumadocs.json">json</a>)</td>
+<td align="left"><code>2023-07</code></td>
+<td align="right">★ 13,785</td>
+<td align="right">6,451</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">1223</td>
+<td align="right"><strong>1927</strong></td>
+<td align="right">1729</td>
+<td align="right">1572</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/jackyzha0/quartz"><code>jackyzha0/quartz</code></a></td>
+<td align="left"><a href="./quartz"><code>quartz</code></a>(<a href="./quartz.json">json</a>)</td>
+<td align="left"><code>2021-07</code></td>
+<td align="right">★ 13,680</td>
+<td align="right">2,364</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">82</td>
+<td align="right">297</td>
+<td align="right">462</td>
+<td align="right">539</td>
+<td align="right">232</td>
+<td align="right"><strong>752</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/nuxt/content"><code>nuxt/content</code></a></td>
+<td align="left"><a href="./nuxt-content"><code>nuxt-content</code></a>(<a href="./nuxt-content.json">json</a>)</td>
+<td align="left"><code>2020-03</code></td>
+<td align="right">★ 3,682</td>
+<td align="right">3,548</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>873</strong></td>
+<td align="right">362</td>
+<td align="right">713</td>
+<td align="right">344</td>
+<td align="right">523</td>
+<td align="right">562</td>
+<td align="right">171</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/gatsbyjs/gatsby"><code>gatsbyjs/gatsby</code></a></td>
+<td align="left"><a href="./gatsby"><code>gatsby</code></a>(<a href="./gatsby.json">json</a>)</td>
+<td align="left"><code>2015-05</code></td>
+<td align="right">★ 55,914</td>
+<td align="right">21,877</td>
+<td align="right">217</td>
+<td align="right">689</td>
+<td align="right">2236</td>
+<td align="right">4404</td>
+<td align="right"><strong>5698</strong></td>
+<td align="right">4289</td>
+<td align="right">2088</td>
+<td align="right">1354</td>
+<td align="right">624</td>
+<td align="right">115</td>
+<td align="right">48</td>
+<td align="right">115</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/GitbookIO/gitbook"><code>GitbookIO/gitbook</code></a></td>
+<td align="left"><a href="./gitbook"><code>gitbook</code></a>(<a href="./gitbook.json">json</a>)</td>
+<td align="left"><code>2014-03</code></td>
+<td align="right">★ 29,118</td>
+<td align="right">2,618</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">169</td>
+<td align="right">579</td>
+<td align="right"><strong>1037</strong></td>
+<td align="right">833</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/honkit/honkit"><code>honkit/honkit</code></a></td>
+<td align="left"><a href="./honkit"><code>honkit</code></a>(<a href="./honkit.json">json</a>)</td>
+<td align="left"><code>2020-06</code></td>
+<td align="right">★ 3,537</td>
+<td align="right">3,579</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">812</td>
+<td align="right">57</td>
+<td align="right">60</td>
+<td align="right">54</td>
+<td align="right">28</td>
+<td align="right">27</td>
+<td align="right">125</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/sphinx-doc/sphinx"><code>sphinx-doc/sphinx</code></a></td>
+<td align="left"><a href="./sphinx"><code>sphinx</code></a>(<a href="./sphinx.json">json</a>)</td>
+<td align="left"><code>2015-01</code></td>
+<td align="right">★ 8,115</td>
+<td align="right">22,469</td>
+<td align="right">5,470</td>
+<td align="right">1757</td>
+<td align="right">2010</td>
+<td align="right"><strong>2633</strong></td>
+<td align="right">1729</td>
+<td align="right">2582</td>
+<td align="right">2059</td>
+<td align="right">1117</td>
+<td align="right">692</td>
+<td align="right">1146</td>
+<td align="right">775</td>
+<td align="right">70</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/executablebooks/MyST-Parser"><code>executablebooks/MyST-Parser</code></a></td>
+<td align="left"><a href="./sphinx"><code>sphinx</code></a>(<a href="./sphinx.json">json</a>)</td>
+<td align="left"><code>2020-02</code></td>
+<td align="right">★ 908</td>
+<td align="right">596</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>209</strong></td>
+<td align="right">95</td>
+<td align="right">64</td>
+<td align="right">95</td>
+<td align="right">49</td>
+<td align="right">17</td>
+<td align="right">67</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/getpelican/pelican"><code>getpelican/pelican</code></a></td>
+<td align="left"><a href="./pelican"><code>pelican</code></a>(<a href="./pelican.json">json</a>)</td>
+<td align="left"><code>2010-10</code></td>
+<td align="right">★ 13,384</td>
+<td align="right">4,045</td>
+<td align="right">2,625</td>
+<td align="right">144</td>
+<td align="right">90</td>
+<td align="right">200</td>
+<td align="right">171</td>
+<td align="right">187</td>
+<td align="right">112</td>
+<td align="right">62</td>
+<td align="right">182</td>
+<td align="right">139</td>
+<td align="right">74</td>
+<td align="right">59</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/lumeland/lume"><code>lumeland/lume</code></a></td>
+<td align="left"><a href="./lume"><code>lume</code></a>(<a href="./lume.json">json</a>)</td>
+<td align="left"><code>2020-09</code></td>
+<td align="right">★ 2,295</td>
+<td align="right">4,638</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">214</td>
+<td align="right"><strong>957</strong></td>
+<td align="right">831</td>
+<td align="right">716</td>
+<td align="right">612</td>
+<td align="right">609</td>
+<td align="right">699</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/quarto-dev/quarto-cli"><code>quarto-dev/quarto-cli</code></a></td>
+<td align="left"><a href="./quarto"><code>quarto</code></a>(<a href="./quarto.json">json</a>)</td>
+<td align="left"><code>2020-09</code></td>
+<td align="right">★ 6,250</td>
+<td align="right">20,973</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">1154</td>
+<td align="right"><strong>5369</strong></td>
+<td align="right">4581</td>
+<td align="right">4402</td>
+<td align="right">2622</td>
+<td align="right">1883</td>
+<td align="right">962</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/asciidoctor/asciidoctor.js"><code>asciidoctor/asciidoctor.js</code></a></td>
+<td align="left"><a href="./antora"><code>antora</code></a>(<a href="./antora.json">json</a>)</td>
+<td align="left"><code>2013-05</code></td>
+<td align="right">★ 807</td>
+<td align="right">1,844</td>
+<td align="right">212</td>
+<td align="right">175</td>
+<td align="right">148</td>
+<td align="right">179</td>
+<td align="right">122</td>
+<td align="right">338</td>
+<td align="right">208</td>
+<td align="right">55</td>
+<td align="right">37</td>
+<td align="right">12</td>
+<td align="right">5</td>
+<td align="right"><strong>353</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/asciidoctor/asciidoctor"><code>asciidoctor/asciidoctor</code></a></td>
+<td align="left"><a href="./antora"><code>antora</code></a>(<a href="./antora.json">json</a>)</td>
+<td align="left"><code>2012-06</code></td>
+<td align="right">★ 5,228</td>
+<td align="right">5,919</td>
+<td align="right">2,263</td>
+<td align="right">237</td>
+<td align="right">721</td>
+<td align="right">565</td>
+<td align="right">671</td>
+<td align="right">224</td>
+<td align="right">610</td>
+<td align="right">176</td>
+<td align="right">139</td>
+<td align="right">76</td>
+<td align="right">105</td>
+<td align="right">132</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/umijs/dumi"><code>umijs/dumi</code></a></td>
+<td align="left"><a href="./dumi"><code>dumi</code></a>(<a href="./dumi.json">json</a>)</td>
+<td align="left"><code>2019-10</code></td>
+<td align="right">★ 3,798</td>
+<td align="right">2,115</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">120</td>
+<td align="right"><strong>665</strong></td>
+<td align="right">329</td>
+<td align="right">448</td>
+<td align="right">297</td>
+<td align="right">128</td>
+<td align="right">18</td>
+<td align="right">110</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/jupyter-book/jupyter-book"><code>jupyter-book/jupyter-book</code></a></td>
+<td align="left"><a href="./jupyter-book-v1"><code>jupyter-book-v1</code></a>(<a href="./jupyter-book-v1.json">json</a>) <a href="./jupyter-book-v2"><code>jupyter-book-v2</code></a>(<a href="./jupyter-book-v2.json">json</a>)</td>
+<td align="left"><code>2018-06</code></td>
+<td align="right">★ 4,297</td>
+<td align="right">217</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">70</td>
+<td align="right"><strong>95</strong></td>
+<td align="right">52</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/executablebooks/MyST-NB"><code>executablebooks/MyST-NB</code></a></td>
+<td align="left"><a href="./jupyter-book-v1"><code>jupyter-book-v1</code></a>(<a href="./jupyter-book-v1.json">json</a>)</td>
+<td align="left"><code>2020-02</code></td>
+<td align="right">★ 242</td>
+<td align="right">455</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>225</strong></td>
+<td align="right">31</td>
+<td align="right">51</td>
+<td align="right">63</td>
+<td align="right">32</td>
+<td align="right">35</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/executablebooks/sphinx-book-theme"><code>executablebooks/sphinx-book-theme</code></a></td>
+<td align="left"><a href="./jupyter-book-v1"><code>jupyter-book-v1</code></a>(<a href="./jupyter-book-v1.json">json</a>)</td>
+<td align="left"><code>2020-03</code></td>
+<td align="right">★ 495</td>
+<td align="right">900</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>447</strong></td>
+<td align="right">83</td>
+<td align="right">116</td>
+<td align="right">85</td>
+<td align="right">73</td>
+<td align="right">10</td>
+<td align="right">86</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/jupyter-book/mystmd"><code>jupyter-book/mystmd</code></a></td>
+<td align="left"><a href="./jupyter-book-v2"><code>jupyter-book-v2</code></a>(<a href="./jupyter-book-v2.json">json</a>)</td>
+<td align="left"><code>2020-07</code></td>
+<td align="right">★ 539</td>
+<td align="right">4,055</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">40</td>
+<td align="right">143</td>
+<td align="right"><strong>2115</strong></td>
+<td align="right">774</td>
+<td align="right">441</td>
+<td align="right">333</td>
+<td align="right">209</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/zensical/zensical"><code>zensical/zensical</code></a></td>
+<td align="left"><a href="./zensical"><code>zensical</code></a>(<a href="./zensical.json">json</a>)</td>
+<td align="left"><code>2025-05</code></td>
+<td align="right">★ 6,351</td>
+<td align="right">754</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">222</td>
+<td align="right"><strong>532</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/SveltePress/sveltepress"><code>SveltePress/sveltepress</code></a></td>
+<td align="left"><a href="./sveltepress"><code>sveltepress</code></a>(<a href="./sveltepress.json">json</a>)</td>
+<td align="left"><code>2022-12</code></td>
+<td align="right">★ 539</td>
+<td align="right">2,068</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">121</td>
+<td align="right"><strong>1020</strong></td>
+<td align="right">222</td>
+<td align="right">164</td>
+<td align="right">541</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/sveltejs/kit"><code>sveltejs/kit</code></a></td>
+<td align="left"><a href="./sveltepress"><code>sveltepress</code></a>(<a href="./sveltepress.json">json</a>)</td>
+<td align="left"><code>2020-10</code></td>
+<td align="right">★ 20,938</td>
+<td align="right">8,076</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">444</td>
+<td align="right">1334</td>
+<td align="right"><strong>2118</strong></td>
+<td align="right">1145</td>
+<td align="right">615</td>
+<td align="right">738</td>
+<td align="right">1682</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Myriad-Dreamin/shiroa"><code>Myriad-Dreamin/shiroa</code></a></td>
+<td align="left"><a href="./shiroa"><code>shiroa</code></a>(<a href="./shiroa.json">json</a>)</td>
+<td align="left"><code>2023-05</code></td>
+<td align="right">★ 674</td>
+<td align="right">333</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>146</strong></td>
+<td align="right">51</td>
+<td align="right">114</td>
+<td align="right">22</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/typst/typst"><code>typst/typst</code></a></td>
+<td align="left"><a href="./shiroa"><code>shiroa</code></a>(<a href="./shiroa.json">json</a>)</td>
+<td align="left"><code>2019-09</code></td>
+<td align="right">★ 57,803</td>
+<td align="right">5,013</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">178</td>
+<td align="right">239</td>
+<td align="right">511</td>
+<td align="right">449</td>
+<td align="right"><strong>1284</strong></td>
+<td align="right">835</td>
+<td align="right">762</td>
+<td align="right">755</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/wevm/vocs"><code>wevm/vocs</code></a></td>
+<td align="left"><a href="./vocs"><code>vocs</code></a>(<a href="./vocs.json">json</a>)</td>
+<td align="left"><code>2023-10</code></td>
+<td align="right">★ 1,573</td>
+<td align="right">919</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>313</strong></td>
+<td align="right">261</td>
+<td align="right">124</td>
+<td align="right">221</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/wakujs/waku"><code>wakujs/waku</code></a></td>
+<td align="left"><a href="./vocs"><code>vocs</code></a>(<a href="./vocs.json">json</a>)</td>
+<td align="left"><code>2023-03</code></td>
+<td align="right">★ 6,497</td>
+<td align="right">2,131</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">464</td>
+<td align="right">578</td>
+<td align="right"><strong>592</strong></td>
+<td align="right">497</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mintlify/starter"><code>mintlify/starter</code></a></td>
+<td align="left"><a href="./mintlify"><code>mintlify</code></a>(<a href="./mintlify.json">json</a>)</td>
+<td align="left"><code>2022-12</code></td>
+<td align="right">★ 1,954</td>
+<td align="right">169</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">25</td>
+<td align="right">40</td>
+<td align="right">15</td>
+<td align="right">36</td>
+<td align="right"><strong>53</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mintlify/mdx"><code>mintlify/mdx</code></a></td>
+<td align="left"><a href="./mintlify"><code>mintlify</code></a>(<a href="./mintlify.json">json</a>)</td>
+<td align="left"><code>2024-01</code></td>
+<td align="right">★ 210</td>
+<td align="right">189</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">72</td>
+<td align="right"><strong>81</strong></td>
+<td align="right">36</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mintlify/components"><code>mintlify/components</code></a></td>
+<td align="left"><a href="./mintlify"><code>mintlify</code></a>(<a href="./mintlify.json">json</a>)</td>
+<td align="left"><code>2022-08</code></td>
+<td align="right">★ 116</td>
+<td align="right">298</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>118</strong></td>
+<td align="right">48</td>
+<td align="right">0</td>
+<td align="right">25</td>
+<td align="right">107</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/markdoc/markdoc"><code>markdoc/markdoc</code></a></td>
+<td align="left"><a href="./markdoc"><code>markdoc</code></a>(<a href="./markdoc.json">json</a>)</td>
+<td align="left"><code>2022-05</code></td>
+<td align="right">★ 8,532</td>
+<td align="right">218</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>96</strong></td>
+<td align="right">31</td>
+<td align="right">5</td>
+<td align="right">11</td>
+<td align="right">75</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/storybookjs/storybook"><code>storybookjs/storybook</code></a></td>
+<td align="left"><a href="./storybook"><code>storybook</code></a>(<a href="./storybook.json">json</a>)</td>
+<td align="left"><code>2016-03</code></td>
+<td align="right">★ 91,918</td>
+<td align="right">92,944</td>
+<td align="right">·</td>
+<td align="right">2401</td>
+<td align="right">5196</td>
+<td align="right">7661</td>
+<td align="right">8908</td>
+<td align="right">7847</td>
+<td align="right">6338</td>
+<td align="right">8936</td>
+<td align="right">10144</td>
+<td align="right">9271</td>
+<td align="right">10703</td>
+<td align="right"><strong>15528</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/JuliaDocs/Documenter.jl"><code>JuliaDocs/Documenter.jl</code></a></td>
+<td align="left"><a href="./documenter-jl"><code>documenter-jl</code></a>(<a href="./documenter-jl.json">json</a>)</td>
+<td align="left"><code>2016-01</code></td>
+<td align="right">★ 924</td>
+<td align="right">2,021</td>
+<td align="right">·</td>
+<td align="right"><strong>520</strong></td>
+<td align="right">155</td>
+<td align="right">207</td>
+<td align="right">177</td>
+<td align="right">131</td>
+<td align="right">111</td>
+<td align="right">173</td>
+<td align="right">175</td>
+<td align="right">104</td>
+<td align="right">161</td>
+<td align="right">107</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/jaspervdj/hakyll"><code>jaspervdj/hakyll</code></a></td>
+<td align="left"><a href="./hakyll"><code>hakyll</code></a>(<a href="./hakyll.json">json</a>)</td>
+<td align="left"><code>2009-12</code></td>
+<td align="right">★ 2,879</td>
+<td align="right">2,134</td>
+<td align="right">1,509</td>
+<td align="right">166</td>
+<td align="right">73</td>
+<td align="right">50</td>
+<td align="right">42</td>
+<td align="right">52</td>
+<td align="right">62</td>
+<td align="right">32</td>
+<td align="right">42</td>
+<td align="right">48</td>
+<td align="right">35</td>
+<td align="right">23</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/jgm/pandoc"><code>jgm/pandoc</code></a></td>
+<td align="left"><a href="./hakyll"><code>hakyll</code></a>(<a href="./hakyll.json">json</a>)</td>
+<td align="left"><code>2010-03</code></td>
+<td align="right">★ 47,265</td>
+<td align="right">19,987</td>
+<td align="right">6,236</td>
+<td align="right">912</td>
+<td align="right"><strong>2142</strong></td>
+<td align="right">1726</td>
+<td align="right">1135</td>
+<td align="right">917</td>
+<td align="right">1101</td>
+<td align="right">1133</td>
+<td align="right">917</td>
+<td align="right">831</td>
+<td align="right">729</td>
+<td align="right">1329</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/bridgetownrb/bridgetown"><code>bridgetownrb/bridgetown</code></a></td>
+<td align="left"><a href="./bridgetown"><code>bridgetown</code></a>(<a href="./bridgetown.json">json</a>)</td>
+<td align="left"><code>2020-04</code></td>
+<td align="right">★ 1,381</td>
+<td align="right">1,345</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right"><strong>418</strong></td>
+<td align="right">248</td>
+<td align="right">225</td>
+<td align="right">94</td>
+<td align="right">140</td>
+<td align="right">113</td>
+<td align="right">107</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/middleman/middleman"><code>middleman/middleman</code></a></td>
+<td align="left"><a href="./middleman"><code>middleman</code></a>(<a href="./middleman.json">json</a>)</td>
+<td align="left"><code>2009-07</code></td>
+<td align="right">★ 7,110</td>
+<td align="right">3,507</td>
+<td align="right">2,964</td>
+<td align="right">209</td>
+<td align="right">4</td>
+<td align="right">10</td>
+<td align="right">29</td>
+<td align="right">21</td>
+<td align="right">10</td>
+<td align="right">13</td>
+<td align="right">26</td>
+<td align="right">80</td>
+<td align="right">101</td>
+<td align="right">40</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/cobalt-org/cobalt.rs"><code>cobalt-org/cobalt.rs</code></a></td>
+<td align="left"><a href="./cobalt"><code>cobalt</code></a>(<a href="./cobalt.json">json</a>)</td>
+<td align="left"><code>2014-10</code></td>
+<td align="right">★ 1,540</td>
+<td align="right">2,370</td>
+<td align="right">148</td>
+<td align="right">168</td>
+<td align="right"><strong>390</strong></td>
+<td align="right">319</td>
+<td align="right">167</td>
+<td align="right">158</td>
+<td align="right">139</td>
+<td align="right">198</td>
+<td align="right">140</td>
+<td align="right">184</td>
+<td align="right">163</td>
+<td align="right">196</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/fern-api/fern"><code>fern-api/fern</code></a></td>
+<td align="left"><a href="./fern"><code>fern</code></a>(<a href="./fern.json">json</a>)</td>
+<td align="left"><code>2022-04</code></td>
+<td align="right">★ 3,845</td>
+<td align="right">18,645</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">1744</td>
+<td align="right">2294</td>
+<td align="right">2376</td>
+<td align="right">4527</td>
+<td align="right"><strong>7704</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/scalar/scalar"><code>scalar/scalar</code></a></td>
+<td align="left"><a href="./scalar"><code>scalar</code></a>(<a href="./scalar.json">json</a>)</td>
+<td align="left"><code>2023-08</code></td>
+<td align="right">★ 16,501</td>
+<td align="right">8,463</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">1203</td>
+<td align="right">2436</td>
+<td align="right">2081</td>
+<td align="right"><strong>2743</strong></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Redocly/redoc"><code>Redocly/redoc</code></a></td>
+<td align="left"><a href="./redoc"><code>redoc</code></a>(<a href="./redoc.json">json</a>)</td>
+<td align="left"><code>2015-10</code></td>
+<td align="right">★ 26,050</td>
+<td align="right">2,689</td>
+<td align="right">246</td>
+<td align="right"><strong>674</strong></td>
+<td align="right">372</td>
+<td align="right">490</td>
+<td align="right">218</td>
+<td align="right">165</td>
+<td align="right">141</td>
+<td align="right">206</td>
+<td align="right">53</td>
+<td align="right">35</td>
+<td align="right">33</td>
+<td align="right">56</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Redocly/redocly-cli"><code>Redocly/redocly-cli</code></a></td>
+<td align="left"><a href="./redoc"><code>redoc</code></a>(<a href="./redoc.json">json</a>)</td>
+<td align="left"><code>2019-09</code></td>
+<td align="right">★ 1,570</td>
+<td align="right">2,637</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">·</td>
+<td align="right">80</td>
+<td align="right">357</td>
+<td align="right">284</td>
+<td align="right">314</td>
+<td align="right">221</td>
+<td align="right">260</td>
+<td align="right">376</td>
+<td align="right"><strong>745</strong></td>
+</tr>
+</tbody></table></div>
+<!-- GITHUB_API_INDEX_END --><hr>
+<h2>2. 已挂载跨语言实测子站（43 个 · 与 <code>sites/&lt;id&gt;</code> 1:1 对应）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">站点 ID (<code>sites/&lt;id&gt;</code>)</th>
+<th align="left">档案与独立 JSON</th>
+<th align="left">底层语言 / 管线</th>
+<th align="left">线上实测路径</th>
+<th align="left">开始时间</th>
+<th align="left">活跃 / EOL 状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>sites/vitepress-v1</code></td>
+<td align="left"><a href="./vitepress-v1"><code>vitepress-v1.md</code></a> · <a href="./vitepress-v1.json"><code>json</code></a></td>
+<td align="left">Node · Vue 3 + Rollup</td>
+<td align="left"><a href="/vitepress-v1/"><code>/vitepress-v1/</code></a></td>
+<td align="left"><code>2020-04-30</code></td>
+<td align="left">2022–至今主力稳定</td>
+</tr>
+<tr>
+<td align="left"><code>sites/vitepress-v2</code></td>
+<td align="left"><a href="./vitepress-v2"><code>vitepress-v2.md</code></a> · <a href="./vitepress-v2.json"><code>json</code></a></td>
+<td align="left">Node · Vite 8 Rolldown</td>
+<td align="left"><a href="/vitepress-v2/"><code>/vitepress-v2/</code></a></td>
+<td align="left"><code>2025-01</code></td>
+<td align="left">v2 Rolldown 高频推进</td>
+</tr>
+<tr>
+<td align="left"><code>sites/vuepress-v1</code></td>
+<td align="left"><a href="./vuepress-v1"><code>vuepress-v1.md</code></a> · <a href="./vuepress-v1.json"><code>json</code></a></td>
+<td align="left">Node · Vue 2 + Webpack 4</td>
+<td align="left"><a href="/vuepress-v1/"><code>/vuepress-v1/</code></a></td>
+<td align="left"><code>2018-04-05</code></td>
+<td align="left"><strong>已实质废弃 EOL</strong>（25–26 零提交）</td>
+</tr>
+<tr>
+<td align="left"><code>sites/vuepress-v2</code></td>
+<td align="left"><a href="./vuepress-v2"><code>vuepress-v2.md</code></a> · <a href="./vuepress-v2.json"><code>json</code></a></td>
+<td align="left">Node · Vue 3 + Vite</td>
+<td align="left"><a href="/vuepress-v2/"><code>/vuepress-v2/</code></a></td>
+<td align="left"><code>2020-05-06</code></td>
+<td align="left"><code>core</code> + <code>ecosystem</code> 双仓活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/docsify-v4</code></td>
+<td align="left"><a href="./docsify-v4"><code>docsify-v4.md</code></a> · <a href="./docsify-v4.json"><code>json</code></a></td>
+<td align="left">Browser SPA Runtime</td>
+<td align="left"><a href="/docsify-v4/"><code>/docsify-v4/</code></a></td>
+<td align="left"><code>2016-11-20</code></td>
+<td align="left"><strong>2026-07 起被 v5 替代淘汰</strong></td>
+</tr>
+<tr>
+<td align="left"><code>sites/docsify-v5</code></td>
+<td align="left"><a href="./docsify-v5"><code>docsify-v5.md</code></a> · <a href="./docsify-v5.json"><code>json</code></a></td>
+<td align="left">Browser SPA Runtime</td>
+<td align="left"><a href="/docsify-v5/"><code>/docsify-v5/</code></a></td>
+<td align="left"><code>2025-05-27</code></td>
+<td align="left">2025–2026 显著复苏活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/astro7-starlight</code></td>
+<td align="left"><a href="./astro7-starlight"><code>astro7-starlight.md</code></a> · <a href="./astro7-starlight.json"><code>json</code></a></td>
+<td align="left">Node · Astro 7 Islands</td>
+<td align="left"><a href="/astro7-starlight/"><code>/astro7-starlight/</code></a></td>
+<td align="left"><code>2023-03-16</code></td>
+<td align="left">顶级高频上升期</td>
+</tr>
+<tr>
+<td align="left"><code>sites/docusaurus-v3</code></td>
+<td align="left"><a href="./docusaurus-v3"><code>docusaurus-v3.md</code></a> · <a href="./docusaurus-v3.json"><code>json</code></a></td>
+<td align="left">Node · React + MDX 3</td>
+<td align="left"><a href="/docusaurus-v3/"><code>/docusaurus-v3/</code></a></td>
+<td align="left"><code>2017-06-20</code></td>
+<td align="left">v1/v2 淘汰；v3 主力活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/rspress</code></td>
+<td align="left"><a href="./rspress"><code>rspress.md</code></a> · <a href="./rspress.json"><code>json</code></a></td>
+<td align="left">Rust Rspack + React</td>
+<td align="left"><a href="/rspress/"><code>/rspress/</code></a></td>
+<td align="left"><code>2023-06-27</code></td>
+<td align="left">v2.x 极高频迭代上升</td>
+</tr>
+<tr>
+<td align="left"><code>sites/hugo</code></td>
+<td align="left"><a href="./hugo"><code>hugo.md</code></a> · <a href="./hugo.json"><code>json</code></a></td>
+<td align="left">Go 单二进制 + Goldmark</td>
+<td align="left"><a href="/hugo/"><code>/hugo/</code></a></td>
+<td align="left"><code>2013-07-04</code></td>
+<td align="left">十三年常青高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/mkdocs-material</code></td>
+<td align="left"><a href="./mkdocs-material"><code>mkdocs-material.md</code></a> · <a href="./mkdocs-material.json"><code>json</code></a></td>
+<td align="left">Python + <code>pymdownx</code></td>
+<td align="left"><a href="/mkdocs-material/"><code>/mkdocs-material/</code></a></td>
+<td align="left"><code>2016-01-28</code></td>
+<td align="left">v8 停更；v9.8 成熟活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/mdbook</code></td>
+<td align="left"><a href="./mdbook"><code>mdbook.md</code></a> · <a href="./mdbook.json"><code>json</code></a></td>
+<td align="left">Rust 单二进制 + <code>SUMMARY.md</code></td>
+<td align="left"><a href="/mdbook/"><code>/mdbook/</code></a></td>
+<td align="left"><code>2015-07-07</code></td>
+<td align="left">Rust 官方长青活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/zola</code></td>
+<td align="left"><a href="./zola"><code>zola.md</code></a> · <a href="./zola.json"><code>json</code></a></td>
+<td align="left">Rust 单二进制 + Tera v2</td>
+<td align="left"><a href="/zola/"><code>/zola/</code></a></td>
+<td align="left"><code>2016-12-06</code></td>
+<td align="left">十年稳步迭代活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/fumadocs</code></td>
+<td align="left"><a href="./fumadocs"><code>fumadocs.md</code></a> · <a href="./fumadocs.json"><code>json</code></a></td>
+<td align="left">Node · Next.js 16 + MDX</td>
+<td align="left"><a href="/fumadocs/"><code>/fumadocs/</code></a></td>
+<td align="left"><code>2023-07-03</code></td>
+<td align="left">2024–2026 爆发式增长</td>
+</tr>
+<tr>
+<td align="left"><code>sites/nextra</code></td>
+<td align="left"><a href="./nextra"><code>nextra.md</code></a> · <a href="./nextra.json"><code>json</code></a></td>
+<td align="left">Node · Next.js 15 + <code>_meta.js</code></td>
+<td align="left"><a href="/nextra/"><code>/nextra/</code></a></td>
+<td align="left"><code>2020-06-15</code></td>
+<td align="left">v4 App Router 架构升级</td>
+</tr>
+<tr>
+<td align="left"><code>sites/quartz</code></td>
+<td align="left"><a href="./quartz"><code>quartz.md</code></a> · <a href="./quartz.json"><code>json</code></a></td>
+<td align="left">Node · Preact + Obsidian 双链</td>
+<td align="left"><a href="/quartz/"><code>/quartz/</code></a></td>
+<td align="left"><code>2021-07-18</code></td>
+<td align="left">v4 数字花园标杆</td>
+</tr>
+<tr>
+<td align="left"><code>sites/nuxt-content</code></td>
+<td align="left"><a href="./nuxt-content"><code>nuxt-content.md</code></a> · <a href="./nuxt-content.json"><code>json</code></a></td>
+<td align="left">Node · Nuxt 4 + SQLite MDC</td>
+<td align="left"><a href="/nuxt-content/"><code>/nuxt-content/</code></a></td>
+<td align="left"><code>2020-03-31</code></td>
+<td align="left">v3 MDC + SQLite 持续活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/eleventy</code></td>
+<td align="left"><a href="./eleventy"><code>eleventy.md</code></a> · <a href="./eleventy.json"><code>json</code></a></td>
+<td align="left">Node · 11ty v3 零 JS HTML</td>
+<td align="left"><a href="/eleventy/"><code>/eleventy/</code></a></td>
+<td align="left"><code>2017-11-27</code></td>
+<td align="left">零客户端 JS 常青活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/sphinx</code></td>
+<td align="left"><a href="./sphinx"><code>sphinx.md</code></a> · <a href="./sphinx.json"><code>json</code></a></td>
+<td align="left">Python · Sphinx 9 + MyST 5.2</td>
+<td align="left"><a href="/sphinx/"><code>/sphinx/</code></a></td>
+<td align="left"><code>2008-03-21</code></td>
+<td align="left">Python 与科学出版不朽基石</td>
+</tr>
+<tr>
+<td align="left"><code>sites/lume</code></td>
+<td align="left"><a href="./lume"><code>lume.md</code></a> · <a href="./lume.json"><code>json</code></a></td>
+<td align="left">Deno 2 · TypeScript + Vento</td>
+<td align="left"><a href="/lume/"><code>/lume/</code></a></td>
+<td align="left"><code>2020-09-07</code></td>
+<td align="left">Deno 原生高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/jekyll</code></td>
+<td align="left"><a href="./jekyll"><code>jekyll.md</code></a> · <a href="./jekyll.json"><code>json</code></a></td>
+<td align="left">Ruby · Liquid + Kramdown</td>
+<td align="left"><a href="/jekyll/"><code>/jekyll/</code></a></td>
+<td align="left"><code>2008-10-20</code></td>
+<td align="left">核心低频维护；GitHub Pages 鼻祖</td>
+</tr>
+<tr>
+<td align="left"><code>sites/honkit</code></td>
+<td align="left"><a href="./honkit"><code>honkit.md</code></a> · <a href="./honkit.json"><code>json</code></a></td>
+<td align="left">Node · <code>SUMMARY.md</code> 电子书</td>
+<td align="left"><a href="/honkit/"><code>/honkit/</code></a></td>
+<td align="left"><code>2020-06-13</code></td>
+<td align="left">社区接力维护开源 GitBook 生态</td>
+</tr>
+<tr>
+<td align="left"><code>sites/hexo</code></td>
+<td align="left"><a href="./hexo"><code>hexo.md</code></a> · <a href="./hexo.json"><code>json</code></a></td>
+<td align="left">Node · EJS + Warehouse</td>
+<td align="left"><a href="/hexo/"><code>/hexo/</code></a></td>
+<td align="left"><code>2012-09-23</code></td>
+<td align="left">核心低频维护；中文博客元老</td>
+</tr>
+<tr>
+<td align="left"><code>sites/pelican</code></td>
+<td align="left"><a href="./pelican"><code>pelican.md</code></a> · <a href="./pelican.json"><code>json</code></a></td>
+<td align="left">Python · Jinja2 + Markdown</td>
+<td align="left"><a href="/pelican/"><code>/pelican/</code></a></td>
+<td align="left"><code>2010-10-16</code></td>
+<td align="left">Python 博客经典低频维护</td>
+</tr>
+<tr>
+<td align="left"><code>sites/gatsby</code></td>
+<td align="left"><a href="./gatsby"><code>gatsby.md</code></a> · <a href="./gatsby.json"><code>json</code></a></td>
+<td align="left">Node · React 18 + GraphQL</td>
+<td align="left"><a href="/gatsby/"><code>/gatsby/</code></a></td>
+<td align="left"><code>2015-05-21</code></td>
+<td align="left"><strong>2023 后显著衰退（历史教材）</strong></td>
+</tr>
+<tr>
+<td align="left"><code>sites/quarto</code></td>
+<td align="left"><a href="./quarto"><code>quarto.md</code></a> · <a href="./quarto.json"><code>json</code></a></td>
+<td align="left">Deno + Pandoc AST (<code>.qmd</code>)</td>
+<td align="left"><a href="/quarto/"><code>/quarto/</code></a></td>
+<td align="left"><code>2020-10-16</code></td>
+<td align="left">科研与数据科学出版新标杆</td>
+</tr>
+<tr>
+<td align="left"><code>sites/antora</code></td>
+<td align="left"><a href="./antora"><code>antora.md</code></a> · <a href="./antora.json"><code>json</code></a></td>
+<td align="left">Node · Asciidoctor.js (<code>*.adoc</code>)</td>
+<td align="left"><a href="/antora/"><code>/antora/</code></a></td>
+<td align="left"><code>2018-04</code></td>
+<td align="left">企业级多仓 AsciiDoc 事实标准</td>
+</tr>
+<tr>
+<td align="left"><code>sites/dumi</code></td>
+<td align="left"><a href="./dumi"><code>dumi.md</code></a> · <a href="./dumi.json"><code>json</code></a></td>
+<td align="left">Node · Umi 4 + React 18</td>
+<td align="left"><a href="/dumi/"><code>/dumi/</code></a></td>
+<td align="left"><code>2020-01-09</code></td>
+<td align="left">React 组件库交互式研发文档主力</td>
+</tr>
+<tr>
+<td align="left"><code>sites/jupyter-book-v1</code></td>
+<td align="left"><a href="./jupyter-book-v1"><code>jupyter-book-v1.md</code></a> · <a href="./jupyter-book-v1.json"><code>json</code></a></td>
+<td align="left">Python · Sphinx 7 + MyST-NB</td>
+<td align="left"><a href="/jupyter-book-v1/"><code>/jupyter-book-v1/</code></a></td>
+<td align="left"><code>2018-06-14</code></td>
+<td align="left"><strong>已被 v2 <code>mystmd</code> 架构重写取代</strong></td>
+</tr>
+<tr>
+<td align="left"><code>sites/jupyter-book-v2</code></td>
+<td align="left"><a href="./jupyter-book-v2"><code>jupyter-book-v2.md</code></a> · <a href="./jupyter-book-v2.json"><code>json</code></a></td>
+<td align="left">Node · <code>mystmd</code> AST + React</td>
+<td align="left"><a href="/jupyter-book-v2/"><code>/jupyter-book-v2/</code></a></td>
+<td align="left"><code>2020-07-21</code></td>
+<td align="left">新一代 MyST 交互式科学出版引擎</td>
+</tr>
+<tr>
+<td align="left"><code>sites/zensical</code></td>
+<td align="left"><a href="./zensical"><code>zensical.md</code></a> · <a href="./zensical.json"><code>json</code></a></td>
+<td align="left">Rust Core · <code>zensical.toml</code></td>
+<td align="left"><a href="/zensical/"><code>/zensical/</code></a></td>
+<td align="left"><code>2025-05-18</code></td>
+<td align="left">MkDocs Material 原班团队下一代继任引擎</td>
+</tr>
+<tr>
+<td align="left"><code>sites/sveltepress</code></td>
+<td align="left"><a href="./sveltepress"><code>sveltepress.md</code></a> · <a href="./sveltepress.json"><code>json</code></a></td>
+<td align="left">Node · Svelte 5 + SvelteKit 3</td>
+<td align="left"><a href="/sveltepress/"><code>/sveltepress/</code></a></td>
+<td align="left"><code>2022-12-23</code></td>
+<td align="left">Svelte 5 Runes + Vite 8 前沿活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/shiroa</code></td>
+<td align="left"><a href="./shiroa"><code>shiroa.md</code></a> · <a href="./shiroa.json"><code>json</code></a></td>
+<td align="left">Rust 单二进制 · 纯 Typst <code>*.typ</code></td>
+<td align="left"><a href="/shiroa/"><code>/shiroa/</code></a></td>
+<td align="left"><code>2023-08-22</code></td>
+<td align="left">新一代 Typst 在线学术电子书代表</td>
+</tr>
+<tr>
+<td align="left"><code>sites/vocs</code></td>
+<td align="left"><a href="./vocs"><code>vocs.md</code></a> · <a href="./vocs.json"><code>json</code></a></td>
+<td align="left">Node · Vite 8 + Waku React 19 RSC</td>
+<td align="left"><a href="/vocs/"><code>/vocs/</code></a></td>
+<td align="left"><code>2023-10-31</code></td>
+<td align="left">Agent-First (<code>llms.txt</code> + <code>ondine</code>) 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>sites/markdoc</code></td>
+<td align="left"><a href="./markdoc"><code>markdoc.md</code></a> · <a href="./markdoc.json"><code>json</code></a></td>
+<td align="left">Node · Stripe Markdoc Schema AST</td>
+<td align="left"><a href="/markdoc/"><code>/markdoc/</code></a></td>
+<td align="left"><code>2022-05-05</code></td>
+<td align="left">反 MDX“反图灵完备”受控企业方言标杆</td>
+</tr>
+<tr>
+<td align="left"><code>sites/storybook</code></td>
+<td align="left"><a href="./storybook"><code>storybook.md</code></a> · <a href="./storybook.json"><code>json</code></a></td>
+<td align="left">Node · Storybook 10 + Addon Docs MDX</td>
+<td align="left"><a href="/storybook/"><code>/storybook/</code></a></td>
+<td align="left"><code>2016-03-18</code></td>
+<td align="left">全球组件研发车间统治者（与 <code>dumi</code> 对照）</td>
+</tr>
+<tr>
+<td align="left"><code>sites/documenter-jl</code></td>
+<td align="left"><a href="./documenter-jl"><code>documenter-jl.md</code></a> · <a href="./documenter-jl.json"><code>json</code></a></td>
+<td align="left">Julia 1.11 · <code>Documenter.jl</code> AST</td>
+<td align="left"><a href="/documenter-jl/"><code>/documenter-jl/</code></a></td>
+<td align="left"><code>2016-02-23</code></td>
+<td align="left">Julia 官方科研计算文档标准</td>
+</tr>
+<tr>
+<td align="left"><code>sites/hakyll</code></td>
+<td align="left"><a href="./hakyll"><code>hakyll.md</code></a> · <a href="./hakyll.json"><code>json</code></a></td>
+<td align="left">Haskell GHC · Monad DSL + Pandoc</td>
+<td align="left"><a href="/hakyll/"><code>/hakyll/</code></a></td>
+<td align="left"><code>2009-11-29</code></td>
+<td align="left">纯函数式 EDSL 编译器长青经典</td>
+</tr>
+<tr>
+<td align="left"><code>sites/bridgetown</code></td>
+<td align="left"><a href="./bridgetown"><code>bridgetown.md</code></a> · <a href="./bridgetown.json"><code>json</code></a></td>
+<td align="left">Ruby 3.3 · Serbea + Kramdown</td>
+<td align="left"><a href="/bridgetown/"><code>/bridgetown/</code></a></td>
+<td align="left"><code>2020-03-19</code></td>
+<td align="left">Ruby 继 Jekyll 之后的现代进化分支</td>
+</tr>
+<tr>
+<td align="left"><code>sites/middleman</code></td>
+<td align="left"><a href="./middleman"><code>middleman.md</code></a> · <a href="./middleman.json"><code>json</code></a></td>
+<td align="left">Ruby 3.2 · ERB + Sinatra/Rack</td>
+<td align="left"><a href="/middleman/"><code>/middleman/</code></a></td>
+<td align="left"><code>2010-01-31</code></td>
+<td align="left">Ruby 经典工程派对手（Slate 底层引擎）</td>
+</tr>
+<tr>
+<td align="left"><code>sites/cobalt</code></td>
+<td align="left"><a href="./cobalt"><code>cobalt.md</code></a> · <a href="./cobalt.json"><code>json</code></a></td>
+<td align="left">Rust 单二进制 · Liquid + <code>syntect</code></td>
+<td align="left"><a href="/cobalt/"><code>/cobalt/</code></a></td>
+<td align="left"><code>2014-11-16</code></td>
+<td align="left">Rust 生态 Liquid 派先驱（与 <code>zola</code> 对照）</td>
+</tr>
+<tr>
+<td align="left"><code>sites/scalar</code></td>
+<td align="left"><a href="./scalar"><code>scalar.md</code></a> · <a href="./scalar.json"><code>json</code></a></td>
+<td align="left">OpenAPI 3.1 · Vue 3 + API Client</td>
+<td align="left"><a href="/scalar/"><code>/scalar/</code></a></td>
+<td align="left"><code>2023-09-29</code></td>
+<td align="left">新一代交互式 OpenAPI 3.1 + 内置调试台 + <code>llms.txt</code></td>
+</tr>
+<tr>
+<td align="left"><code>sites/redoc</code></td>
+<td align="left"><a href="./redoc"><code>redoc.md</code></a> · <a href="./redoc.json"><code>json</code></a></td>
+<td align="left">OpenAPI 3.1 · React 18 三栏经典</td>
+<td align="left"><a href="/redoc/"><code>/redoc/</code></a></td>
+<td align="left"><code>2015-09-21</code></td>
+<td align="left">定义三栏式 OpenAPI 排版的 26k Star 奠基标杆 (<code>v3.2</code>)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>3. 商业云托管 SaaS 闭源对照图鉴（3 个）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">档案 ID</th>
+<th align="left">档案与独立 JSON</th>
+<th align="left">官网地址</th>
+<th align="left">上游 GitHub 仓库</th>
+<th align="left">开始时间</th>
+<th align="left">未本地挂载原因与商业对照说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>sites/gitbook</code></td>
+<td align="left"><a href="./gitbook"><code>gitbook.md</code></a> · <a href="./gitbook.json"><code>json</code></a></td>
+<td align="left"><a href="https://www.gitbook.com/">gitbook.com</a></td>
+<td align="left"><code>GitbookIO/gitbook</code></td>
+<td align="left"><code>2014-03-31</code></td>
+<td align="left">旧本地 CLI 已彻底废弃（开源分支由上方 <code>sites/honkit</code> 接力实测）；现为纯商业云端协同平台</td>
+</tr>
+<tr>
+<td align="left"><code>sites/mintlify</code></td>
+<td align="left"><a href="./mintlify"><code>mintlify.md</code></a> · <a href="./mintlify.json"><code>json</code></a></td>
+<td align="left"><a href="https://mintlify.com/">mintlify.com</a></td>
+<td align="left"><code>mintlify/starter</code></td>
+<td align="left"><code>2021-12-01</code></td>
+<td align="left">AI 独角兽青睐的商业托管文档 SaaS，核心编译管线闭源，无法离线导出纯静态构建产物</td>
+</tr>
+<tr>
+<td align="left"><code>sites/fern</code></td>
+<td align="left"><a href="./fern"><code>fern.md</code></a> · <a href="./fern.json"><code>json</code></a></td>
+<td align="left"><a href="https://buildwithfern.com/">buildwithfern.com</a></td>
+<td align="left"><code>fern-api/fern</code></td>
+<td align="left"><code>2022-05-15</code></td>
+<td align="left">商业 API 文档与多语言强类型 SDK 同源生成平台，文档站点渲染依赖 Fern 云端托管服务</td>
+</tr>
+</tbody></table></div>
+</main>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      function decodeB64(b64) {
+        const bin = atob(b64)
+        return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+      }
+      async function renderMermaid() {
+        const boxes = document.querySelectorAll('.gfm-mermaid[data-b64]')
+        if (!boxes.length || !window.mermaid) return
+        const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'
+        window.mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' })
+        let i = 0
+        for (const box of boxes) {
+          const src = decodeB64(box.getAttribute('data-b64'))
+          const { svg } = await window.mermaid.render('master-mmd-' + Date.now() + '-' + i++, src)
+          box.innerHTML = svg
+        }
+      }
+      renderMermaid()
+      new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class']
+      })
+    </script>
+  </body>
+</html>

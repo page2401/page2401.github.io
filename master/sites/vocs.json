@@ -1,0 +1,276 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "vocs",
+  "order": 35,
+  "name": "Vocs",
+  "versionNote": "v2.14 (Vite 8 + Waku React 19 RSC + llms.txt)",
+  "mounted": true,
+  "sitePath": "sites/vocs",
+  "subsiteRepoUrl": "https://github.com/page2401/vocs",
+  "previewUrl": "https://page.2401.xyz/vocs/",
+  "websiteUrl": "https://vocs.dev/",
+  "githubUrl": "https://github.com/wevm/vocs",
+  "companionGithubUrls": [
+    "https://github.com/wakujs/waku"
+  ],
+  "packageUrl": "https://www.npmjs.com/package/vocs",
+  "ecosystem": "react-astro",
+  "tags": [
+    "ssg",
+    "react",
+    "waku",
+    "rsc",
+    "vite",
+    "rolldown",
+    "mdx",
+    "llms-txt",
+    "ai-native",
+    "shiki"
+  ],
+  "lifecycle": {
+    "startedAt": "2023-10-31",
+    "activePeriod": "2024–至今高频演进（wevm / viem / wagmi 团队出品，v2 全面升级 Vite 8 + Waku React 19 RSC 与原生 Agent 语料导出）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2023-10 · wevm 出品的 Agent-First 极简开发者文档框架（Vite 8 + Waku RSC）"
+  },
+  "libs": {
+    "runtime": "Node.js >= 20",
+    "bundler": "Vite 8 (Rolldown) + Waku 1.0 (轻量 React 19 Server Components 管线)",
+    "uiFramework": "React 19 (RSC + Client Islands)",
+    "markdownEngine": "Unified (remark + rehype) + MDX v3",
+    "codeHighlight": "Shiki + @vocs/twoslash-rust",
+    "searchEngine": "MiniSearch 内置客户端全文检索索引",
+    "mathLib": "remark-math + rehype-katex (本地 KaTeX 0.19)",
+    "diagramLib": "内置 ondine (Rust Wasm 构建期直出内联 Mermaid SVG，零客户端图表 JS！)",
+    "coreLibs": [
+      "vocs",
+      "waku",
+      "react",
+      "vite",
+      "ondine",
+      "@vocs/twoslash-rust",
+      "shiki",
+      "minisearch"
+    ],
+    "pinnedPackages": {
+      "vocs": "2.14.1",
+      "waku": "1.0.0-rc.5",
+      "react": "19.3.1",
+      "vite": "8.4.0",
+      "ondine": "0.0.3",
+      "@vocs/twoslash-rust": "0.1.0",
+      "shiki": "3.23.0",
+      "minisearch": "7.2.0",
+      "katex": "0.19.1"
+    }
+  },
+  "matrix": {
+    "tagline": "专为人类开发者与 AI Agent 双重阅读而生的极简 React 文档引擎：抛弃臃肿 Next.js 改拥抱轻量 Waku RSC + Vite 8，构建期原生直出 llms.txt",
+    "stack": "vocs 2.14 + Waku 1.0 + React 19.3 + Vite 8 + Shiki + @vocs/twoslash-rust",
+    "directoryModel": "pages/ (或 docs/pages/) 干净路由目录 + 单一 vocs.config.ts 声明侧栏与主题，天然隔离根 README.md",
+    "calloutDialect": "内置三冒号容器指令：:::note / :::tip / :::info / :::warning / :::danger",
+    "diagramAndMath": "内置 KaTeX 公式与 Shiki 行级高亮/Diff，配合构建期自动导出 /llms.txt 与 /llms-full.txt 语料"
+  },
+  "github": {
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "wevm/vocs",
+    "url": "https://github.com/wevm/vocs",
+    "role": "wevm Vocs 官方源码仓库",
+    "description": "Minimal Docs for Agents & Humans.",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2023-10-13T05:30:57Z",
+    "createdYear": 2023,
+    "pushedAt": "2026-12-07T10:09:43Z",
+    "updatedAt": "2026-12-07T07:01:44Z",
+    "stars": 1573,
+    "forks": 174,
+    "openIssues": 15,
+    "totalCommits": 919,
+    "peakYear": 2023,
+    "peakCommits": 313,
+    "latestRelease": {
+      "tagName": "vocs@2.14.1",
+      "publishedAt": "2026-11-18T23:51:01Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "vocs@2.14.1",
+        "publishedAt": "2026-11-18T23:51:01Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "vocs@2.14.0",
+        "publishedAt": "2026-11-18T23:14:33Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "vocs@2.13.0",
+        "publishedAt": "2026-11-15T22:56:14Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "create-vocs@2.0.5",
+        "publishedAt": "2026-11-15T22:56:10Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "vocs@2.12.0",
+        "publishedAt": "2026-10-26T23:17:35Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 313,
+      "2024": 261,
+      "2025": 124,
+      "2026": 221
+    },
+    "companionRepos": [
+      {
+        "repo": "wakujs/waku",
+        "url": "https://github.com/wakujs/waku",
+        "role": "Waku 极简 React Server Components 框架仓库",
+        "description": "⛩️ The minimal React framework",
+        "primaryLanguage": "TypeScript",
+        "license": "MIT",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2023-03-03T13:05:39Z",
+        "createdYear": 2023,
+        "pushedAt": "2026-12-07T10:46:15Z",
+        "updatedAt": "2026-12-07T09:54:15Z",
+        "stars": 6497,
+        "forks": 217,
+        "openIssues": 4,
+        "totalCommits": 2131,
+        "peakYear": 2025,
+        "peakCommits": 592,
+        "latestRelease": {
+          "tagName": "v1.0.0-rc.5",
+          "publishedAt": "2026-11-11T08:21:38Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "v1.0.0-rc.5",
+            "publishedAt": "2026-11-11T08:21:38Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.0.0-rc.4",
+            "publishedAt": "2026-10-22T05:41:34Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.0.0-rc.3",
+            "publishedAt": "2026-10-06T10:32:16Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.0.0-rc.2",
+            "publishedAt": "2026-09-28T02:13:14Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "v1.0.0-rc.1",
+            "publishedAt": "2026-09-18T09:35:46Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 0,
+          "2020": 0,
+          "2021": 0,
+          "2022": 0,
+          "2023": 464,
+          "2024": 578,
+          "2025": 592,
+          "2026": 497
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T11:51:02.174Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 105287,
+    "totalFiles": 340,
+    "totalBytes": 15988091,
+    "htmlFiles": 11,
+    "htmlBytes": 880134,
+    "jsFiles": 230,
+    "jsBytes": 9888358,
+    "jsGzipBytes": 2364214,
+    "cssFiles": 4,
+    "cssBytes": 359921,
+    "cssGzipBytes": 59032,
+    "otherBytes": 4859678,
+    "entryHtmlBytes": 68181,
+    "proseScriptCount": 6,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Vocs MiniSearch 静态索引",
+    "hasLlmsTxt": true,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Vocs MiniSearch 倒排索引",
+      "indexBytes": 76472,
+      "indexFiles": 1,
+      "cjkStrategy": "camelCase + 路径切词器 (中文整句粘连/前缀模糊)",
+      "cjkPhraseRecall": "partial",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Vocs 内置驼峰感知切词器（自动把 resolveRoute 拆分为 resolve + route），对 API 符号极度友好，连续中文默认按标点切分"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 232,
+      "proseReadyMs": 506,
+      "warmNavMs": 128,
+      "diagramReadyMs": 506,
+      "proseTransferBytes": 555031,
+      "proseRequests": 26
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 37.79,
+      "estimatedHtmlTokens": 220034,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "native-llms",
+      "note": "构建期原生直出 /llms.txt 与 /llms-full.txt 纯净语料，AI Agent 可绕过 37.79× HTML 水合膨胀实现 1.0× 零噪点摄取"
+    }
+  }
+}

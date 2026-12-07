@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>storybook 站点与生命周期档案 (Storybook Docs) — 本站母版 (Pure GFM)</title>
+    <link rel="stylesheet" href="../vendor/katex.min.css" />
+    <style>
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-nav: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --code-bg: #f6f8fa;
+        --link: #0969da;
+      }
+      html.dark, [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg-nav: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --link: #58a6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topbar-title { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .gfm-badge {
+        font-size: 11px;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(9, 105, 218, 0.12);
+        color: var(--link);
+        font-weight: 600;
+      }
+      .topbar-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .topbar-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+      .topbar-nav a:hover, .topbar-nav a.active { color: var(--link); }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3rem;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1, h2, h3 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 1.75rem; margin-top: 0.2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.3rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 85%;
+        background: var(--code-bg);
+        padding: 0.18em 0.38em;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; white-space: normal; }
+      th { background: var(--bg-nav); white-space: nowrap; }
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.2rem 1rem;
+        color: var(--muted);
+        border-left: 4px solid var(--border);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.95rem;
+        margin: 1rem 0;
+        background: var(--bg-nav);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .gfm-alert {
+        margin: 1rem 0;
+        padding: 0.65rem 1rem;
+        border-left: 4px solid #0969da;
+        background: var(--bg-nav);
+        border-radius: 0 6px 6px 0;
+      }
+      .gfm-alert-title { font-weight: 700; font-size: 13.5px; margin-bottom: 0.25rem; }
+      .gfm-alert-note { border-left-color: #0969da; }
+      .gfm-alert-note .gfm-alert-title { color: #0969da; }
+      .gfm-alert-tip { border-left-color: #1a7f37; }
+      .gfm-alert-tip .gfm-alert-title { color: #1a7f37; }
+      .gfm-alert-important { border-left-color: #8250df; }
+      .gfm-alert-important .gfm-alert-title { color: #8250df; }
+      .gfm-alert-warning { border-left-color: #9a6700; }
+      .gfm-alert-warning .gfm-alert-title { color: #9a6700; }
+      .gfm-alert-caution { border-left-color: #d1242f; }
+      .gfm-alert-caution .gfm-alert-title { color: #d1242f; }
+      .gfm-alert p:last-child { margin-bottom: 0; }
+      .gfm-math-block { overflow-x: auto; padding: 0.5rem 0; text-align: center; }
+      .gfm-mermaid {
+        margin: 1.25rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-nav);
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>★ 本站母版 (docs/sites/storybook.md)</span>
+        <span class="gfm-badge">Pure GFM 参考基准</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/master/">母版首页</a>
+        <a href="/master/00-dialects">方言谱系</a>
+        <a href="/master/sites/">站点档案与活跃度 (docs/sites/)</a>
+        <a href="/master/benchmark-spec">接入规范</a>
+        <a href="/master/01-annotations">01. 标注</a>
+        <a href="/master/02-diagrams">02. 流程图</a>
+        <a href="/master/03-math">03. 公式</a>
+        <a href="/master/04-directory/">04. 目录结构</a>
+        <a href="/master/05-code-blocks">05. 代码块</a>
+        <a href="https://github.com/page2401/page2401.github.io/blob/main/docs/sites/storybook.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+      </nav>
+    </header>
+    <main><h1><code>storybook</code> 站点档案（Storybook v10 Docs · 组件车间双雄对照）</h1>
+<ul>
+<li><strong>子模块标识</strong>：<code>storybook</code>（与 <code>sites/storybook</code>、<code>docs/sites/storybook.md</code> 及 <code>storybook.json</code> 严格 1:1 对应）</li>
+<li><strong>线上实测预览</strong>：<a href="https://page.2401.xyz/storybook/"><code>https://page.2401.xyz/storybook/</code></a> · <strong>独立源码仓</strong>：<a href="https://github.com/page2401/storybook"><code>page2401/storybook</code></a></li>
+<li><strong>官方网站</strong>：<a href="https://storybook.js.org/">https://storybook.js.org/</a> · <strong>上游仓库</strong>：<a href="https://github.com/storybookjs/storybook">https://github.com/storybookjs/storybook</a></li>
+</ul>
+<h2>1. 生命周期定位（开始 / 活跃 / 废弃时间）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">时间节点与演进状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>开始时间</strong></td>
+<td align="left"><code>2016-03</code> 开源（React Storybook 初代）</td>
+</tr>
+<tr>
+<td align="left"><strong>活跃时间</strong></td>
+<td align="left">2016 至今超高频提交（总提交超 6 万次、★ 91.7k，覆盖 React/Vue/Svelte/Angular/Web Components 全技术栈组件开发）</td>
+</tr>
+<tr>
+<td align="left"><strong>架构演进节点</strong></td>
+<td align="left">v7 全面拥抱 Vite 与 MDX 2/3；v9–v10 大幅精简依赖体积并转向纯 ESM，固化了 CSF（Component Story Format）+ <code>.mdx</code> 附属文档模式</td>
+</tr>
+</tbody></table></div>
+<h2>2. 独立 JSON 元数据与 GitHub 历年提交活跃度</h2>
+<!-- GITHUB_API_TABLE_START -->
+<blockquote><p>独立结构化元数据文件：<a href="./storybook.json"><code>docs/sites/storybook.json</code></a>（含完整元数据、Tag、依赖 Lib 与 <code>github</code> API 节点，采样日期：<code>2026-12-07</code>）</p>
+</blockquote><h3>站点元数据与底层依赖库（Libs）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">元数据属性</th>
+<th align="left">内容详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>官方网站 (Website)</strong></td>
+<td align="left"><a href="https://storybook.js.org/">https://storybook.js.org/</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub 源码仓库</strong></td>
+<td align="left"><a href="https://github.com/storybookjs/storybook">storybookjs/storybook</a></td>
+</tr>
+<tr>
+<td align="left"><strong>包管理仓库 (Registry)</strong></td>
+<td align="left"><a href="https://www.npmjs.com/package/storybook">https://www.npmjs.com/package/storybook</a></td>
+</tr>
+<tr>
+<td align="left"><strong>分类标签 (Tags)</strong></td>
+<td align="left"><code>#ssg</code> · <code>#react</code> · <code>#vite</code> · <code>#mdx</code> · <code>#component-workshop</code> · <code>#design-system</code> · <code>#storybook</code></td>
+</tr>
+<tr>
+<td align="left"><strong>运行时与打包器</strong></td>
+<td align="left">Node.js &gt;= 20 · Vite + Storybook Manager/Preview 双端独立打包管线 (storybook build)</td>
+</tr>
+<tr>
+<td align="left"><strong>UI 与 Markdown 引擎</strong></td>
+<td align="left">React 19 + @storybook/theming (Manager 壳层与 iframe.html 沙盒双帧隔离) · <code>@storybook/addon-docs (MDX v3 + CSF 3 </code><Meta><code>/</code><Canvas><code> 组件契约)</code></td>
+</tr>
+<tr>
+<td align="left"><strong>高亮与全文检索</strong></td>
+<td align="left">Prism / Storybook SyntaxHighlighter · Manager 侧边栏基于 index.json 的组件与 Docs 标题模糊过滤</td>
+</tr>
+<tr>
+<td align="left"><strong>数学公式与流程图库</strong></td>
+<td align="left">mdxPluginOptions 注入 remark-math + rehype-katex (本地 KaTeX 0.19) ； MDX 自定义 Mermaid 组件封装本地 mermaid 12.3</td>
+</tr>
+<tr>
+<td align="left"><strong>核心依赖库 (Core Libs)</strong></td>
+<td align="left"><code>storybook</code>、<code>@storybook/react-vite</code>、<code>@storybook/addon-docs</code>、<code>react</code>、<code>vite</code></td>
+</tr>
+<tr>
+<td align="left"><strong>本子站实测锁定版本</strong></td>
+<td align="left"><code>storybook@10.6.9</code> · <code>@storybook/react-vite@10.6.9</code> · <code>@storybook/addon-docs@10.6.9</code> · <code>react@19.3.1</code> · <code>vite@8.4.0</code> · <code>katex@0.19.1</code> · <code>mermaid@12.3.0</code></td>
+</tr>
+</tbody></table></div>
+<h3>⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（<code>benchmark</code> 节点）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="right">冷构建耗时</th>
+<th align="right">首屏正文就绪 (FCP)</th>
+<th align="right">站内切页 / 图表渲染</th>
+<th align="right">单页传输 (Gzip)</th>
+<th align="right">整站总体积</th>
+<th align="right">JS 原始 / Gzip</th>
+<th align="right">正文 <code>&lt;script&gt;</code></th>
+<th align="left">离线搜索 / AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><strong>10.97 s (10,974 ms)</strong></td>
+<td align="right"><strong>2127 ms</strong> (1096 ms)</td>
+<td align="right">153 ms / 2127 ms</td>
+<td align="right">2149.1 KB (22 请求)</td>
+<td align="right">14346.2 KB (177 文件)</td>
+<td align="right">12842.5 KB / <strong>3409.4 KB</strong></td>
+<td align="right"><code>3</code> 个</td>
+<td align="left">Storybook CSF 树索引 (index.json) · HTML 1.19×</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 仓库 API 指标快照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">官方仓库</th>
+<th align="left">创建日期</th>
+<th align="left">最近推送</th>
+<th align="right">Stars</th>
+<th align="right">默认分支总提交</th>
+<th align="left">峰值年份 (提交数)</th>
+<th align="left">最新 Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/storybookjs/storybook"><code>storybookjs/storybook</code></a></td>
+<td align="left"><code>2016-03-18</code></td>
+<td align="left"><code>2026-12-07</code></td>
+<td align="right">★ 91,918</td>
+<td align="right">92,944</td>
+<td align="left"><code>2026</code> (15,528)</td>
+<td align="left"><code>v11.0.2</code> (2026-12-03)</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 主分支历年提交活跃度表（<code>2016–2026</code>）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">年份</th>
+<th align="right">提交数 (Commits)</th>
+<th align="right">占峰值比</th>
+<th align="left">活跃度趋势条</th>
+<th align="left">阶段状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>2016</code></td>
+<td align="right"><strong>2,401</strong></td>
+<td align="right">15.5%</td>
+<td align="left"><code>██░░░░░░░░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2017</code></td>
+<td align="right"><strong>5,196</strong></td>
+<td align="right">33.5%</td>
+<td align="left"><code>█████░░░░░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2018</code></td>
+<td align="right"><strong>7,661</strong></td>
+<td align="right">49.3%</td>
+<td align="left"><code>████████░░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2019</code></td>
+<td align="right"><strong>8,908</strong></td>
+<td align="right">57.4%</td>
+<td align="left"><code>█████████░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2020</code></td>
+<td align="right"><strong>7,847</strong></td>
+<td align="right">50.5%</td>
+<td align="left"><code>████████░░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2021</code></td>
+<td align="right"><strong>6,338</strong></td>
+<td align="right">40.8%</td>
+<td align="left"><code>███████░░░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2022</code></td>
+<td align="right"><strong>8,936</strong></td>
+<td align="right">57.5%</td>
+<td align="left"><code>█████████░░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2023</code></td>
+<td align="right"><strong>10,144</strong></td>
+<td align="right">65.3%</td>
+<td align="left"><code>██████████░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2024</code></td>
+<td align="right"><strong>9,271</strong></td>
+<td align="right">59.7%</td>
+<td align="left"><code>██████████░░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2025</code></td>
+<td align="right"><strong>10,703</strong></td>
+<td align="right">68.9%</td>
+<td align="left"><code>███████████░░░░░</code></td>
+<td align="left">🟢 高频活跃</td>
+</tr>
+<tr>
+<td align="left"><code>2026</code></td>
+<td align="right"><strong>15,528</strong></td>
+<td align="right">100.0%</td>
+<td align="left"><code>████████████████</code></td>
+<td align="left">🔥 历史最高峰</td>
+</tr>
+</tbody></table></div>
+<!-- GITHUB_API_TABLE_END --><h2>3. 核心差异化特色与实测工程发现（<code>Storybook</code> ↔ <code>dumi</code> 组件文档双雄对比）</h2>
+<ol>
+<li><strong>“车间双帧隔离（Manager + <code>iframe.html</code>）” vs “一体式文档门户（<code>dumi</code>）”</strong>：<ul>
+<li><strong>Storybook</strong> 本质是<strong>组件开发测试车间（Workshop）</strong>：顶层 <code>index.html</code> 仅渲染左侧 Story 树与工具栏（Manager），正文与 <code>&lt;Canvas&gt;</code> 组件实例运行在独立的内部 <code>iframe.html?id=...&amp;viewMode=docs</code> 中。优势是组件库的全局 CSS Reset 永远不会污染外层导航栏；代价是静态产物需同时加载 Manager 与 Preview 两套运行时、URL 退化为查询参数 <code>?path=/docs/...</code>（不利于传统 SEO 与散文阅读），且无内置全文散文搜索引擎（仅过滤侧栏标题）。</li>
+<li><strong>dumi</strong> 则是<strong>以文档阅读与门户体验为中心（Doc-First）</strong>：将代码块直接内联编译进同一单页应用路由树（干净 URL、内置全文中英检索、首屏更轻），更适合对外发布组件库官网（如 Ant Design），但在极端样式隔离与跨框架 Story 控件（Controls / Actions / Visual Tests）生态上不及 Storybook。</li>
+</ul>
+</li>
+<li><strong><code>&lt;Meta title=&quot;...&quot;/&gt;</code> 虚拟目录树</strong>：在 Storybook 中，物理文件路径完全不影响线上导航结构，一切侧边栏分组由 <code>.mdx</code> 内的 <code>&lt;Meta title=&quot;Benchmark/04. 目录结构与路由取舍/Nested/...&quot; /&gt;</code> 斜杠字符串决定。</li>
+<li><strong><code>strictZeroCdn</code> 隐藏外链陷阱</strong>：Storybook 默认采集匿名遥测（须在 <code>.storybook/main.ts</code> 配置 <code>core: { disableTelemetry: true }</code>），且内置主题样式常携带 Google Fonts（<code>Nunito Sans</code>）字体声明，内网离线部署须通过构建钩子剥离外部字体引用。</li>
+</ol>
+</main>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      function decodeB64(b64) {
+        const bin = atob(b64)
+        return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+      }
+      async function renderMermaid() {
+        const boxes = document.querySelectorAll('.gfm-mermaid[data-b64]')
+        if (!boxes.length || !window.mermaid) return
+        const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'
+        window.mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' })
+        let i = 0
+        for (const box of boxes) {
+          const src = decodeB64(box.getAttribute('data-b64'))
+          const { svg } = await window.mermaid.render('master-mmd-' + Date.now() + '-' + i++, src)
+          box.innerHTML = svg
+        }
+      }
+      renderMermaid()
+      new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class']
+      })
+    </script>
+  </body>
+</html>

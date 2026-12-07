@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bridgetown 站点与生命周期档案 (Bridgetown) — 本站母版 (Pure GFM)</title>
+    <link rel="stylesheet" href="../vendor/katex.min.css" />
+    <style>
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-nav: #f6f8fa;
+        --text: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --code-bg: #f6f8fa;
+        --link: #0969da;
+      }
+      html.dark, [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg-nav: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --link: #58a6ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg-nav);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topbar-title { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .gfm-badge {
+        font-size: 11px;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: rgba(9, 105, 218, 0.12);
+        color: var(--link);
+        font-weight: 600;
+      }
+      .topbar-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .topbar-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+      .topbar-nav a:hover, .topbar-nav a.active { color: var(--link); }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3rem;
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1, h2, h3 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 1.75rem; margin-top: 0.2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.3rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 85%;
+        background: var(--code-bg);
+        padding: 0.18em 0.38em;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; white-space: normal; }
+      th { background: var(--bg-nav); white-space: nowrap; }
+      blockquote {
+        margin: 1rem 0;
+        padding: 0.2rem 1rem;
+        color: var(--muted);
+        border-left: 4px solid var(--border);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.95rem;
+        margin: 1rem 0;
+        background: var(--bg-nav);
+      }
+      summary { cursor: pointer; font-weight: 600; }
+      .gfm-alert {
+        margin: 1rem 0;
+        padding: 0.65rem 1rem;
+        border-left: 4px solid #0969da;
+        background: var(--bg-nav);
+        border-radius: 0 6px 6px 0;
+      }
+      .gfm-alert-title { font-weight: 700; font-size: 13.5px; margin-bottom: 0.25rem; }
+      .gfm-alert-note { border-left-color: #0969da; }
+      .gfm-alert-note .gfm-alert-title { color: #0969da; }
+      .gfm-alert-tip { border-left-color: #1a7f37; }
+      .gfm-alert-tip .gfm-alert-title { color: #1a7f37; }
+      .gfm-alert-important { border-left-color: #8250df; }
+      .gfm-alert-important .gfm-alert-title { color: #8250df; }
+      .gfm-alert-warning { border-left-color: #9a6700; }
+      .gfm-alert-warning .gfm-alert-title { color: #9a6700; }
+      .gfm-alert-caution { border-left-color: #d1242f; }
+      .gfm-alert-caution .gfm-alert-title { color: #d1242f; }
+      .gfm-alert p:last-child { margin-bottom: 0; }
+      .gfm-math-block { overflow-x: auto; padding: 0.5rem 0; text-align: center; }
+      .gfm-mermaid {
+        margin: 1.25rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-nav);
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span>★ 本站母版 (docs/sites/bridgetown.md)</span>
+        <span class="gfm-badge">Pure GFM 参考基准</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="/master/">母版首页</a>
+        <a href="/master/00-dialects">方言谱系</a>
+        <a href="/master/sites/">站点档案与活跃度 (docs/sites/)</a>
+        <a href="/master/benchmark-spec">接入规范</a>
+        <a href="/master/01-annotations">01. 标注</a>
+        <a href="/master/02-diagrams">02. 流程图</a>
+        <a href="/master/03-math">03. 公式</a>
+        <a href="/master/04-directory/">04. 目录结构</a>
+        <a href="/master/05-code-blocks">05. 代码块</a>
+        <a href="https://github.com/page2401/page2401.github.io/blob/main/docs/sites/bridgetown.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+      </nav>
+    </header>
+    <main><h1><code>bridgetown</code> 站点档案（Bridgetown v2.2 · Ruby 现代进化分支实测）</h1>
+<ul>
+<li><strong>子模块标识</strong>：<code>bridgetown</code>（与 <code>sites/bridgetown</code>、<code>docs/sites/bridgetown.md</code> 及 <code>bridgetown.json</code> 严格 1:1 对应）</li>
+<li><strong>线上实测预览</strong>：<a href="https://page.2401.xyz/bridgetown/"><code>https://page.2401.xyz/bridgetown/</code></a> · <strong>独立源码仓</strong>：<a href="https://github.com/page2401/bridgetown"><code>page2401/bridgetown</code></a></li>
+<li><strong>官方网站</strong>：<a href="https://www.bridgetownrb.com/">https://www.bridgetownrb.com/</a> · <strong>上游仓库</strong>：<a href="https://github.com/bridgetownrb/bridgetown">https://github.com/bridgetownrb/bridgetown</a></li>
+</ul>
+<h2>1. 生命周期定位（开始 / 活跃 / 废弃时间）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">时间节点与演进状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>开始时间</strong></td>
+<td align="left"><code>2020-03</code> 正式从 <code>jekyll/jekyll</code> 分叉独立</td>
+</tr>
+<tr>
+<td align="left"><strong>活跃时间</strong></td>
+<td align="left">2020 至今活跃演进（v2.x 引入统一 Resource 内容模型、Serbea 模板引擎、Ruby 组件化及可选 Roda SSR 动态路由）</td>
+</tr>
+<tr>
+<td align="left"><strong>断代升级策略</strong></td>
+<td align="left">不同于 Jekyll 为兼容十年前 GitHub Pages 插件而锁死旧依赖，Bridgetown 2.2 直接要求 <strong><code>Ruby &gt;= 3.3.0</code></strong>，保持轻快现代</td>
+</tr>
+</tbody></table></div>
+<h2>2. 独立 JSON 元数据与 GitHub 历年提交活跃度</h2>
+<!-- GITHUB_API_TABLE_START -->
+<blockquote><p>独立结构化元数据文件：<a href="./bridgetown.json"><code>docs/sites/bridgetown.json</code></a>（含完整元数据、Tag、依赖 Lib 与 <code>github</code> API 节点，采样日期：<code>2026-12-07</code>）</p>
+</blockquote><h3>站点元数据与底层依赖库（Libs）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">元数据属性</th>
+<th align="left">内容详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>官方网站 (Website)</strong></td>
+<td align="left"><a href="https://www.bridgetownrb.com/">https://www.bridgetownrb.com/</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub 源码仓库</strong></td>
+<td align="left"><a href="https://github.com/bridgetownrb/bridgetown">bridgetownrb/bridgetown</a></td>
+</tr>
+<tr>
+<td align="left"><strong>包管理仓库 (Registry)</strong></td>
+<td align="left"><a href="https://rubygems.org/gems/bridgetown">https://rubygems.org/gems/bridgetown</a></td>
+</tr>
+<tr>
+<td align="left"><strong>分类标签 (Tags)</strong></td>
+<td align="left"><code>#ssg</code> · <code>#ruby</code> · <code>#serbea</code> · <code>#kramdown</code> · <code>#rouge</code> · <code>#jekyll-fork</code> · <code>#components</code></td>
+</tr>
+<tr>
+<td align="left"><strong>运行时与打包器</strong></td>
+<td align="left">Ruby &gt;= 3.3.0 (v2.2 强制要求现代 Ruby 3.3+) · Bridgetown Resource Engine + Zeitwerk (可选挂载 esbuild 前端资产管线)</td>
+</tr>
+<tr>
+<td align="left"><strong>UI 与 Markdown 引擎</strong></td>
+<td align="left">Serbea 模板 (.serb 管道语法) + Ruby ViewComponent 风格组件 · <code>Kramdown + kramdown-parser-gfm</code></td>
+</tr>
+<tr>
+<td align="left"><strong>高亮与全文检索</strong></td>
+<td align="left">Rouge 4.x (服务端纯静态词法高亮) · SiteBuilder Ruby 插件构建期生成 search_index.json 离线索引</td>
+</tr>
+<tr>
+<td align="left"><strong>数学公式与流程图库</strong></td>
+<td align="left">Kramdown 数学保护 + 本地 KaTeX 0.19 ； 本地 Mermaid 12.3 图表渲染</td>
+</tr>
+<tr>
+<td align="left"><strong>核心依赖库 (Core Libs)</strong></td>
+<td align="left"><code>bridgetown</code>、<code>serbea</code>、<code>kramdown</code>、<code>kramdown-parser-gfm</code>、<code>rouge</code></td>
+</tr>
+<tr>
+<td align="left"><strong>本子站实测锁定版本</strong></td>
+<td align="left"><code>bridgetown@2.2.2</code> · <code>bridgetown-core@2.2.2</code> · <code>serbea@2.4.1</code> · <code>kramdown@2.6.1</code> · <code>kramdown-parser-gfm@1.1.0</code> · <code>rouge@4.7.0</code> · <code>liquid@5.4.0</code> · <code>roda@3.110.0</code> · <code>zeitwerk@2.8.3</code></td>
+</tr>
+</tbody></table></div>
+<h3>⚡ 同源 6 章冷构建、浏览器查看渲染与产物体积实测（<code>benchmark</code> 节点）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="right">冷构建耗时</th>
+<th align="right">首屏正文就绪 (FCP)</th>
+<th align="right">站内切页 / 图表渲染</th>
+<th align="right">单页传输 (Gzip)</th>
+<th align="right">整站总体积</th>
+<th align="right">JS 原始 / Gzip</th>
+<th align="right">正文 <code>&lt;script&gt;</code></th>
+<th align="left">离线搜索 / AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><strong>2.16 s (2,162 ms)</strong></td>
+<td align="right"><strong>874 ms</strong> (408 ms)</td>
+<td align="right">81 ms / 1709 ms</td>
+<td align="right">1654.3 KB (7 请求)</td>
+<td align="right">6093.0 KB (35 文件)</td>
+<td align="right">5686.9 KB / <strong>1633.9 KB</strong></td>
+<td align="right"><code>5</code> 个</td>
+<td align="left">Bridgetown SiteBuilder 索引 · HTML 3.88×</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 仓库 API 指标快照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">官方仓库</th>
+<th align="left">创建日期</th>
+<th align="left">最近推送</th>
+<th align="right">Stars</th>
+<th align="right">默认分支总提交</th>
+<th align="left">峰值年份 (提交数)</th>
+<th align="left">最新 Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/bridgetownrb/bridgetown"><code>bridgetownrb/bridgetown</code></a></td>
+<td align="left"><code>2020-04-07</code></td>
+<td align="left"><code>2026-12-04</code></td>
+<td align="right">★ 1,381</td>
+<td align="right">1,345</td>
+<td align="left"><code>2020</code> (418)</td>
+<td align="left"><code>v2.2.2</code> (2026-07-06)</td>
+</tr>
+</tbody></table></div>
+<h3>GitHub 主分支历年提交活跃度表（<code>2020–2026</code>）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">年份</th>
+<th align="right">提交数 (Commits)</th>
+<th align="right">占峰值比</th>
+<th align="left">活跃度趋势条</th>
+<th align="left">阶段状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>2020</code></td>
+<td align="right"><strong>418</strong></td>
+<td align="right">100.0%</td>
+<td align="left"><code>████████████████</code></td>
+<td align="left">🔥 历史最高峰</td>
+</tr>
+<tr>
+<td align="left"><code>2021</code></td>
+<td align="right"><strong>248</strong></td>
+<td align="right">59.3%</td>
+<td align="left"><code>█████████░░░░░░░</code></td>
+<td align="left">🔵 稳健迭代</td>
+</tr>
+<tr>
+<td align="left"><code>2022</code></td>
+<td align="right"><strong>225</strong></td>
+<td align="right">53.8%</td>
+<td align="left"><code>█████████░░░░░░░</code></td>
+<td align="left">🔵 稳健迭代</td>
+</tr>
+<tr>
+<td align="left"><code>2023</code></td>
+<td align="right"><strong>94</strong></td>
+<td align="right">22.5%</td>
+<td align="left"><code>████░░░░░░░░░░░░</code></td>
+<td align="left">🟡 低频维护</td>
+</tr>
+<tr>
+<td align="left"><code>2024</code></td>
+<td align="right"><strong>140</strong></td>
+<td align="right">33.5%</td>
+<td align="left"><code>█████░░░░░░░░░░░</code></td>
+<td align="left">🔵 稳健迭代</td>
+</tr>
+<tr>
+<td align="left"><code>2025</code></td>
+<td align="right"><strong>113</strong></td>
+<td align="right">27.0%</td>
+<td align="left"><code>████░░░░░░░░░░░░</code></td>
+<td align="left">🔵 稳健迭代</td>
+</tr>
+<tr>
+<td align="left"><code>2026</code></td>
+<td align="right"><strong>107</strong></td>
+<td align="right">25.6%</td>
+<td align="left"><code>████░░░░░░░░░░░░</code></td>
+<td align="left">🔵 稳健迭代</td>
+</tr>
+</tbody></table></div>
+<!-- GITHUB_API_TABLE_END --><h2>3. 核心差异化特色与实测工程发现（<code>Bridgetown</code> ↔ <code>Jekyll</code> ↔ <code>Middleman</code>）</h2>
+<ol>
+<li><strong>逐一修复 Jekyll 的历史技术债</strong>：与本平台同源挂载的 <a href="./jekyll"><code>jekyll</code></a> 分屏对比可见，Bridgetown 将源码统一收拢进 <strong><code>src/</code></strong>、构建产物改为 <strong><code>output/</code></strong>（无需在 <code>_config.yml</code> 手写一长串 <code>exclude</code> 来躲避根 <code>README.md</code> 与 <code>Gemfile</code>），并用可读性极佳的 Ruby DSL <code>config/initializers.rb</code> 取代了庞大的静态 <code>_config.yml</code>。</li>
+<li><strong>Serbea 模板（<code>.serb</code>）与 Ruby 组件系统</strong>：融合了 Liquid 的过滤管道（<code>{{ value | filter }}</code>）与 ERB 的原生 Ruby 表达力（<code>{%= render Callout.new(...) %}</code>），彻底摆脱了 Jekyll Liquid 无法传复杂对象、写逻辑宛如体操的窘境；同时支持单页声明 <code>template_engine: none</code> 保护数学公式与代码示例中的双花括号不被误解析。</li>
+<li><strong><code>SiteBuilder</code> 插件生态</strong>：采用现代 Rails/Zeitwerk 自动加载机制，在 <code>plugins/builders/</code> 下仅需二十余行纯正 Ruby 类即可在构建期遍历全站 <code>collections.pages.resources</code> 吐出结构化 <code>search_index.json</code>。</li>
+</ol>
+</main>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      function decodeB64(b64) {
+        const bin = atob(b64)
+        return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+      }
+      async function renderMermaid() {
+        const boxes = document.querySelectorAll('.gfm-mermaid[data-b64]')
+        if (!boxes.length || !window.mermaid) return
+        const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark'
+        window.mermaid.initialize({ startOnLoad: false, theme: isDark ? 'dark' : 'default', securityLevel: 'loose' })
+        let i = 0
+        for (const box of boxes) {
+          const src = decodeB64(box.getAttribute('data-b64'))
+          const { svg } = await window.mermaid.render('master-mmd-' + Date.now() + '-' + i++, src)
+          box.innerHTML = svg
+        }
+      }
+      renderMermaid()
+      new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class']
+      })
+    </script>
+  </body>
+</html>

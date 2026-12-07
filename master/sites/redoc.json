@@ -1,0 +1,264 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "redoc",
+  "order": 46,
+  "name": "Redoc",
+  "versionNote": "v3.2 (React 18 三栏式 OpenAPI 奠基标杆 · ★ 26k)",
+  "mounted": true,
+  "sitePath": "sites/redoc",
+  "subsiteRepoUrl": "https://github.com/page2401/redoc",
+  "previewUrl": "https://page.2401.xyz/redoc/",
+  "websiteUrl": "https://redocly.com/redoc",
+  "githubUrl": "https://github.com/Redocly/redoc",
+  "companionGithubUrls": [
+    "https://github.com/Redocly/redocly-cli"
+  ],
+  "packageUrl": "https://www.npmjs.com/package/redoc",
+  "ecosystem": "react-astro",
+  "tags": [
+    "openapi",
+    "api-reference",
+    "react",
+    "three-panel",
+    "commercial-pivot",
+    "historical-pioneer"
+  ],
+  "lifecycle": {
+    "startedAt": "2015-09-21",
+    "activePeriod": "2016–至今（确立了现代 API 文档“左导航 + 中间嵌套 Schema + 右侧多语言响应示例”的三栏工业标准；v3.2 升级 React 18 ESM 虚拟滚动内核）",
+    "deprecatedAt": "开源版 redoc 专注静态三栏式 OpenAPI 契约展示（在线 Try-it 发包沙盒与 Markdoc 多页门户划归商业版 Redocly Realm）",
+    "isEol": false,
+    "summary": "始于 2015-09 · 定义行业三栏式排版的 OpenAPI 参考文档奠基标杆（★ 26k · v3.2）"
+  },
+  "libs": {
+    "runtime": "Browser ESM / Node.js (redoc@3.2.0 standalone ESM + @redocly/cli)",
+    "bundler": "Node 构建合并 OpenAPI 3.1 + Redoc 3.2 standalone ESM 零外链净化包",
+    "uiFramework": "React 18 + 虚拟滚动视图引擎",
+    "markdownEngine": "内置 CommonMark/GFM 解析器 (渲染 OpenAPI info.description 与 tags 描述)",
+    "codeHighlight": "内置静态语法高亮 + x-codeSamples 多语言面板",
+    "searchEngine": "内置客户端接口路径、参数与章节关键字检索",
+    "mathLib": "本地 KaTeX 0.19.1 自动扫描扩展 + oneOf/discriminator 契约树",
+    "diagramLib": "本地 mermaid@12.3.0 原地矢量 SVG 渲染 + 深层嵌套 Schema 折叠树",
+    "coreLibs": [
+      "redoc",
+      "@redocly/cli",
+      "react",
+      "katex",
+      "mermaid"
+    ],
+    "pinnedPackages": {
+      "redoc": "3.2.0",
+      "@redocly/cli": "2.84.0",
+      "katex": "0.19.1",
+      "mermaid": "12.3.0"
+    }
+  },
+  "matrix": {
+    "tagline": "开创 API 文档“三栏式阅读”黄金范式的十年常青树，对超大规模嵌套 `oneOf`/`allOf` Schema 的静态展示依然稳健",
+    "stack": "OpenAPI 3.0 / 3.1 / Swagger 2.0 + redoc (React + MobX) + @redocly/cli",
+    "directoryModel": "单份根 openapi.yaml（辅以 x-tagGroups 分组扩展），`@redocly/cli build-docs` 直接吐出零外部构建依赖的单体 index.html",
+    "calloutDialect": "开源版依赖标准 Markdown 引用块；商业版 Redocly Realm 全面拥抱 Stripe Markdoc ({% admonition %}) 方言",
+    "diagramAndMath": "专注复杂数据契约静态可读性；默认模板会引入 Google Fonts (Roboto / Montserrat)，内网部署须设 disableGoogleFont: true"
+  },
+  "github": {
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "Redocly/redoc",
+    "url": "https://github.com/Redocly/redoc",
+    "role": "",
+    "description": "📘  OpenAPI/Swagger-generated API Reference Documentation",
+    "primaryLanguage": "TypeScript",
+    "license": "MIT",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2015-10-30T12:53:02Z",
+    "createdYear": 2015,
+    "pushedAt": "2026-12-07T10:41:28Z",
+    "updatedAt": "2026-12-05T20:00:56Z",
+    "stars": 26050,
+    "forks": 2415,
+    "openIssues": 246,
+    "totalCommits": 2689,
+    "peakYear": 2016,
+    "peakCommits": 674,
+    "latestRelease": {
+      "tagName": "redoc@3.3.0",
+      "publishedAt": "2026-12-02T15:21:19Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "redoc@3.3.0",
+        "publishedAt": "2026-12-02T15:21:19Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "redoc@3.2.0",
+        "publishedAt": "2026-11-19T11:04:04Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "redoc@3.1.0",
+        "publishedAt": "2026-11-05T11:13:05Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "redoc@3.0.1",
+        "publishedAt": "2026-10-14T15:11:49Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "redoc@3.0.0",
+        "publishedAt": "2026-10-14T11:15:43Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 246,
+      "2016": 674,
+      "2017": 372,
+      "2018": 490,
+      "2019": 218,
+      "2020": 165,
+      "2021": 141,
+      "2022": 206,
+      "2023": 53,
+      "2024": 35,
+      "2025": 33,
+      "2026": 56
+    },
+    "companionRepos": [
+      {
+        "repo": "Redocly/redocly-cli",
+        "url": "https://github.com/Redocly/redocly-cli",
+        "role": "",
+        "description": "⚒️ Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.",
+        "primaryLanguage": "TypeScript",
+        "license": "MIT",
+        "defaultBranch": "main",
+        "isArchived": false,
+        "createdAt": "2019-09-10T14:56:25Z",
+        "createdYear": 2019,
+        "pushedAt": "2026-12-07T10:50:52Z",
+        "updatedAt": "2026-12-06T20:21:52Z",
+        "stars": 1570,
+        "forks": 254,
+        "openIssues": 135,
+        "totalCommits": 2637,
+        "peakYear": 2026,
+        "peakCommits": 745,
+        "latestRelease": {
+          "tagName": "@redocly/recheck@2.87.0",
+          "publishedAt": "2026-12-02T15:53:51Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "@redocly/recheck@2.87.0",
+            "publishedAt": "2026-12-02T15:53:51Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@redocly/client-generator@0.10.10",
+            "publishedAt": "2026-12-02T15:53:51Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@redocly/openapi-core@2.87.0",
+            "publishedAt": "2026-12-02T15:53:51Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@redocly/platform-integration@2.87.0",
+            "publishedAt": "2026-12-02T15:53:51Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "@redocly/cli@2.87.0",
+            "publishedAt": "2026-12-02T15:53:51Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 0,
+          "2017": 0,
+          "2018": 0,
+          "2019": 80,
+          "2020": 357,
+          "2021": 284,
+          "2022": 314,
+          "2023": 221,
+          "2024": 260,
+          "2025": 376,
+          "2026": 745
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-30T08:28:40.128Z",
+    "buildCommand": "npm run build",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 337,
+    "totalFiles": 28,
+    "totalBytes": 8537034,
+    "htmlFiles": 1,
+    "htmlBytes": 4159,
+    "jsFiles": 4,
+    "jsBytes": 8204563,
+    "jsGzipBytes": 2349458,
+    "cssFiles": 1,
+    "cssBytes": 24793,
+    "cssGzipBytes": 3518,
+    "otherBytes": 303519,
+    "entryHtmlBytes": 4159,
+    "proseScriptCount": 4,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Redoc 客户端契约检索 (openapi.json)",
+    "hasLlmsTxt": false,
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 0.18,
+      "estimatedHtmlTokens": 1040,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": true,
+      "agentTier": "csr-shell",
+      "note": "OpenAPI CSR 壳层架构：HTML 仅挂载壳，完整接口契约与六章正文位于同源 /openapi.json，Agent 可直接拉取结构化 JSON Schema"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 1556,
+      "proseReadyMs": 1866,
+      "warmNavMs": 53,
+      "diagramReadyMs": 3078,
+      "proseTransferBytes": 2373067,
+      "proseRequests": 7
+    },
+    "searchAudit": {
+      "supported": true,
+      "engine": "Redoc v3 内置客户端契约检索",
+      "indexBytes": 21864,
+      "indexFiles": 1,
+      "cjkStrategy": "客户端解析 openapi.json 端点摘要、参数与 Tag 描述做子串过滤",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Redoc 左栏内置搜索框在浏览器内存直接扫描 openapi.json 契约树与章节 Markdown 描述，中英短语与接口路径均可即时过滤定位"
+    }
+  }
+}

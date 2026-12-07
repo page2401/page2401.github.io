@@ -1,0 +1,266 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "zensical",
+  "order": 32,
+  "name": "Zensical",
+  "versionNote": "v0.1 (Rust · MkDocs Material 继任者)",
+  "mounted": true,
+  "sitePath": "sites/zensical",
+  "subsiteRepoUrl": "https://github.com/page2401/zensical",
+  "previewUrl": "https://page.2401.xyz/zensical/",
+  "websiteUrl": "https://zensical.org/",
+  "githubUrl": "https://github.com/zensical/zensical",
+  "companionGithubUrls": [
+    "https://github.com/squidfunk/mkdocs-material"
+  ],
+  "packageUrl": "https://pypi.org/project/zensical/",
+  "ecosystem": "native",
+  "tags": [
+    "ssg",
+    "rust",
+    "python",
+    "mkdocs-successor",
+    "toml-config",
+    "pymdownx",
+    "instant-nav"
+  ],
+  "lifecycle": {
+    "startedAt": "2025-05-18",
+    "activePeriod": "2025–至今高速迭代（Material for MkDocs 原班团队打造的下一代 Rust 核心静态文档引擎）",
+    "deprecatedAt": null,
+    "isEol": false,
+    "summary": "始于 2025-05 · Material for MkDocs 原班团队打造的下一代 Rust 核心继任引擎"
+  },
+  "libs": {
+    "runtime": "Rust Native Core + Python >= 3.10 (PyO3 / Wheel 发行)",
+    "bundler": "Zensical Rust Builder + zensical-ui",
+    "uiFramework": "Zensical Modern Material UI (Instant Navigation + Lucide Icons)",
+    "markdownEngine": "Python-Markdown + pymdown-extensions (向原生 Rust 解析管线演进)",
+    "codeHighlight": "Pygments (pymdownx.highlight)",
+    "searchEngine": "Zensical 内置离线全文检索索引 (search.json)",
+    "mathLib": "pymdownx.arithmatex + 本地 KaTeX 0.19",
+    "diagramLib": "pymdownx.superfences + 本地 Mermaid 12.3",
+    "coreLibs": [
+      "zensical",
+      "zensical-ui",
+      "pymdown-extensions",
+      "markdown",
+      "pygments"
+    ],
+    "pinnedPackages": {
+      "zensical": "0.1.4",
+      "zensical-ui": "0.0.44",
+      "pymdown-extensions": "13.1.2",
+      "Markdown": "3.11.4",
+      "Pygments": "2.21.0"
+    }
+  },
+  "matrix": {
+    "tagline": "Material for MkDocs 原创团队用 Rust 重塑的下一代静态文档生成器：以安全声明式 zensical.toml 终结 !!python/name: 隐患，实现亚秒级极速编译",
+    "stack": "Rust Core (zensical 0.1) + zensical-ui + pymdown-extensions + Pygments",
+    "directoryModel": "docs/ 单层内容根 + 声明式 zensical.toml ([project] nav 编排)，彻底告别 mkdocs.yml 非标 YAML 反序列化标签",
+    "calloutDialect": "100% 兼容 MkDocs 遗产语法：!!! note / ??? details + 4 空格缩进块",
+    "diagramAndMath": "superfences 自定义 mermaid 围栏（纯字符串安全配置）+ arithmatex 驱动本地 KaTeX 公式"
+  },
+  "github": {
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "zensical/zensical",
+    "url": "https://github.com/zensical/zensical",
+    "role": "Zensical 官方核心仓库 (Rust)",
+    "description": "A modern static site generator by the Material for MkDocs team",
+    "primaryLanguage": "Rust",
+    "license": "MIT",
+    "defaultBranch": "master",
+    "isArchived": false,
+    "createdAt": "2025-05-18T09:07:43Z",
+    "createdYear": 2025,
+    "pushedAt": "2026-12-05T18:15:37Z",
+    "updatedAt": "2026-12-07T08:25:26Z",
+    "stars": 6351,
+    "forks": 152,
+    "openIssues": 5,
+    "totalCommits": 754,
+    "peakYear": 2026,
+    "peakCommits": 532,
+    "latestRelease": {
+      "tagName": "v0.1.5",
+      "publishedAt": "2026-12-02T19:44:14Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "v0.1.5",
+        "publishedAt": "2026-12-02T19:44:14Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.1.4",
+        "publishedAt": "2026-11-27T18:54:51Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.1.3",
+        "publishedAt": "2026-11-20T15:19:00Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.1.2",
+        "publishedAt": "2026-11-17T16:47:27Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.1.1",
+        "publishedAt": "2026-11-10T16:42:01Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 222,
+      "2026": 532
+    },
+    "companionRepos": [
+      {
+        "repo": "squidfunk/mkdocs-material",
+        "url": "https://github.com/squidfunk/mkdocs-material",
+        "role": "前代基石仓库 (Material for MkDocs)",
+        "description": "Documentation that simply works",
+        "primaryLanguage": "Python",
+        "license": "MIT",
+        "defaultBranch": "master",
+        "isArchived": false,
+        "createdAt": "2016-01-28T22:09:23Z",
+        "createdYear": 2016,
+        "pushedAt": "2026-12-06T09:37:01Z",
+        "updatedAt": "2026-12-07T10:25:01Z",
+        "stars": 27659,
+        "forks": 4153,
+        "openIssues": 1,
+        "totalCommits": 6795,
+        "peakYear": 2020,
+        "peakCommits": 1321,
+        "latestRelease": {
+          "tagName": "9.8.2",
+          "publishedAt": "2026-11-19T19:51:06Z",
+          "isPrerelease": false
+        },
+        "recentReleases": [
+          {
+            "tagName": "9.8.2",
+            "publishedAt": "2026-11-19T19:51:06Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "9.8.1",
+            "publishedAt": "2026-11-07T13:04:28Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "9.8.0",
+            "publishedAt": "2026-10-24T09:49:34Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "9.7.7",
+            "publishedAt": "2026-07-17T16:20:51Z",
+            "isPrerelease": false
+          },
+          {
+            "tagName": "9.7.6",
+            "publishedAt": "2026-03-19T15:41:17Z",
+            "isPrerelease": false
+          }
+        ],
+        "yearlyCommits": {
+          "2008": 0,
+          "2009": 0,
+          "2010": 0,
+          "2011": 0,
+          "2012": 0,
+          "2013": 0,
+          "2014": 0,
+          "2015": 0,
+          "2016": 240,
+          "2017": 656,
+          "2018": 195,
+          "2019": 502,
+          "2020": 1321,
+          "2021": 1004,
+          "2022": 882,
+          "2023": 1171,
+          "2024": 484,
+          "2025": 250,
+          "2026": 90
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "measuredAt": "2026-11-29T10:40:01.807Z",
+    "buildCommand": "zensical build --clean",
+    "isRuntimeSpa": false,
+    "coldBuildMs": 718,
+    "totalFiles": 87,
+    "totalBytes": 7733960,
+    "htmlFiles": 9,
+    "htmlBytes": 259464,
+    "jsFiles": 7,
+    "jsBytes": 6022287,
+    "jsGzipBytes": 1738970,
+    "cssFiles": 7,
+    "cssBytes": 343634,
+    "cssGzipBytes": 56186,
+    "otherBytes": 1108575,
+    "entryHtmlBytes": 31610,
+    "proseScriptCount": 9,
+    "hasOfflineSearch": true,
+    "offlineSearchKind": "Zensical 内置索引 (search.json)",
+    "hasLlmsTxt": false,
+    "searchAudit": {
+      "supported": true,
+      "engine": "Zensical 内置离线检索 (search.json)",
+      "indexBytes": 28423,
+      "indexFiles": 1,
+      "cjkStrategy": "Rust 构建期结构化分段导出 + 客户端 Worker 匹配",
+      "cjkPhraseRecall": "full",
+      "mixedQueryRecall": "full",
+      "codeSymbolRecall": "full",
+      "note": "Zensical 取代旧版 MkDocs search_index.json，由 Rust 内核极速导出紧凑 search.json 供客户端即时检索"
+    },
+    "viewRender": {
+      "profile": "Headless Chromium · HTTP Gzip · 15ms RTT / 24Mbps (3轮中位数)",
+      "fcpMs": 372,
+      "proseReadyMs": 991,
+      "warmNavMs": 93,
+      "diagramReadyMs": 1764,
+      "proseTransferBytes": 1799930,
+      "proseRequests": 13
+    },
+    "agentMetrics": {
+      "canonicalMdBytes": 23288,
+      "htmlToMdRatio": 11.14,
+      "estimatedHtmlTokens": 64866,
+      "estimatedMdTokens": 5822,
+      "isCsrShell": false,
+      "agentTier": "moderate-ssg",
+      "note": "标准现代 SSG 预渲染 HTML（11.14× 膨胀，含侧栏导航 DOM 与语法高亮 span），常规 Readability 清洗后信噪比良好"
+    }
+  }
+}

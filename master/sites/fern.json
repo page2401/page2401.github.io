@@ -1,0 +1,130 @@
+{
+  "$schema": "https://page.2401.xyz/schemas/site-metadata-v1.json",
+  "id": "fern",
+  "order": 44,
+  "name": "Fern",
+  "versionNote": "Cloud SaaS + Multi-Lang SDK Compiler (docs.yml)",
+  "mounted": false,
+  "sitePath": "sites/fern",
+  "websiteUrl": "https://buildwithfern.com/",
+  "githubUrl": "https://github.com/fern-api/fern",
+  "companionGithubUrls": [],
+  "packageUrl": "https://www.npmjs.com/package/fern-api",
+  "ecosystem": "react-astro",
+  "tags": [
+    "saas-docs",
+    "openapi",
+    "sdk-generator",
+    "ai-native",
+    "llms-txt",
+    "mdx",
+    "nextjs",
+    "commercial-pivot"
+  ],
+  "lifecycle": {
+    "startedAt": "2022-05-15",
+    "activePeriod": "2022–至今（YC W23 孵化，Cohere、ElevenLabs、Square、Webflow 等 API 型企业广泛采用，主打单一 OpenAPI/Fern IR 同源生成多语言 SDK 与商业文档站）",
+    "deprecatedAt": "文档前端虽然在 fern-platform 开源可见，但完整构建与边缘发布深度绑定 Fern Cloud 商业托管服务（不支持一行 CLI 导出纯静态离线 HTML 包）",
+    "isEol": false,
+    "summary": "始于 2022-05 · 与 Mintlify 双雄并立的 API / 多语言 SDK + 托管文档平台"
+  },
+  "libs": {
+    "runtime": "Fern Cloud Edge (Next.js App Router + Vercel/Cloudflare 边缘托管)",
+    "bundler": "fern-api CLI 云端触发编译（本地 fern docs dev 仅拉起预览代理，不支持纯静态目录导出）",
+    "uiFramework": "React 19 + Radix UI + Tailwind CSS",
+    "markdownEngine": "MDX v3 + Fern Docs Custom AST (docs.yml 编排)",
+    "codeHighlight": "Shiki",
+    "searchEngine": "Algolia + Ask Fern (托管 RAG / AI 语义问答 + llms.txt)",
+    "mathLib": "remark-math + rehype-katex",
+    "diagramLib": "内置托管 Mermaid 渲染",
+    "coreLibs": [
+      "fern-api",
+      "next",
+      "react",
+      "@radix-ui/react-primitive",
+      "shiki"
+    ]
+  },
+  "matrix": {
+    "tagline": "API 优先企业的“文档 + SDK 同源编译器”：一份 OpenAPI 或 Fern Definition 同时产出 TypeScript/Python/Go/Java SDK 与交互式商业文档站",
+    "stack": "fern/docs.yml + OpenAPI / AsyncAPI / gRPC + MDX + Fern Cloud Next.js 托管端",
+    "directoryModel": "fern/ 专属工程目录下通过 docs.yml 声明多 Tab 导航、API Reference 自动注入点、版本切换与变更日志",
+    "calloutDialect": "MDX 组件与指令双支持：<Note>、<Tip>、<Warning>、<Error>、<CodeBlocks> 及 <EndpointRequestSnippet>",
+    "diagramAndMath": "托管端原生支持 Mermaid 与 KaTeX，核心壁垒在于 API Playground 与自动同步的多语言真实 SDK 调用代码片段"
+  },
+  "github": {
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
+    "repo": "fern-api/fern",
+    "url": "https://github.com/fern-api/fern",
+    "role": "",
+    "description": "Input OpenAPI. Output SDKs and Docs.",
+    "primaryLanguage": "TypeScript",
+    "license": "Apache-2.0",
+    "defaultBranch": "main",
+    "isArchived": false,
+    "createdAt": "2022-04-01T17:56:54Z",
+    "createdYear": 2022,
+    "pushedAt": "2026-12-07T01:32:58Z",
+    "updatedAt": "2026-12-07T00:49:03Z",
+    "stars": 3845,
+    "forks": 381,
+    "openIssues": 133,
+    "totalCommits": 18645,
+    "peakYear": 2026,
+    "peakCommits": 7704,
+    "latestRelease": {
+      "tagName": "5.23.3",
+      "publishedAt": "2026-05-12T18:47:03Z",
+      "isPrerelease": false
+    },
+    "recentReleases": [
+      {
+        "tagName": "5.23.3",
+        "publishedAt": "2026-05-12T18:47:03Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "5.23.2",
+        "publishedAt": "2026-05-12T16:03:07Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "5.23.1",
+        "publishedAt": "2026-05-11T21:22:56Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "5.23.0",
+        "publishedAt": "2026-05-11T21:07:10Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "5.22.1",
+        "publishedAt": "2026-05-11T20:39:20Z",
+        "isPrerelease": false
+      }
+    ],
+    "yearlyCommits": {
+      "2008": 0,
+      "2009": 0,
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 0,
+      "2020": 0,
+      "2021": 0,
+      "2022": 1744,
+      "2023": 2294,
+      "2024": 2376,
+      "2025": 4527,
+      "2026": 7704
+    }
+  }
+}
