@@ -20,7 +20,7 @@ description: "预留扩展位 sites/jekyll：静态网站生成器开山鼻祖�
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/jekyll.json`](./jekyll.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/jekyll.json`](./jekyll.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "预留扩展位 sites/jekyll：静态网站生成器开山鼻祖�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`jekyll/jekyll`](https://github.com/jekyll/jekyll) | `2008-10-20` | `2026-10-13` | ★ 51,803 | 11,881 | `2014` (2,144) | `v4.4.1` (2025-01-29) |
+| [`jekyll/jekyll`](https://github.com/jekyll/jekyll) | `2008-10-20` | `2026-10-13` | ★ 51,816 | 11,881 | `2014` (2,144) | `v4.4.1` (2025-01-29) |
 
 ### GitHub 主分支历年提交活跃度表（`2008–2026`）
 

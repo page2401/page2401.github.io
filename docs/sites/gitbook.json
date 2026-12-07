@@ -50,7 +50,7 @@
     "diagramAndMath": "云端版与新版渲染器原生支持 ```mermaid 与 $$...$$ KaTeX 公式"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "GitbookIO/gitbook",
     "url": "https://github.com/GitbookIO/gitbook",
@@ -62,12 +62,12 @@
     "isArchived": false,
     "createdAt": "2014-03-31T03:01:56Z",
     "createdYear": 2014,
-    "pushedAt": "2026-11-27T21:38:42Z",
-    "updatedAt": "2026-11-30T06:42:01Z",
-    "stars": 29115,
-    "forks": 4030,
+    "pushedAt": "2026-12-07T10:51:02Z",
+    "updatedAt": "2026-12-07T10:24:50Z",
+    "stars": 29118,
+    "forks": 4025,
     "openIssues": 4,
-    "totalCommits": 2575,
+    "totalCommits": 2618,
     "peakYear": 2025,
     "peakCommits": 1037,
     "latestRelease": {
@@ -121,7 +121,7 @@
       "2023": 169,
       "2024": 579,
       "2025": 1037,
-      "2026": 790
+      "2026": 833
     }
   }
 }

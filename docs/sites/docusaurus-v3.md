@@ -20,7 +20,7 @@ description: "对应实测子模块 sites/docusaurus-v3：Meta 开源 React 旗�
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/docusaurus-v3.json`](./docusaurus-v3.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/docusaurus-v3.json`](./docusaurus-v3.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "对应实测子模块 sites/docusaurus-v3：Meta 开源 React 旗�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`meta/docusaurus`](https://github.com/meta/docusaurus) | `2017-06-20` | `2026-11-27` | ★ 66,817 | 7,150 | `2021` (1,139) | `v3.10.2` (2026-07-10) |
+| [`meta/docusaurus`](https://github.com/meta/docusaurus) | `2017-06-20` | `2026-12-04` | ★ 66,866 | 7,203 | `2021` (1,139) | `v3.10.2` (2026-07-10) |
 
 ### GitHub 主分支历年提交活跃度表（`2017–2026`）
 
@@ -62,7 +62,7 @@ description: "对应实测子模块 sites/docusaurus-v3：Meta 开源 React 旗�
 | `2023` | **350** | 30.7% | `█████░░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2024` | **400** | 35.1% | `██████░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2025` | **290** | 25.5% | `████░░░░░░░░░░░░` | 🔵 稳健迭代 |
-| `2026` | **674** | 59.2% | `█████████░░░░░░░` | 🟢 高频活跃 |
+| `2026` | **727** | 63.8% | `██████████░░░░░░` | 🟢 高频活跃 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心杀手锏与架构妥协

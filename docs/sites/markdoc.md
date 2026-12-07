@@ -20,7 +20,7 @@ description: "实测子模块 sites/markdoc：Stripe 开源的反 MDX“反图�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/markdoc.json`](./markdoc.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/markdoc.json`](./markdoc.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "实测子模块 sites/markdoc：Stripe 开源的反 MDX“反图�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`markdoc/markdoc`](https://github.com/markdoc/markdoc) | `2022-05-09` | `2026-11-30` | ★ 8,535 | 212 | `2022` (96) | `@markdoc/markdoc@0.5.14` (2026-11-19) |
+| [`markdoc/markdoc`](https://github.com/markdoc/markdoc) | `2022-05-09` | `2026-12-04` | ★ 8,532 | 218 | `2022` (96) | `@markdoc/next.js@0.9.0` (2026-12-03) |
 
 ### GitHub 主分支历年提交活跃度表（`2022–2026`）
 
@@ -57,7 +57,7 @@ description: "实测子模块 sites/markdoc：Stripe 开源的反 MDX“反图�
 | `2023` | **31** | 32.3% | `█████░░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2024` | **5** | 5.2% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
 | `2025` | **11** | 11.5% | `██░░░░░░░░░░░░░░` | 🟡 低频维护 |
-| `2026` | **69** | 71.9% | `████████████░░░░` | 🟢 高频活跃 |
+| `2026` | **75** | 78.1% | `█████████████░░░` | 🟢 高频活跃 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与实测工程发现（`Markdoc` vs `MDX`）

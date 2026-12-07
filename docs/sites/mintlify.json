@@ -55,7 +55,7 @@
     "diagramAndMath": "云端托管原生支持 ```mermaid 与 LaTeX 公式，但强绑定官方商业云平台无法私有化静态部署"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "mintlify/starter",
     "url": "https://github.com/mintlify/starter",
@@ -68,9 +68,9 @@
     "createdAt": "2022-12-22T03:50:30Z",
     "createdYear": 2022,
     "pushedAt": "2026-11-03T02:51:52Z",
-    "updatedAt": "2026-11-30T09:23:43Z",
-    "stars": 1948,
-    "forks": 531,
+    "updatedAt": "2026-12-07T04:56:07Z",
+    "stars": 1954,
+    "forks": 533,
     "openIssues": 13,
     "totalCommits": 169,
     "peakYear": 2026,
@@ -110,12 +110,12 @@
         "isArchived": false,
         "createdAt": "2024-01-09T07:48:01Z",
         "createdYear": 2024,
-        "pushedAt": "2026-11-29T08:27:12Z",
+        "pushedAt": "2026-11-30T17:19:53Z",
         "updatedAt": "2026-11-19T14:00:44Z",
         "stars": 210,
         "forks": 27,
         "openIssues": 6,
-        "totalCommits": 188,
+        "totalCommits": 189,
         "peakYear": 2025,
         "peakCommits": 81,
         "latestRelease": null,
@@ -139,7 +139,7 @@
           "2023": 0,
           "2024": 72,
           "2025": 81,
-          "2026": 35
+          "2026": 36
         }
       },
       {

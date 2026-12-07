@@ -20,7 +20,7 @@ description: "实测子模块 sites/middleman：Ruby 黄金时代与 Jekyll 双�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/middleman.json`](./middleman.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/middleman.json`](./middleman.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "实测子模块 sites/middleman：Ruby 黄金时代与 Jekyll 双�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`middleman/middleman`](https://github.com/middleman/middleman) | `2009-07-27` | `2026-11-30` | ★ 7,111 | 3,503 | `2012` (662) | — |
+| [`middleman/middleman`](https://github.com/middleman/middleman) | `2009-07-27` | `2026-12-02` | ★ 7,110 | 3,507 | `2012` (662) | — |
 
 ### GitHub 主分支历年提交活跃度表（`2009–2026`）
 
@@ -70,7 +70,7 @@ description: "实测子模块 sites/middleman：Ruby 黄金时代与 Jekyll 双�
 | `2023` | **26** | 3.9% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
 | `2024` | **80** | 12.1% | `██░░░░░░░░░░░░░░` | 🟡 低频维护 |
 | `2025` | **101** | 15.3% | `██░░░░░░░░░░░░░░` | 🟡 低频维护 |
-| `2026` | **36** | 5.4% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
+| `2026` | **40** | 6.0% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与实测工程发现（Ruby 三剑客：`Jekyll` ↔ `Middleman` ↔ `Bridgetown`）

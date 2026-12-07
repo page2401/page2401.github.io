@@ -73,7 +73,7 @@
     "diagramAndMath": "内置 KaTeX 公式与 Shiki 行级高亮/Diff，配合构建期自动导出 /llms.txt 与 /llms-full.txt 语料"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "wevm/vocs",
     "url": "https://github.com/wevm/vocs",
@@ -85,10 +85,10 @@
     "isArchived": false,
     "createdAt": "2023-10-13T05:30:57Z",
     "createdYear": 2023,
-    "pushedAt": "2026-11-23T10:16:30Z",
-    "updatedAt": "2026-11-30T04:05:50Z",
-    "stars": 1570,
-    "forks": 134,
+    "pushedAt": "2026-12-07T10:09:43Z",
+    "updatedAt": "2026-12-07T07:01:44Z",
+    "stars": 1573,
+    "forks": 174,
     "openIssues": 15,
     "totalCommits": 919,
     "peakYear": 2023,
@@ -158,12 +158,12 @@
         "isArchived": false,
         "createdAt": "2023-03-03T13:05:39Z",
         "createdYear": 2023,
-        "pushedAt": "2026-11-29T23:31:59Z",
-        "updatedAt": "2026-11-29T20:15:34Z",
-        "stars": 6496,
-        "forks": 215,
+        "pushedAt": "2026-12-07T10:46:15Z",
+        "updatedAt": "2026-12-07T09:54:15Z",
+        "stars": 6497,
+        "forks": 217,
         "openIssues": 4,
-        "totalCommits": 2112,
+        "totalCommits": 2131,
         "peakYear": 2025,
         "peakCommits": 592,
         "latestRelease": {
@@ -217,7 +217,7 @@
           "2023": 464,
           "2024": 578,
           "2025": 592,
-          "2026": 478
+          "2026": 497
         }
       }
     ]

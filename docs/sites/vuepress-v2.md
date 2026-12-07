@@ -24,7 +24,7 @@ description: "对应子模块 sites/vuepress-v2：Vue 3 + Vite 重构版、官�
 > VuePress v2 自 `2023-09` 起采用 **核心引擎（`vuepress/core`）+ 官方主题与插件生态（`vuepress/ecosystem`）** 双仓库协同架构，单独看 `core` 会低估其真实迭代活跃度，因此下表同时列出两座官方仓库的 API 数据。
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/vuepress-v2.json`](./vuepress-v2.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/vuepress-v2.json`](./vuepress-v2.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -51,8 +51,8 @@ description: "对应子模块 sites/vuepress-v2：Vue 3 + Vite 重构版、官�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`vuepress/core`](https://github.com/vuepress/core) | `2020-05-06` | `2026-11-26` | ★ 2,835 | 2,081 | `2021` (705) | `v2.0.0-rc.33` (2026-11-25) |
-| [`vuepress/ecosystem`](https://github.com/vuepress/ecosystem) | `2023-09-05` | `2026-11-30` | ★ 61 | 1,535 | `2024` (674) | `v2.0.0-rc.142` (2026-11-26) |
+| [`vuepress/core`](https://github.com/vuepress/core) | `2020-05-06` | `2026-11-26` | ★ 2,836 | 2,081 | `2021` (705) | `v2.0.0-rc.33` (2026-11-25) |
+| [`vuepress/ecosystem`](https://github.com/vuepress/ecosystem) | `2023-09-05` | `2026-12-07` | ★ 62 | 1,777 | `2024` (674) | `v2.0.0-rc.143` (2026-12-04) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2020–2026`）
 
@@ -64,7 +64,7 @@ description: "对应子模块 sites/vuepress-v2：Vue 3 + Vite 重构版、官�
 | `2023` | 150 | 7 | **157** | `███░░░░░░░░░░░░░` |
 | `2024` | 217 | 674 | **891** | `████████████████` |
 | `2025` | 47 | 466 | **513** | `█████████░░░░░░░` |
-| `2026` | 77 | 388 | **465** | `████████░░░░░░░░` |
+| `2026` | 77 | 630 | **707** | `█████████████░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 本子站实测特色与工程取舍

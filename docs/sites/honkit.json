@@ -55,7 +55,7 @@
     "diagramAndMath": "通过官方维护的 @honkit/honkit-plugin-katex 等扩展接入公式与流程图"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "honkit/honkit",
     "url": "https://github.com/honkit/honkit",
@@ -67,12 +67,12 @@
     "isArchived": false,
     "createdAt": "2020-06-13T12:16:48Z",
     "createdYear": 2020,
-    "pushedAt": "2026-11-30T10:22:28Z",
-    "updatedAt": "2026-11-29T22:50:07Z",
-    "stars": 3534,
-    "forks": 272,
-    "openIssues": 24,
-    "totalCommits": 3576,
+    "pushedAt": "2026-12-06T07:50:25Z",
+    "updatedAt": "2026-12-06T11:13:13Z",
+    "stars": 3537,
+    "forks": 271,
+    "openIssues": 23,
+    "totalCommits": 3579,
     "peakYear": 2014,
     "peakCommits": 895,
     "latestRelease": {
@@ -126,7 +126,7 @@
       "2023": 54,
       "2024": 28,
       "2025": 27,
-      "2026": 122
+      "2026": 125
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/honkit",

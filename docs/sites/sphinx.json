@@ -64,7 +64,7 @@
     "diagramAndMath": "学术级天花板：原生内置公式自动编号 `(1.1)` 与 `{eq}` 跨章公式引用 + sphinxcontrib-mermaid"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "sphinx-doc/sphinx",
     "url": "https://github.com/sphinx-doc/sphinx",
@@ -76,12 +76,12 @@
     "isArchived": false,
     "createdAt": "2015-01-02T10:53:28Z",
     "createdYear": 2015,
-    "pushedAt": "2026-11-30T03:39:40Z",
-    "updatedAt": "2026-11-30T09:41:09Z",
-    "stars": 8104,
-    "forks": 2651,
-    "openIssues": 1053,
-    "totalCommits": 22461,
+    "pushedAt": "2026-12-07T03:45:21Z",
+    "updatedAt": "2026-12-07T10:24:54Z",
+    "stars": 8115,
+    "forks": 2667,
+    "openIssues": 1051,
+    "totalCommits": 22469,
     "peakYear": 2018,
     "peakCommits": 2633,
     "latestRelease": {
@@ -135,7 +135,7 @@
       "2023": 692,
       "2024": 1146,
       "2025": 775,
-      "2026": 62
+      "2026": 70
     },
     "companionRepos": [
       {
@@ -150,10 +150,10 @@
         "createdAt": "2020-02-13T01:23:01Z",
         "createdYear": 2020,
         "pushedAt": "2026-11-26T12:53:16Z",
-        "updatedAt": "2026-11-29T07:45:49Z",
-        "stars": 907,
-        "forks": 261,
-        "openIssues": 82,
+        "updatedAt": "2026-12-01T18:57:53Z",
+        "stars": 908,
+        "forks": 265,
+        "openIssues": 83,
         "totalCommits": 596,
         "peakYear": 2020,
         "peakCommits": 209,

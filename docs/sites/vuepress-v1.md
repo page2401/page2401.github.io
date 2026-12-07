@@ -21,7 +21,7 @@ description: "对应子模块 sites/vuepress-v1：Vue 2 + Webpack 4 初代文档
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/vuepress-v1.json`](./vuepress-v1.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/vuepress-v1.json`](./vuepress-v1.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -48,7 +48,7 @@ description: "对应子模块 sites/vuepress-v1：Vue 2 + Webpack 4 初代文档
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`vuejs/vuepress`](https://github.com/vuejs/vuepress) | `2018-04-05` | `2024-08-07` | ★ 22,714 | 2,152 | `2018` (1,297) | `v1.9.10` (2023-08-14) |
+| [`vuejs/vuepress`](https://github.com/vuejs/vuepress) | `2018-04-05` | `2024-08-07` | ★ 22,712 | 2,152 | `2018` (1,297) | `v1.9.10` (2023-08-14) |
 
 ### GitHub 主分支历年提交活跃度表（`2018–2026`）
 

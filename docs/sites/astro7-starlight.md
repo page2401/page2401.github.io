@@ -23,7 +23,7 @@ description: "对应子模块 sites/astro7-starlight：孤岛架构文档标杆�
 > `astro7-starlight` 由官方文档层 `withastro/starlight` 与底层内容引擎 `withastro/astro` 共同驱动，下表同时保留两座官方仓库的 GitHub API 历年提交记录。
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/astro7-starlight.json`](./astro7-starlight.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/astro7-starlight.json`](./astro7-starlight.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -50,8 +50,8 @@ description: "对应子模块 sites/astro7-starlight：孤岛架构文档标杆�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`withastro/starlight`](https://github.com/withastro/starlight) | `2023-03-16` | `2026-11-27` | ★ 9,679 | 3,958 | `2023` (1,336) | `@astrojs/starlight@0.43.2` (2026-11-26) |
-| [`withastro/astro`](https://github.com/withastro/astro) | `2021-03-15` | `2026-11-30` | ★ 64,337 | 15,483 | `2023` (3,622) | `@astrojs/node@11.1.14` (2026-11-18) |
+| [`withastro/starlight`](https://github.com/withastro/starlight) | `2023-03-16` | `2026-12-04` | ★ 9,713 | 3,966 | `2023` (1,336) | `@astrojs/starlight@0.43.2` (2026-11-26) |
+| [`withastro/astro`](https://github.com/withastro/astro) | `2021-03-15` | `2026-12-07` | ★ 64,585 | 15,525 | `2023` (3,622) | `@astrojs/vercel@12.0.0` (2026-12-01) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2021–2026`）
 
@@ -62,7 +62,7 @@ description: "对应子模块 sites/astro7-starlight：孤岛架构文档标杆�
 | `2023` | 1,336 | 3,622 | **4,958** | `████████████████` |
 | `2024` | 1,272 | 2,797 | **4,069** | `█████████████░░░` |
 | `2025` | 706 | 1,373 | **2,079** | `███████░░░░░░░░░` |
-| `2026` | 644 | 2,239 | **2,883** | `█████████░░░░░░░` |
+| `2026` | 652 | 2,281 | **2,933** | `█████████░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 本子站实测特色与 Astro 7 关键排障经验

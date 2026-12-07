@@ -20,7 +20,7 @@ description: "实测子模块 sites/zensical：Material for MkDocs 原班团队�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/zensical.json`](./zensical.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/zensical.json`](./zensical.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,8 +47,8 @@ description: "实测子模块 sites/zensical：Material for MkDocs 原班团队�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`zensical/zensical`](https://github.com/zensical/zensical) | `2025-05-18` | `2026-11-28` | ★ 6,301 | 748 | `2026` (526) | `v0.1.4` (2026-11-27) |
-| [`squidfunk/mkdocs-material`](https://github.com/squidfunk/mkdocs-material) | `2016-01-28` | `2026-11-19` | ★ 27,654 | 6,794 | `2020` (1,321) | `9.8.2` (2026-11-19) |
+| [`zensical/zensical`](https://github.com/zensical/zensical) | `2025-05-18` | `2026-12-05` | ★ 6,351 | 754 | `2026` (532) | `v0.1.5` (2026-12-02) |
+| [`squidfunk/mkdocs-material`](https://github.com/squidfunk/mkdocs-material) | `2016-01-28` | `2026-12-06` | ★ 27,659 | 6,795 | `2020` (1,321) | `9.8.2` (2026-11-19) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2016–2026`）
 
@@ -64,7 +64,7 @@ description: "实测子模块 sites/zensical：Material for MkDocs 原班团队�
 | `2023` | — | 1,171 | **1,171** | `██████████████░░` |
 | `2024` | — | 484 | **484** | `██████░░░░░░░░░░` |
 | `2025` | 222 | 250 | **472** | `██████░░░░░░░░░░` |
-| `2026` | 526 | 89 | **615** | `███████░░░░░░░░░` |
+| `2026` | 532 | 90 | **622** | `████████░░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与实测工程发现（自描述）

@@ -58,7 +58,7 @@
     "diagramAndMath": "通过 Shortcode 或前端脚本注入 KaTeX 与 Mermaid"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "getzola/zola",
     "url": "https://github.com/getzola/zola",
@@ -70,12 +70,12 @@
     "isArchived": false,
     "createdAt": "2016-12-06T02:57:25Z",
     "createdYear": 2016,
-    "pushedAt": "2026-11-24T08:08:20Z",
-    "updatedAt": "2026-11-30T01:18:30Z",
-    "stars": 17630,
-    "forks": 1265,
-    "openIssues": 191,
-    "totalCommits": 2626,
+    "pushedAt": "2026-12-04T12:29:43Z",
+    "updatedAt": "2026-12-07T09:48:52Z",
+    "stars": 17650,
+    "forks": 1279,
+    "openIssues": 190,
+    "totalCommits": 2627,
     "peakYear": 2018,
     "peakCommits": 521,
     "latestRelease": {
@@ -129,7 +129,7 @@
       "2023": 204,
       "2024": 120,
       "2025": 154,
-      "2026": 227
+      "2026": 228
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/zola",

@@ -63,7 +63,7 @@
     "diagramAndMath": "MDX 3 严格遵循 JSX 表达式规则（裸 `{` 与 `<` 须转义），Manager + Preview 双包架构带来较高首屏 JS 载荷但换取彻底的 CSS 沙盒隔离"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "storybookjs/storybook",
     "url": "https://github.com/storybookjs/storybook",
@@ -75,43 +75,43 @@
     "isArchived": false,
     "createdAt": "2016-03-18T04:23:44Z",
     "createdYear": 2016,
-    "pushedAt": "2026-11-30T10:55:32Z",
-    "updatedAt": "2026-11-30T10:05:53Z",
-    "stars": 91785,
-    "forks": 10595,
-    "openIssues": 1574,
-    "totalCommits": 92332,
+    "pushedAt": "2026-12-07T10:36:28Z",
+    "updatedAt": "2026-12-07T10:46:03Z",
+    "stars": 91918,
+    "forks": 10603,
+    "openIssues": 1580,
+    "totalCommits": 92944,
     "peakYear": 2026,
-    "peakCommits": 14916,
+    "peakCommits": 15528,
     "latestRelease": {
-      "tagName": "v10.6.9",
-      "publishedAt": "2026-11-25T07:43:30Z",
+      "tagName": "v11.0.2",
+      "publishedAt": "2026-12-03T12:57:38Z",
       "isPrerelease": false
     },
     "recentReleases": [
       {
-        "tagName": "v11.0.0-rc.2",
-        "publishedAt": "2026-11-30T08:49:19Z",
-        "isPrerelease": true
-      },
-      {
-        "tagName": "v11.0.0-rc.1",
-        "publishedAt": "2026-11-26T16:36:44Z",
-        "isPrerelease": true
-      },
-      {
-        "tagName": "v10.6.9",
-        "publishedAt": "2026-11-25T07:43:30Z",
+        "tagName": "v11.0.2",
+        "publishedAt": "2026-12-03T12:57:38Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v11.0.0-rc.0",
-        "publishedAt": "2026-11-24T13:39:25Z",
+        "tagName": "v11.0.1",
+        "publishedAt": "2026-12-02T12:00:37Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v11.1.0-alpha.0",
+        "publishedAt": "2026-12-01T16:08:49Z",
         "isPrerelease": true
       },
       {
-        "tagName": "v11.0.0-beta.5",
-        "publishedAt": "2026-11-23T21:29:12Z",
+        "tagName": "v11.0.0",
+        "publishedAt": "2026-12-01T15:15:50Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v11.0.0-rc.4",
+        "publishedAt": "2026-12-01T14:11:50Z",
         "isPrerelease": true
       }
     ],
@@ -134,7 +134,7 @@
       "2023": 10144,
       "2024": 9271,
       "2025": 10703,
-      "2026": 14916
+      "2026": 15528
     }
   },
   "benchmark": {

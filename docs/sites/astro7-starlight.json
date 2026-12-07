@@ -62,7 +62,7 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "withastro/starlight",
     "url": "https://github.com/withastro/starlight",
@@ -74,12 +74,12 @@
     "isArchived": false,
     "createdAt": "2023-03-16T15:55:33Z",
     "createdYear": 2023,
-    "pushedAt": "2026-11-27T08:26:58Z",
-    "updatedAt": "2026-11-30T08:25:53Z",
-    "stars": 9679,
-    "forks": 1100,
-    "openIssues": 11,
-    "totalCommits": 3958,
+    "pushedAt": "2026-12-04T20:10:53Z",
+    "updatedAt": "2026-12-07T09:55:45Z",
+    "stars": 9713,
+    "forks": 1112,
+    "openIssues": 13,
+    "totalCommits": 3966,
     "peakYear": 2023,
     "peakCommits": 1336,
     "latestRelease": {
@@ -133,7 +133,7 @@
       "2023": 1336,
       "2024": 1272,
       "2025": 706,
-      "2026": 644
+      "2026": 652
     },
     "companionRepos": [
       {
@@ -147,43 +147,43 @@
         "isArchived": false,
         "createdAt": "2021-03-15T17:19:47Z",
         "createdYear": 2021,
-        "pushedAt": "2026-11-30T10:53:42Z",
-        "updatedAt": "2026-11-30T09:30:21Z",
-        "stars": 64337,
-        "forks": 3944,
-        "openIssues": 44,
-        "totalCommits": 15483,
+        "pushedAt": "2026-12-07T10:45:08Z",
+        "updatedAt": "2026-12-07T10:53:40Z",
+        "stars": 64585,
+        "forks": 3967,
+        "openIssues": 27,
+        "totalCommits": 15525,
         "peakYear": 2023,
         "peakCommits": 3622,
         "latestRelease": {
-          "tagName": "@astrojs/node@11.1.14",
-          "publishedAt": "2026-11-18T17:33:50Z",
+          "tagName": "@astrojs/vercel@12.0.0",
+          "publishedAt": "2026-12-01T18:51:16Z",
           "isPrerelease": false
         },
         "recentReleases": [
           {
-            "tagName": "@astrojs/node@11.1.14",
-            "publishedAt": "2026-11-18T17:33:50Z",
+            "tagName": "@astrojs/vercel@12.0.0",
+            "publishedAt": "2026-12-01T18:51:16Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/cloudflare@14.4.9",
-            "publishedAt": "2026-11-18T17:33:47Z",
+            "tagName": "@astrojs/node@11.1.15",
+            "publishedAt": "2026-12-01T18:51:13Z",
             "isPrerelease": false
           },
           {
-            "tagName": "astro@7.4.13",
-            "publishedAt": "2026-11-18T17:33:44Z",
+            "tagName": "@astrojs/markdoc@2.1.6",
+            "publishedAt": "2026-12-01T18:51:10Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/runtime@0.1.2",
-            "publishedAt": "2026-11-18T17:33:41Z",
+            "tagName": "@astrojs/cloudflare@14.4.10",
+            "publishedAt": "2026-12-01T18:51:07Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/markdown-remark@7.3.10",
-            "publishedAt": "2026-11-18T17:33:38Z",
+            "tagName": "@astrojs/solid-js@8.0.0",
+            "publishedAt": "2026-12-01T18:51:04Z",
             "isPrerelease": false
           }
         ],
@@ -206,7 +206,7 @@
           "2023": 3622,
           "2024": 2797,
           "2025": 1373,
-          "2026": 2239
+          "2026": 2281
         }
       }
     ]

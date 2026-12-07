@@ -59,7 +59,7 @@
     "diagramAndMath": "专精 REST / OpenAPI 交互沙盒与请求代码拼装，工程实践中常作为插件嵌入 VitePress、Starlight、Docusaurus 或 Fumadocs"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "scalar/scalar",
     "url": "https://github.com/scalar/scalar",
@@ -71,43 +71,43 @@
     "isArchived": false,
     "createdAt": "2023-08-16T13:42:32Z",
     "createdYear": 2023,
-    "pushedAt": "2026-11-30T10:49:45Z",
-    "updatedAt": "2026-11-30T10:38:22Z",
-    "stars": 16478,
-    "forks": 984,
-    "openIssues": 3,
-    "totalCommits": 8344,
+    "pushedAt": "2026-12-07T10:55:30Z",
+    "updatedAt": "2026-12-07T09:52:02Z",
+    "stars": 16501,
+    "forks": 990,
+    "openIssues": 1,
+    "totalCommits": 8463,
     "peakYear": 2026,
-    "peakCommits": 2624,
+    "peakCommits": 2743,
     "latestRelease": {
-      "tagName": "release-2026-11-26-b4a8e17",
-      "publishedAt": "2026-11-26T17:03:28Z",
+      "tagName": "release-2026-12-04-2ef66ac",
+      "publishedAt": "2026-12-04T13:05:30Z",
       "isPrerelease": false
     },
     "recentReleases": [
       {
+        "tagName": "release-2026-12-04-2ef66ac",
+        "publishedAt": "2026-12-04T13:05:30Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-12-03-cd7db38",
+        "publishedAt": "2026-12-03T13:55:24Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-12-01-6f877a5",
+        "publishedAt": "2026-12-01T13:32:01Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "release-2026-11-30-5a8527b",
+        "publishedAt": "2026-11-30T12:55:01Z",
+        "isPrerelease": false
+      },
+      {
         "tagName": "release-2026-11-26-b4a8e17",
         "publishedAt": "2026-11-26T17:03:28Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "release-2026-11-25-2f1bf7b",
-        "publishedAt": "2026-11-25T11:35:11Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "release-2026-11-22-d43558d",
-        "publishedAt": "2026-11-22T22:42:19Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "release-2026-11-20-6cc3db1",
-        "publishedAt": "2026-11-20T05:35:06Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "release-2026-11-19-8abbb53",
-        "publishedAt": "2026-11-19T22:22:40Z",
         "isPrerelease": false
       }
     ],
@@ -130,7 +130,7 @@
       "2023": 1203,
       "2024": 2436,
       "2025": 2081,
-      "2026": 2624
+      "2026": 2743
     }
   },
   "benchmark": {

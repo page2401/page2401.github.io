@@ -66,7 +66,7 @@
     "diagramAndMath": "无需外部安装 pandoc CLI——直接在同进程 Haskell 内存中操作 `Pandoc` AST，GHC 编译出 `.bin/site` 后整站增量重建仅需数十毫秒"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "jaspervdj/hakyll",
     "url": "https://github.com/jaspervdj/hakyll",
@@ -79,9 +79,9 @@
     "createdAt": "2009-12-02T12:45:28Z",
     "createdYear": 2009,
     "pushedAt": "2026-11-17T15:16:48Z",
-    "updatedAt": "2026-11-24T12:33:19Z",
-    "stars": 2878,
-    "forks": 430,
+    "updatedAt": "2026-11-30T11:24:43Z",
+    "stars": 2879,
+    "forks": 436,
     "openIssues": 103,
     "totalCommits": 2134,
     "peakYear": 2011,
@@ -121,12 +121,12 @@
         "isArchived": false,
         "createdAt": "2010-03-20T20:34:23Z",
         "createdYear": 2010,
-        "pushedAt": "2026-11-30T07:10:53Z",
-        "updatedAt": "2026-11-30T10:46:20Z",
-        "stars": 47139,
-        "forks": 4348,
-        "openIssues": 960,
-        "totalCommits": 19934,
+        "pushedAt": "2026-12-07T06:40:11Z",
+        "updatedAt": "2026-12-07T10:24:40Z",
+        "stars": 47265,
+        "forks": 4361,
+        "openIssues": 963,
+        "totalCommits": 19987,
         "peakYear": 2017,
         "peakCommits": 2142,
         "latestRelease": {
@@ -180,7 +180,7 @@
           "2023": 917,
           "2024": 831,
           "2025": 729,
-          "2026": 1276
+          "2026": 1329
         }
       }
     ]

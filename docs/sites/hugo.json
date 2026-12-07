@@ -58,7 +58,7 @@
     "diagramAndMath": "Goldmark render-codeblock-mermaid.html 渲染钩子 + passthrough 原生数学扩展"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "gohugoio/hugo",
     "url": "https://github.com/gohugoio/hugo",
@@ -70,20 +70,30 @@
     "isArchived": false,
     "createdAt": "2013-07-04T15:26:26Z",
     "createdYear": 2013,
-    "pushedAt": "2026-11-30T08:28:44Z",
-    "updatedAt": "2026-11-30T10:50:59Z",
-    "stars": 90604,
-    "forks": 8578,
-    "openIssues": 181,
-    "totalCommits": 10129,
+    "pushedAt": "2026-12-06T18:04:58Z",
+    "updatedAt": "2026-12-07T10:24:47Z",
+    "stars": 90661,
+    "forks": 8568,
+    "openIssues": 186,
+    "totalCommits": 10153,
     "peakYear": 2016,
     "peakCommits": 1057,
     "latestRelease": {
-      "tagName": "v0.170.1",
-      "publishedAt": "2026-11-17T17:08:14Z",
+      "tagName": "v0.171.1",
+      "publishedAt": "2026-12-05T15:28:41Z",
       "isPrerelease": false
     },
     "recentReleases": [
+      {
+        "tagName": "v0.171.1",
+        "publishedAt": "2026-12-05T15:28:41Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "v0.171.0",
+        "publishedAt": "2026-11-30T14:43:36Z",
+        "isPrerelease": false
+      },
       {
         "tagName": "v0.170.1",
         "publishedAt": "2026-11-17T17:08:14Z",
@@ -97,16 +107,6 @@
       {
         "tagName": "v0.169.0",
         "publishedAt": "2026-10-27T16:24:46Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "v0.168.0",
-        "publishedAt": "2026-10-13T17:24:15Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "v0.167.0",
-        "publishedAt": "2026-09-28T15:20:52Z",
         "isPrerelease": false
       }
     ],
@@ -129,7 +129,7 @@
       "2023": 658,
       "2024": 730,
       "2025": 652,
-      "2026": 723
+      "2026": 747
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/hugo",

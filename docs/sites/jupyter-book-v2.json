@@ -64,7 +64,7 @@
     "diagramAndMath": "一等公民 ```mermaid 与 $$...$$ :label: 公式编号，鼠标悬停引用链接即弹出实时公式/图表预览浮窗"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "jupyter-book/mystmd",
     "url": "https://github.com/jupyter-book/mystmd",
@@ -76,20 +76,25 @@
     "isArchived": false,
     "createdAt": "2020-07-21T22:02:07Z",
     "createdYear": 2020,
-    "pushedAt": "2026-11-28T19:44:16Z",
-    "updatedAt": "2026-11-24T23:23:09Z",
-    "stars": 538,
+    "pushedAt": "2026-12-03T18:22:26Z",
+    "updatedAt": "2026-12-02T11:33:05Z",
+    "stars": 539,
     "forks": 193,
     "openIssues": 812,
-    "totalCommits": 4053,
+    "totalCommits": 4055,
     "peakYear": 2022,
     "peakCommits": 2115,
     "latestRelease": {
-      "tagName": "mystmd@1.14.0",
-      "publishedAt": "2026-11-24T19:15:55Z",
+      "tagName": "mystmd@1.15.0",
+      "publishedAt": "2026-12-01T11:17:12Z",
       "isPrerelease": false
     },
     "recentReleases": [
+      {
+        "tagName": "mystmd@1.15.0",
+        "publishedAt": "2026-12-01T11:17:12Z",
+        "isPrerelease": false
+      },
       {
         "tagName": "mystmd@1.14.0",
         "publishedAt": "2026-11-24T19:15:55Z",
@@ -108,11 +113,6 @@
       {
         "tagName": "mystmd@1.11.0",
         "publishedAt": "2026-09-21T16:33:13Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "mystmd@1.10.1",
-        "publishedAt": "2026-06-05T17:07:32Z",
         "isPrerelease": false
       }
     ],
@@ -135,7 +135,7 @@
       "2023": 774,
       "2024": 441,
       "2025": 333,
-      "2026": 207
+      "2026": 209
     },
     "companionRepos": [
       {
@@ -150,10 +150,10 @@
         "createdAt": "2018-06-14T01:55:51Z",
         "createdYear": 2018,
         "pushedAt": "2026-11-25T15:18:20Z",
-        "updatedAt": "2026-11-25T15:32:34Z",
-        "stars": 4296,
+        "updatedAt": "2026-12-06T18:39:18Z",
+        "stars": 4297,
         "forks": 736,
-        "openIssues": 656,
+        "openIssues": 657,
         "totalCommits": 217,
         "peakYear": 2025,
         "peakCommits": 95,
@@ -295,12 +295,12 @@
             "isArchived": false,
             "createdAt": "2020-03-02T23:20:45Z",
             "createdYear": 2020,
-            "pushedAt": "2026-11-02T16:51:11Z",
+            "pushedAt": "2026-12-05T12:20:46Z",
             "updatedAt": "2026-11-29T17:21:10Z",
             "stars": 495,
-            "forks": 217,
+            "forks": 218,
             "openIssues": 101,
-            "totalCommits": 896,
+            "totalCommits": 900,
             "peakYear": 2020,
             "peakCommits": 447,
             "latestRelease": {
@@ -354,7 +354,7 @@
               "2023": 85,
               "2024": 73,
               "2025": 10,
-              "2026": 82
+              "2026": 86
             }
           }
         ]

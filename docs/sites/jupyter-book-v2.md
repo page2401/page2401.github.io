@@ -20,7 +20,7 @@ description: "实测子模块 sites/jupyter-book-v2：彻底脱离 Python Sphinx
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/jupyter-book-v2.json`](./jupyter-book-v2.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/jupyter-book-v2.json`](./jupyter-book-v2.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,8 +47,8 @@ description: "实测子模块 sites/jupyter-book-v2：彻底脱离 Python Sphinx
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`jupyter-book/mystmd`](https://github.com/jupyter-book/mystmd) | `2020-07-21` | `2026-11-28` | ★ 538 | 4,053 | `2022` (2,115) | `mystmd@1.14.0` (2026-11-24) |
-| [`jupyter-book/jupyter-book`](https://github.com/jupyter-book/jupyter-book) | `2018-06-14` | `2026-11-25` | ★ 4,296 | 217 | `2025` (95) | `v2.2.0` (2026-11-25) |
+| [`jupyter-book/mystmd`](https://github.com/jupyter-book/mystmd) | `2020-07-21` | `2026-12-03` | ★ 539 | 4,055 | `2022` (2,115) | `mystmd@1.15.0` (2026-12-01) |
+| [`jupyter-book/jupyter-book`](https://github.com/jupyter-book/jupyter-book) | `2018-06-14` | `2026-11-25` | ★ 4,297 | 217 | `2025` (95) | `v2.2.0` (2026-11-25) |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2018–2026`）
 
@@ -62,7 +62,7 @@ description: "实测子模块 sites/jupyter-book-v2：彻底脱离 Python Sphinx
 | `2023` | 774 | 0 | **774** | `██████░░░░░░░░░░` |
 | `2024` | 441 | 70 | **511** | `████░░░░░░░░░░░░` |
 | `2025` | 333 | 95 | **428** | `███░░░░░░░░░░░░░` |
-| `2026` | 207 | 52 | **259** | `██░░░░░░░░░░░░░░` |
+| `2026` | 209 | 52 | **261** | `██░░░░░░░░░░░░░░` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与 v1 -> v2 架构跃迁

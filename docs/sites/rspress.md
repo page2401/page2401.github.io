@@ -20,7 +20,7 @@ description: "对应实测子模块 sites/rspress：字节跳动 Rust Rspack 超
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/rspress.json`](./rspress.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/rspress.json`](./rspress.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "对应实测子模块 sites/rspress：字节跳动 Rust Rspack 超
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`web-infra-dev/rspress`](https://github.com/web-infra-dev/rspress) | `2023-06-27` | `2026-11-30` | ★ 2,368 | 2,951 | `2025` (875) | `v2.1.5` (2026-11-26) |
+| [`web-infra-dev/rspress`](https://github.com/web-infra-dev/rspress) | `2023-06-27` | `2026-12-07` | ★ 2,372 | 2,987 | `2025` (875) | `v2.1.6` (2026-12-02) |
 
 ### GitHub 主分支历年提交活跃度表（`2023–2026`）
 
@@ -56,7 +56,7 @@ description: "对应实测子模块 sites/rspress：字节跳动 Rust Rspack 超
 | `2023` | **534** | 61.0% | `██████████░░░░░░` | 🟢 高频活跃 |
 | `2024` | **782** | 89.4% | `██████████████░░` | 🟢 高频活跃 |
 | `2025` | **875** | 100.0% | `████████████████` | 🔥 历史最高峰 |
-| `2026` | **760** | 86.9% | `██████████████░░` | 🟢 高频活跃 |
+| `2026` | **796** | 91.0% | `███████████████░` | 🟢 高频活跃 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心杀手锏与架构妥协

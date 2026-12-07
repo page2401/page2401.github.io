@@ -20,7 +20,7 @@ description: "实测子模块 sites/cobalt：Rust 单二进制 Liquid 模板派�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/cobalt.json`](./cobalt.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/cobalt.json`](./cobalt.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "实测子模块 sites/cobalt：Rust 单二进制 Liquid 模板派�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`cobalt-org/cobalt.rs`](https://github.com/cobalt-org/cobalt.rs) | `2014-10-28` | `2026-11-28` | ★ 1,540 | 2,363 | `2017` (390) | `v0.20.4` (2026-02-19) |
+| [`cobalt-org/cobalt.rs`](https://github.com/cobalt-org/cobalt.rs) | `2014-10-28` | `2026-12-06` | ★ 1,540 | 2,370 | `2017` (390) | `v0.20.4` (2026-02-19) |
 
 ### GitHub 主分支历年提交活跃度表（`2014–2026`）
 
@@ -65,7 +65,7 @@ description: "实测子模块 sites/cobalt：Rust 单二进制 Liquid 模板派�
 | `2023` | **140** | 35.9% | `██████░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2024` | **184** | 47.2% | `████████░░░░░░░░` | 🔵 稳健迭代 |
 | `2025` | **163** | 41.8% | `███████░░░░░░░░░` | 🔵 稳健迭代 |
-| `2026` | **189** | 48.5% | `████████░░░░░░░░` | 🔵 稳健迭代 |
+| `2026` | **196** | 50.3% | `████████░░░░░░░░` | 🔵 稳健迭代 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与实测工程发现（Rust 双雄：`Cobalt` ↔ `Zola`）

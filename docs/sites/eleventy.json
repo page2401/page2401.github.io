@@ -63,7 +63,7 @@
     "diagramAndMath": "通过 eleventyConfig.amendLibrary(\"md\", ...) 自由挂载任意 markdown-it 数学与图表插件"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "11ty/buildawesome",
     "url": "https://github.com/11ty/buildawesome",
@@ -75,12 +75,12 @@
     "isArchived": false,
     "createdAt": "2017-11-27T05:19:00Z",
     "createdYear": 2017,
-    "pushedAt": "2026-11-27T11:53:50Z",
-    "updatedAt": "2026-11-30T07:56:13Z",
-    "stars": 20064,
-    "forks": 595,
-    "openIssues": 17,
-    "totalCommits": 3972,
+    "pushedAt": "2026-12-06T22:26:14Z",
+    "updatedAt": "2026-12-07T10:30:48Z",
+    "stars": 20074,
+    "forks": 594,
+    "openIssues": 15,
+    "totalCommits": 3984,
     "peakYear": 2024,
     "peakCommits": 597,
     "latestRelease": {
@@ -134,7 +134,7 @@
       "2023": 252,
       "2024": 597,
       "2025": 530,
-      "2026": 449
+      "2026": 461
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/eleventy",

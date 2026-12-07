@@ -62,7 +62,7 @@
     "diagramAndMath": "默认禁用裸 HTML 标签（原生 <details> 须改写为受控 {% details %} 标签），构建期静态校验阻断一切拼写错误的属性名"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "markdoc/markdoc",
     "url": "https://github.com/markdoc/markdoc",
@@ -74,43 +74,43 @@
     "isArchived": false,
     "createdAt": "2022-05-09T17:50:46Z",
     "createdYear": 2022,
-    "pushedAt": "2026-11-30T06:07:39Z",
-    "updatedAt": "2026-11-30T09:15:50Z",
-    "stars": 8535,
-    "forks": 272,
+    "pushedAt": "2026-12-04T15:11:37Z",
+    "updatedAt": "2026-12-07T09:17:24Z",
+    "stars": 8532,
+    "forks": 273,
     "openIssues": 22,
-    "totalCommits": 212,
+    "totalCommits": 218,
     "peakYear": 2022,
     "peakCommits": 96,
     "latestRelease": {
-      "tagName": "@markdoc/markdoc@0.5.14",
-      "publishedAt": "2026-11-19T17:09:46Z",
+      "tagName": "@markdoc/next.js@0.9.0",
+      "publishedAt": "2026-12-03T18:53:54Z",
       "isPrerelease": false
     },
     "recentReleases": [
       {
-        "tagName": "@markdoc/markdoc@0.5.14",
-        "publishedAt": "2026-11-19T17:09:46Z",
+        "tagName": "@markdoc/next.js@0.9.0",
+        "publishedAt": "2026-12-03T18:53:54Z",
         "isPrerelease": false
       },
       {
-        "tagName": "@markdoc/next.js@0.7.0",
-        "publishedAt": "2026-11-16T22:09:50Z",
+        "tagName": "@markdoc/cli@0.2.0",
+        "publishedAt": "2026-12-03T18:53:51Z",
         "isPrerelease": false
       },
       {
-        "tagName": "@markdoc/next.js@0.6.2",
-        "publishedAt": "2026-11-13T18:38:16Z",
+        "tagName": "@markdoc/markdoc@0.7.0",
+        "publishedAt": "2026-12-03T18:53:48Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v0.5.12",
-        "publishedAt": "2026-11-10T16:10:42Z",
+        "tagName": "@markdoc/cli@0.1.0",
+        "publishedAt": "2026-12-01T16:37:18Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v0.5.11",
-        "publishedAt": "2026-10-26T20:50:36Z",
+        "tagName": "@markdoc/next.js@0.8.0",
+        "publishedAt": "2026-12-01T16:10:31Z",
         "isPrerelease": false
       }
     ],
@@ -133,7 +133,7 @@
       "2023": 31,
       "2024": 5,
       "2025": 11,
-      "2026": 69
+      "2026": 75
     }
   },
   "benchmark": {

@@ -20,7 +20,7 @@ description: "预留扩展位 sites/gatsby：曾开创统一 GraphQL 数据层�
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/gatsby.json`](./gatsby.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/gatsby.json`](./gatsby.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "预留扩展位 sites/gatsby：曾开创统一 GraphQL 数据层�
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`gatsbyjs/gatsby`](https://github.com/gatsbyjs/gatsby) | `2015-05-21` | `2026-11-25` | ★ 55,920 | 21,877 | `2019` (5,698) | `gatsby@5.16.1` (2026-02-10) |
+| [`gatsbyjs/gatsby`](https://github.com/gatsbyjs/gatsby) | `2015-05-21` | `2026-11-30` | ★ 55,914 | 21,877 | `2019` (5,698) | `gatsby@5.16.1` (2026-02-10) |
 
 ### GitHub 主分支历年提交活跃度表（`2015–2026`）
 

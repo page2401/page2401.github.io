@@ -20,7 +20,7 @@ description: "预留扩展位 sites/gitbook：定义了 README.md + SUMMARY.md �
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/gitbook.json`](./gitbook.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/gitbook.json`](./gitbook.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -40,7 +40,7 @@ description: "预留扩展位 sites/gitbook：定义了 README.md + SUMMARY.md �
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`GitbookIO/gitbook`](https://github.com/GitbookIO/gitbook) | `2014-03-31` | `2026-11-27` | ★ 29,115 | 2,575 | `2025` (1,037) | `@gitbook/react-contentkit@0.7.7` (2025-10-15) |
+| [`GitbookIO/gitbook`](https://github.com/GitbookIO/gitbook) | `2014-03-31` | `2026-12-07` | ★ 29,118 | 2,618 | `2025` (1,037) | `@gitbook/react-contentkit@0.7.7` (2025-10-15) |
 
 ### GitHub 主分支历年提交活跃度表（`2014–2026`）
 
@@ -58,7 +58,7 @@ description: "预留扩展位 sites/gitbook：定义了 README.md + SUMMARY.md �
 | `2023` | **169** | 16.3% | `███░░░░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2024` | **579** | 55.8% | `█████████░░░░░░░` | 🟢 高频活跃 |
 | `2025` | **1,037** | 100.0% | `████████████████` | 🔥 历史最高峰 |
-| `2026` | **790** | 76.2% | `████████████░░░░` | 🟢 高频活跃 |
+| `2026` | **833** | 80.3% | `█████████████░░░` | 🟢 高频活跃 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

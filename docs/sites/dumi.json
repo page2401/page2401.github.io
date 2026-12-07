@@ -61,7 +61,7 @@
     "diagramAndMath": "```tsx 代码块默认编译为可交互 React 组件实例（纯展示须加 | pure），配合 remark-math 输出公式"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "umijs/dumi",
     "url": "https://github.com/umijs/dumi",
@@ -74,9 +74,9 @@
     "createdAt": "2019-10-23T07:52:50Z",
     "createdYear": 2019,
     "pushedAt": "2026-11-11T16:25:49Z",
-    "updatedAt": "2026-11-27T00:05:39Z",
-    "stars": 3797,
-    "forks": 1162,
+    "updatedAt": "2026-12-04T08:37:15Z",
+    "stars": 3798,
+    "forks": 1163,
     "openIssues": 154,
     "totalCommits": 2115,
     "peakYear": 2020,

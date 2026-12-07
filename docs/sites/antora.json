@@ -66,7 +66,7 @@
     "diagramAndMath": ":stem: latexmath 原生防反斜杠吞噬公式块 + [mermaid] 围栏扩展"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "asciidoctor/asciidoctor.js",
     "url": "https://github.com/asciidoctor/asciidoctor.js",
@@ -78,20 +78,25 @@
     "isArchived": false,
     "createdAt": "2013-05-19T08:46:05Z",
     "createdYear": 2013,
-    "pushedAt": "2026-11-17T10:29:54Z",
-    "updatedAt": "2026-11-29T10:06:20Z",
+    "pushedAt": "2026-12-07T02:07:24Z",
+    "updatedAt": "2026-12-03T06:11:00Z",
     "stars": 807,
     "forks": 152,
-    "openIssues": 10,
-    "totalCommits": 1833,
+    "openIssues": 9,
+    "totalCommits": 1844,
     "peakYear": 2026,
-    "peakCommits": 342,
+    "peakCommits": 353,
     "latestRelease": {
-      "tagName": "v4.3.0",
-      "publishedAt": "2026-11-17T10:30:09Z",
+      "tagName": "v4.4.0",
+      "publishedAt": "2026-12-06T16:41:46Z",
       "isPrerelease": false
     },
     "recentReleases": [
+      {
+        "tagName": "v4.4.0",
+        "publishedAt": "2026-12-06T16:41:46Z",
+        "isPrerelease": false
+      },
       {
         "tagName": "v4.3.0",
         "publishedAt": "2026-11-17T10:30:09Z",
@@ -110,11 +115,6 @@
       {
         "tagName": "v4.1.1",
         "publishedAt": "2026-10-05T10:44:29Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "v4.1.0",
-        "publishedAt": "2026-09-22T15:39:17Z",
         "isPrerelease": false
       }
     ],
@@ -137,7 +137,7 @@
       "2023": 37,
       "2024": 12,
       "2025": 5,
-      "2026": 342
+      "2026": 353
     },
     "companionRepos": [
       {
@@ -151,12 +151,12 @@
         "isArchived": false,
         "createdAt": "2012-06-01T19:09:20Z",
         "createdYear": 2012,
-        "pushedAt": "2026-11-28T20:21:16Z",
-        "updatedAt": "2026-11-29T10:11:44Z",
+        "pushedAt": "2026-12-02T20:47:03Z",
+        "updatedAt": "2026-12-07T10:21:24Z",
         "stars": 5228,
-        "forks": 850,
-        "openIssues": 593,
-        "totalCommits": 5918,
+        "forks": 849,
+        "openIssues": 592,
+        "totalCommits": 5919,
         "peakYear": 2013,
         "peakCommits": 1065,
         "latestRelease": {
@@ -210,7 +210,7 @@
           "2023": 139,
           "2024": 76,
           "2025": 105,
-          "2026": 131
+          "2026": 132
         }
       }
     ]

@@ -20,7 +20,7 @@ description: "图鉴档案 sites/mintlify：AI 时代商业托管文档 SaaS 标
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/mintlify.json`](./mintlify.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-11-30`）
+> 独立结构化元数据文件：[`docs/sites/mintlify.json`](./mintlify.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -40,8 +40,8 @@ description: "图鉴档案 sites/mintlify：AI 时代商业托管文档 SaaS 标
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`mintlify/starter`](https://github.com/mintlify/starter) | `2022-12-22` | `2026-11-03` | ★ 1,948 | 169 | `2026` (53) | — |
-| [`mintlify/mdx`](https://github.com/mintlify/mdx) | `2024-01-09` | `2026-11-29` | ★ 210 | 188 | `2025` (81) | — |
+| [`mintlify/starter`](https://github.com/mintlify/starter) | `2022-12-22` | `2026-11-03` | ★ 1,954 | 169 | `2026` (53) | — |
+| [`mintlify/mdx`](https://github.com/mintlify/mdx) | `2024-01-09` | `2026-11-30` | ★ 210 | 189 | `2025` (81) | — |
 | [`mintlify/components`](https://github.com/mintlify/components) | `2022-08-31` | `2026-10-23` | ★ 116 | 298 | `2022` (118) | — |
 
 ### GitHub 双仓库协同历年提交活跃度表（`2022–2026`）
@@ -52,7 +52,7 @@ description: "图鉴档案 sites/mintlify：AI 时代商业托管文档 SaaS 标
 | `2023` | 40 | — | 48 | **88** | `███████░░░░░░░░░` |
 | `2024` | 15 | 72 | 0 | **87** | `███████░░░░░░░░░` |
 | `2025` | 36 | 81 | 25 | **142** | `████████████░░░░` |
-| `2026` | 53 | 35 | 107 | **195** | `████████████████` |
+| `2026` | 53 | 36 | 107 | **196** | `████████████████` |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

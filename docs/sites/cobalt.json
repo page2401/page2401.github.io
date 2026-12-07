@@ -63,7 +63,7 @@
     "diagramAndMath": "Serde 严格校验 Frontmatter 未知字段；默认对 `.md` 执行 `liquid-rust` 预解析，含复杂代码或公式页设 `templated: false` 即可零冲突直通"
   },
   "github": {
-    "fetchedAt": "2026-11-30T10:57:25.916Z",
+    "fetchedAt": "2026-12-07T10:55:11.362Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "cobalt-org/cobalt.rs",
     "url": "https://github.com/cobalt-org/cobalt.rs",
@@ -75,12 +75,12 @@
     "isArchived": false,
     "createdAt": "2014-10-28T16:04:40Z",
     "createdYear": 2014,
-    "pushedAt": "2026-11-28T03:06:42Z",
+    "pushedAt": "2026-12-06T01:34:58Z",
     "updatedAt": "2026-11-30T06:20:04Z",
     "stars": 1540,
     "forks": 112,
     "openIssues": 73,
-    "totalCommits": 2363,
+    "totalCommits": 2370,
     "peakYear": 2017,
     "peakCommits": 390,
     "latestRelease": {
@@ -134,7 +134,7 @@
       "2023": 140,
       "2024": 184,
       "2025": 163,
-      "2026": 189
+      "2026": 196
     }
   },
   "benchmark": {
