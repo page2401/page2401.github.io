@@ -61,7 +61,7 @@
     "diagramAndMath": "pelican-render-math 插件 + 前端 Mermaid 脚本注入"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "getpelican/pelican",
     "url": "https://github.com/getpelican/pelican",
@@ -73,12 +73,12 @@
     "isArchived": false,
     "createdAt": "2010-10-16T18:57:40Z",
     "createdYear": 2010,
-    "pushedAt": "2026-12-05T07:29:30Z",
-    "updatedAt": "2026-12-07T04:36:32Z",
-    "stars": 13384,
-    "forks": 1842,
+    "pushedAt": "2026-12-07T13:16:17Z",
+    "updatedAt": "2026-12-13T22:30:09Z",
+    "stars": 13391,
+    "forks": 1848,
     "openIssues": 83,
-    "totalCommits": 4045,
+    "totalCommits": 4046,
     "peakYear": 2012,
     "peakCommits": 804,
     "latestRelease": {
@@ -132,7 +132,7 @@
       "2023": 182,
       "2024": 139,
       "2025": 74,
-      "2026": 59
+      "2026": 60
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/pelican",

@@ -63,7 +63,7 @@
     "diagramAndMath": "superfences 自定义 mermaid 围栏（纯字符串安全配置）+ arithmatex 驱动本地 KaTeX 公式"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "zensical/zensical",
     "url": "https://github.com/zensical/zensical",
@@ -75,20 +75,25 @@
     "isArchived": false,
     "createdAt": "2025-05-18T09:07:43Z",
     "createdYear": 2025,
-    "pushedAt": "2026-12-05T18:15:37Z",
-    "updatedAt": "2026-12-07T08:25:26Z",
-    "stars": 6351,
-    "forks": 152,
-    "openIssues": 5,
-    "totalCommits": 754,
+    "pushedAt": "2026-12-11T16:51:01Z",
+    "updatedAt": "2026-12-14T14:02:20Z",
+    "stars": 6414,
+    "forks": 156,
+    "openIssues": 1,
+    "totalCommits": 766,
     "peakYear": 2026,
-    "peakCommits": 532,
+    "peakCommits": 544,
     "latestRelease": {
-      "tagName": "v0.1.5",
-      "publishedAt": "2026-12-02T19:44:14Z",
+      "tagName": "v0.1.6",
+      "publishedAt": "2026-12-08T16:19:27Z",
       "isPrerelease": false
     },
     "recentReleases": [
+      {
+        "tagName": "v0.1.6",
+        "publishedAt": "2026-12-08T16:19:27Z",
+        "isPrerelease": false
+      },
       {
         "tagName": "v0.1.5",
         "publishedAt": "2026-12-02T19:44:14Z",
@@ -107,11 +112,6 @@
       {
         "tagName": "v0.1.2",
         "publishedAt": "2026-11-17T16:47:27Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "v0.1.1",
-        "publishedAt": "2026-11-10T16:42:01Z",
         "isPrerelease": false
       }
     ],
@@ -134,7 +134,7 @@
       "2023": 0,
       "2024": 0,
       "2025": 222,
-      "2026": 532
+      "2026": 544
     },
     "companionRepos": [
       {
@@ -148,12 +148,12 @@
         "isArchived": false,
         "createdAt": "2016-01-28T22:09:23Z",
         "createdYear": 2016,
-        "pushedAt": "2026-12-06T09:37:01Z",
-        "updatedAt": "2026-12-07T10:25:01Z",
-        "stars": 27659,
-        "forks": 4153,
+        "pushedAt": "2026-12-08T20:02:49Z",
+        "updatedAt": "2026-12-14T14:49:49Z",
+        "stars": 27681,
+        "forks": 4147,
         "openIssues": 1,
-        "totalCommits": 6795,
+        "totalCommits": 6796,
         "peakYear": 2020,
         "peakCommits": 1321,
         "latestRelease": {
@@ -207,7 +207,7 @@
           "2023": 1171,
           "2024": 484,
           "2025": 250,
-          "2026": 90
+          "2026": 91
         }
       }
     ]

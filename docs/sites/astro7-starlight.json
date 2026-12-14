@@ -62,7 +62,7 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "withastro/starlight",
     "url": "https://github.com/withastro/starlight",
@@ -74,20 +74,30 @@
     "isArchived": false,
     "createdAt": "2023-03-16T15:55:33Z",
     "createdYear": 2023,
-    "pushedAt": "2026-12-04T20:10:53Z",
-    "updatedAt": "2026-12-07T09:55:45Z",
-    "stars": 9713,
-    "forks": 1112,
+    "pushedAt": "2026-12-14T15:53:32Z",
+    "updatedAt": "2026-12-14T12:55:18Z",
+    "stars": 9746,
+    "forks": 1120,
     "openIssues": 13,
-    "totalCommits": 3966,
+    "totalCommits": 3989,
     "peakYear": 2023,
     "peakCommits": 1336,
     "latestRelease": {
-      "tagName": "@astrojs/starlight@0.43.2",
-      "publishedAt": "2026-11-26T11:15:16Z",
+      "tagName": "@astrojs/starlight@0.43.3",
+      "publishedAt": "2026-12-11T11:08:15Z",
       "isPrerelease": false
     },
     "recentReleases": [
+      {
+        "tagName": "@astrojs/starlight@0.43.3",
+        "publishedAt": "2026-12-11T11:08:15Z",
+        "isPrerelease": false
+      },
+      {
+        "tagName": "@astrojs/starlight-docsearch@0.9.0",
+        "publishedAt": "2026-12-08T11:13:39Z",
+        "isPrerelease": false
+      },
       {
         "tagName": "@astrojs/starlight@0.43.2",
         "publishedAt": "2026-11-26T11:15:16Z",
@@ -101,16 +111,6 @@
       {
         "tagName": "@astrojs/starlight@0.43.0",
         "publishedAt": "2026-11-13T17:16:14Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "@astrojs/starlight-docsearch@0.8.2",
-        "publishedAt": "2026-11-12T14:03:08Z",
-        "isPrerelease": false
-      },
-      {
-        "tagName": "@astrojs/starlight@0.42.11",
-        "publishedAt": "2026-11-12T14:03:05Z",
         "isPrerelease": false
       }
     ],
@@ -133,7 +133,7 @@
       "2023": 1336,
       "2024": 1272,
       "2025": 706,
-      "2026": 652
+      "2026": 675
     },
     "companionRepos": [
       {
@@ -147,43 +147,43 @@
         "isArchived": false,
         "createdAt": "2021-03-15T17:19:47Z",
         "createdYear": 2021,
-        "pushedAt": "2026-12-07T10:45:08Z",
-        "updatedAt": "2026-12-07T10:53:40Z",
-        "stars": 64585,
-        "forks": 3967,
-        "openIssues": 27,
-        "totalCommits": 15525,
+        "pushedAt": "2026-12-14T16:32:18Z",
+        "updatedAt": "2026-12-14T16:28:26Z",
+        "stars": 64675,
+        "forks": 3984,
+        "openIssues": 30,
+        "totalCommits": 15618,
         "peakYear": 2023,
         "peakCommits": 3622,
         "latestRelease": {
-          "tagName": "@astrojs/vercel@12.0.0",
-          "publishedAt": "2026-12-01T18:51:16Z",
+          "tagName": "@astrojs/cloudflare@15.0.0",
+          "publishedAt": "2026-12-11T17:07:57Z",
           "isPrerelease": false
         },
         "recentReleases": [
           {
-            "tagName": "@astrojs/vercel@12.0.0",
-            "publishedAt": "2026-12-01T18:51:16Z",
+            "tagName": "@astrojs/cloudflare@15.0.0",
+            "publishedAt": "2026-12-11T17:07:57Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/node@11.1.15",
-            "publishedAt": "2026-12-01T18:51:13Z",
+            "tagName": "astro@7.5.1",
+            "publishedAt": "2026-12-11T17:07:54Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/markdoc@2.1.6",
-            "publishedAt": "2026-12-01T18:51:10Z",
+            "tagName": "@astrojs/vite-plugin-astro@0.1.6",
+            "publishedAt": "2026-12-11T17:07:51Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/cloudflare@14.4.10",
-            "publishedAt": "2026-12-01T18:51:07Z",
+            "tagName": "@astrojs/sitemap@3.7.8",
+            "publishedAt": "2026-12-11T17:07:48Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@astrojs/solid-js@8.0.0",
-            "publishedAt": "2026-12-01T18:51:04Z",
+            "tagName": "astro-vscode@2.17.7",
+            "publishedAt": "2026-12-10T13:08:35Z",
             "isPrerelease": false
           }
         ],
@@ -206,7 +206,7 @@
           "2023": 3622,
           "2024": 2797,
           "2025": 1373,
-          "2026": 2281
+          "2026": 2374
         }
       }
     ]

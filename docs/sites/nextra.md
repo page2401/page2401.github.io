@@ -20,7 +20,7 @@ description: "预留扩展位 sites/nextra：Vercel 生态 Next.js 文档框架�
 ## 2. 上游 GitHub API 实测数据与历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/nextra.json`](./nextra.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
+> 独立结构化元数据文件：[`docs/sites/nextra.json`](./nextra.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-14`）
 
 ### 站点元数据与底层依赖库（Libs）
 

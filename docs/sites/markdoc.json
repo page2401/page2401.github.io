@@ -62,7 +62,7 @@
     "diagramAndMath": "默认禁用裸 HTML 标签（原生 <details> 须改写为受控 {% details %} 标签），构建期静态校验阻断一切拼写错误的属性名"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "markdoc/markdoc",
     "url": "https://github.com/markdoc/markdoc",
@@ -74,12 +74,12 @@
     "isArchived": false,
     "createdAt": "2022-05-09T17:50:46Z",
     "createdYear": 2022,
-    "pushedAt": "2026-12-04T15:11:37Z",
-    "updatedAt": "2026-12-07T09:17:24Z",
-    "stars": 8532,
-    "forks": 273,
+    "pushedAt": "2026-12-09T18:08:56Z",
+    "updatedAt": "2026-12-14T13:02:09Z",
+    "stars": 8539,
+    "forks": 274,
     "openIssues": 22,
-    "totalCommits": 218,
+    "totalCommits": 219,
     "peakYear": 2022,
     "peakCommits": 96,
     "latestRelease": {
@@ -133,7 +133,7 @@
       "2023": 31,
       "2024": 5,
       "2025": 11,
-      "2026": 75
+      "2026": 76
     }
   },
   "benchmark": {

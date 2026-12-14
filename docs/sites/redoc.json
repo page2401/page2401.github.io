@@ -61,7 +61,7 @@
     "diagramAndMath": "专注复杂数据契约静态可读性；默认模板会引入 Google Fonts (Roboto / Montserrat)，内网部署须设 disableGoogleFont: true"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "Redocly/redoc",
     "url": "https://github.com/Redocly/redoc",
@@ -73,12 +73,12 @@
     "isArchived": false,
     "createdAt": "2015-10-30T12:53:02Z",
     "createdYear": 2015,
-    "pushedAt": "2026-12-07T10:41:28Z",
-    "updatedAt": "2026-12-05T20:00:56Z",
-    "stars": 26050,
-    "forks": 2415,
-    "openIssues": 246,
-    "totalCommits": 2689,
+    "pushedAt": "2026-12-11T11:54:11Z",
+    "updatedAt": "2026-12-14T15:32:43Z",
+    "stars": 26062,
+    "forks": 2413,
+    "openIssues": 86,
+    "totalCommits": 2694,
     "peakYear": 2016,
     "peakCommits": 674,
     "latestRelease": {
@@ -132,7 +132,7 @@
       "2023": 53,
       "2024": 35,
       "2025": 33,
-      "2026": 56
+      "2026": 61
     },
     "companionRepos": [
       {
@@ -146,43 +146,43 @@
         "isArchived": false,
         "createdAt": "2019-09-10T14:56:25Z",
         "createdYear": 2019,
-        "pushedAt": "2026-12-07T10:50:52Z",
-        "updatedAt": "2026-12-06T20:21:52Z",
-        "stars": 1570,
-        "forks": 254,
-        "openIssues": 135,
-        "totalCommits": 2637,
+        "pushedAt": "2026-12-14T16:45:06Z",
+        "updatedAt": "2026-12-14T13:01:13Z",
+        "stars": 1572,
+        "forks": 256,
+        "openIssues": 119,
+        "totalCommits": 2702,
         "peakYear": 2026,
-        "peakCommits": 745,
+        "peakCommits": 810,
         "latestRelease": {
-          "tagName": "@redocly/recheck@2.87.0",
-          "publishedAt": "2026-12-02T15:53:51Z",
+          "tagName": "@redocly/client-generator@0.12.2",
+          "publishedAt": "2026-12-14T16:09:47Z",
           "isPrerelease": false
         },
         "recentReleases": [
           {
-            "tagName": "@redocly/recheck@2.87.0",
-            "publishedAt": "2026-12-02T15:53:51Z",
+            "tagName": "@redocly/client-generator@0.12.2",
+            "publishedAt": "2026-12-14T16:09:47Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@redocly/client-generator@0.10.10",
-            "publishedAt": "2026-12-02T15:53:51Z",
+            "tagName": "@redocly/cli@2.92.0",
+            "publishedAt": "2026-12-14T16:09:47Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@redocly/openapi-core@2.87.0",
-            "publishedAt": "2026-12-02T15:53:51Z",
+            "tagName": "@redocly/respect-core@2.92.0",
+            "publishedAt": "2026-12-14T16:09:47Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@redocly/platform-integration@2.87.0",
-            "publishedAt": "2026-12-02T15:53:51Z",
+            "tagName": "@redocly/openapi-core@2.92.0",
+            "publishedAt": "2026-12-14T16:09:47Z",
             "isPrerelease": false
           },
           {
-            "tagName": "@redocly/cli@2.87.0",
-            "publishedAt": "2026-12-02T15:53:51Z",
+            "tagName": "@redocly/recheck@2.92.0",
+            "publishedAt": "2026-12-14T16:09:47Z",
             "isPrerelease": false
           }
         ],
@@ -205,7 +205,7 @@
           "2023": 221,
           "2024": 260,
           "2025": 376,
-          "2026": 745
+          "2026": 810
         }
       }
     ]

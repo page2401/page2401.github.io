@@ -59,7 +59,7 @@
     "diagramAndMath": "禁止 GFM `$$...$$`（触发 Julia `$` 插值报错），偶数反引号 ``E = mc^2`` 为公式、奇数反引号为代码；须重写默认 cdnjs 外链"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "JuliaDocs/Documenter.jl",
     "url": "https://github.com/JuliaDocs/Documenter.jl",
@@ -74,7 +74,7 @@
     "pushedAt": "2026-11-24T14:29:50Z",
     "updatedAt": "2026-11-19T19:50:33Z",
     "stars": 924,
-    "forks": 519,
+    "forks": 521,
     "openIssues": 338,
     "totalCommits": 2021,
     "peakYear": 2016,

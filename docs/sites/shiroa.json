@@ -61,7 +61,7 @@
     "diagramAndMath": "灵魂杀手锏：零反斜杠直觉数学语法 $integral_0^(+oo) e^(-x^2) dif x$ 编译期直出矢量公式 + html.elem 挂载 Mermaid"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "Myriad-Dreamin/shiroa",
     "url": "https://github.com/Myriad-Dreamin/shiroa",
@@ -74,8 +74,8 @@
     "createdAt": "2023-05-06T10:19:14Z",
     "createdYear": 2023,
     "pushedAt": "2026-10-08T08:03:48Z",
-    "updatedAt": "2026-12-02T10:01:31Z",
-    "stars": 674,
+    "updatedAt": "2026-12-14T02:18:36Z",
+    "stars": 678,
     "forks": 33,
     "openIssues": 22,
     "totalCommits": 333,
@@ -146,12 +146,12 @@
         "isArchived": false,
         "createdAt": "2019-09-24T21:41:56Z",
         "createdYear": 2019,
-        "pushedAt": "2026-12-07T09:11:27Z",
-        "updatedAt": "2026-12-07T09:49:53Z",
-        "stars": 57803,
-        "forks": 1829,
-        "openIssues": 1294,
-        "totalCommits": 5013,
+        "pushedAt": "2026-12-14T07:08:54Z",
+        "updatedAt": "2026-12-14T16:37:32Z",
+        "stars": 57939,
+        "forks": 1841,
+        "openIssues": 1298,
+        "totalCommits": 5017,
         "peakYear": 2023,
         "peakCommits": 1284,
         "latestRelease": {
@@ -205,7 +205,7 @@
           "2023": 1284,
           "2024": 835,
           "2025": 762,
-          "2026": 755
+          "2026": 759
         }
       }
     ]

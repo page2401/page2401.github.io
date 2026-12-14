@@ -52,7 +52,7 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "docsifyjs/docsify",
     "url": "https://github.com/docsifyjs/docsify",
@@ -64,12 +64,12 @@
     "isArchived": false,
     "createdAt": "2016-11-20T07:55:43Z",
     "createdYear": 2016,
-    "pushedAt": "2026-12-06T13:38:56Z",
-    "updatedAt": "2026-12-07T10:25:06Z",
-    "stars": 31627,
-    "forks": 5768,
-    "openIssues": 60,
-    "totalCommits": 2028,
+    "pushedAt": "2026-12-11T02:37:59Z",
+    "updatedAt": "2026-12-14T16:43:20Z",
+    "stars": 31630,
+    "forks": 5767,
+    "openIssues": 61,
+    "totalCommits": 2031,
     "peakYear": 2017,
     "peakCommits": 657,
     "latestRelease": {
@@ -123,7 +123,7 @@
       "2023": 132,
       "2024": 54,
       "2025": 87,
-      "2026": 111
+      "2026": 114
     }
   },
   "benchmark": {

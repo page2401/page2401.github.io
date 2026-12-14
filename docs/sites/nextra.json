@@ -64,7 +64,7 @@
     "diagramAndMath": "内置 KaTeX 数学公式开关与构建期/客户端 Mermaid 支持"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "shuding/nextra",
     "url": "https://github.com/shuding/nextra",
@@ -77,10 +77,10 @@
     "createdAt": "2020-06-15T16:39:34Z",
     "createdYear": 2020,
     "pushedAt": "2026-07-31T20:39:04Z",
-    "updatedAt": "2026-12-06T02:39:00Z",
+    "updatedAt": "2026-12-14T13:24:37Z",
     "stars": 13956,
-    "forks": 1404,
-    "openIssues": 271,
+    "forks": 1402,
+    "openIssues": 273,
     "totalCommits": 2332,
     "peakYear": 2023,
     "peakCommits": 578,

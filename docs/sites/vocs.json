@@ -73,7 +73,7 @@
     "diagramAndMath": "内置 KaTeX 公式与 Shiki 行级高亮/Diff，配合构建期自动导出 /llms.txt 与 /llms-full.txt 语料"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "wevm/vocs",
     "url": "https://github.com/wevm/vocs",
@@ -85,11 +85,11 @@
     "isArchived": false,
     "createdAt": "2023-10-13T05:30:57Z",
     "createdYear": 2023,
-    "pushedAt": "2026-12-07T10:09:43Z",
+    "pushedAt": "2026-12-14T10:08:47Z",
     "updatedAt": "2026-12-07T07:01:44Z",
     "stars": 1573,
-    "forks": 174,
-    "openIssues": 15,
+    "forks": 157,
+    "openIssues": 17,
     "totalCommits": 919,
     "peakYear": 2023,
     "peakCommits": 313,
@@ -158,20 +158,25 @@
         "isArchived": false,
         "createdAt": "2023-03-03T13:05:39Z",
         "createdYear": 2023,
-        "pushedAt": "2026-12-07T10:46:15Z",
-        "updatedAt": "2026-12-07T09:54:15Z",
-        "stars": 6497,
-        "forks": 217,
-        "openIssues": 4,
-        "totalCommits": 2131,
+        "pushedAt": "2026-12-14T14:21:35Z",
+        "updatedAt": "2026-12-13T02:12:17Z",
+        "stars": 6506,
+        "forks": 218,
+        "openIssues": 5,
+        "totalCommits": 2153,
         "peakYear": 2025,
         "peakCommits": 592,
         "latestRelease": {
-          "tagName": "v1.0.0-rc.5",
-          "publishedAt": "2026-11-11T08:21:38Z",
+          "tagName": "v1.0.0-rc.6",
+          "publishedAt": "2026-12-07T15:32:14Z",
           "isPrerelease": false
         },
         "recentReleases": [
+          {
+            "tagName": "v1.0.0-rc.6",
+            "publishedAt": "2026-12-07T15:32:14Z",
+            "isPrerelease": false
+          },
           {
             "tagName": "v1.0.0-rc.5",
             "publishedAt": "2026-11-11T08:21:38Z",
@@ -190,11 +195,6 @@
           {
             "tagName": "v1.0.0-rc.2",
             "publishedAt": "2026-09-28T02:13:14Z",
-            "isPrerelease": false
-          },
-          {
-            "tagName": "v1.0.0-rc.1",
-            "publishedAt": "2026-09-18T09:35:46Z",
             "isPrerelease": false
           }
         ],
@@ -217,7 +217,7 @@
           "2023": 464,
           "2024": 578,
           "2025": 592,
-          "2026": 497
+          "2026": 519
         }
       }
     ]

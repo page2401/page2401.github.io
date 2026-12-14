@@ -64,7 +64,7 @@
     "diagramAndMath": "官方 @docusaurus/theme-mermaid + remark-math / rehype-katex"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "meta/docusaurus",
     "url": "https://github.com/meta/docusaurus",
@@ -76,12 +76,12 @@
     "isArchived": false,
     "createdAt": "2017-06-20T16:13:53Z",
     "createdYear": 2017,
-    "pushedAt": "2026-12-04T20:43:45Z",
-    "updatedAt": "2026-12-07T10:18:56Z",
-    "stars": 66866,
-    "forks": 10161,
-    "openIssues": 270,
-    "totalCommits": 7203,
+    "pushedAt": "2026-12-12T10:22:52Z",
+    "updatedAt": "2026-12-14T13:24:21Z",
+    "stars": 66904,
+    "forks": 10164,
+    "openIssues": 269,
+    "totalCommits": 7230,
     "peakYear": 2021,
     "peakCommits": 1139,
     "latestRelease": {
@@ -135,7 +135,7 @@
       "2023": 350,
       "2024": 400,
       "2025": 290,
-      "2026": 727
+      "2026": 754
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/docusaurus-v3",

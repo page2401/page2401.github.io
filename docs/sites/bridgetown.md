@@ -20,7 +20,7 @@ description: "实测子模块 sites/bridgetown：Ruby 生态继 Jekyll 之后的
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/bridgetown.json`](./bridgetown.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
+> 独立结构化元数据文件：[`docs/sites/bridgetown.json`](./bridgetown.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-14`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "实测子模块 sites/bridgetown：Ruby 生态继 Jekyll 之后的
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`bridgetownrb/bridgetown`](https://github.com/bridgetownrb/bridgetown) | `2020-04-07` | `2026-12-04` | ★ 1,381 | 1,345 | `2020` (418) | `v2.2.2` (2026-07-06) |
+| [`bridgetownrb/bridgetown`](https://github.com/bridgetownrb/bridgetown) | `2020-04-07` | `2026-12-13` | ★ 1,380 | 1,345 | `2020` (418) | `v2.2.2` (2026-07-06) |
 
 ### GitHub 主分支历年提交活跃度表（`2020–2026`）
 

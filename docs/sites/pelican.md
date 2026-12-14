@@ -20,7 +20,7 @@ description: "预留扩展位 sites/pelican：Python 社区最具代表性的静
 ## 2. 独立 JSON 元数据与 GitHub 历年提交活跃度
 
 <!-- GITHUB_API_TABLE_START -->
-> 独立结构化元数据文件：[`docs/sites/pelican.json`](./pelican.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-07`）
+> 独立结构化元数据文件：[`docs/sites/pelican.json`](./pelican.json)（含完整元数据、Tag、依赖 Lib 与 `github` API 节点，采样日期：`2026-12-14`）
 
 ### 站点元数据与底层依赖库（Libs）
 
@@ -47,7 +47,7 @@ description: "预留扩展位 sites/pelican：Python 社区最具代表性的静
 
 | 官方仓库 | 创建日期 | 最近推送 | Stars | 默认分支总提交 | 峰值年份 (提交数) | 最新 Release |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| [`getpelican/pelican`](https://github.com/getpelican/pelican) | `2010-10-16` | `2026-12-05` | ★ 13,384 | 4,045 | `2012` (804) | `4.12.0` (2026-04-20) |
+| [`getpelican/pelican`](https://github.com/getpelican/pelican) | `2010-10-16` | `2026-12-07` | ★ 13,391 | 4,046 | `2012` (804) | `4.12.0` (2026-04-20) |
 
 ### GitHub 主分支历年提交活跃度表（`2010–2026`）
 
@@ -69,7 +69,7 @@ description: "预留扩展位 sites/pelican：Python 社区最具代表性的静
 | `2023` | **182** | 22.6% | `████░░░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2024` | **139** | 17.3% | `███░░░░░░░░░░░░░` | 🔵 稳健迭代 |
 | `2025` | **74** | 9.2% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
-| `2026` | **59** | 7.3% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
+| `2026` | **60** | 7.5% | `█░░░░░░░░░░░░░░░` | 🟡 低频维护 |
 <!-- GITHUB_API_TABLE_END -->
 
 ## 3. 核心差异化特色与选型边界

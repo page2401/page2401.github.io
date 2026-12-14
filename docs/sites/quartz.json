@@ -66,7 +66,7 @@
     "diagramAndMath": "开箱内置 KaTeX 公式与 Mermaid 图表支持，零额外插件配置"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "jackyzha0/quartz",
     "url": "https://github.com/jackyzha0/quartz",
@@ -78,14 +78,14 @@
     "isArchived": false,
     "createdAt": "2021-07-18T15:52:52Z",
     "createdYear": 2021,
-    "pushedAt": "2026-12-06T20:13:39Z",
-    "updatedAt": "2026-12-07T07:36:49Z",
-    "stars": 13680,
-    "forks": 4164,
+    "pushedAt": "2026-12-13T20:14:12Z",
+    "updatedAt": "2026-12-14T11:07:36Z",
+    "stars": 13718,
+    "forks": 4165,
     "openIssues": 8,
-    "totalCommits": 2364,
+    "totalCommits": 2369,
     "peakYear": 2026,
-    "peakCommits": 752,
+    "peakCommits": 757,
     "latestRelease": {
       "tagName": "v5.5.0",
       "publishedAt": "2026-12-05T19:46:28Z",
@@ -137,7 +137,7 @@
       "2023": 462,
       "2024": 539,
       "2025": 232,
-      "2026": 752
+      "2026": 757
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/quartz",

@@ -56,7 +56,7 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "vuejs/vitepress",
     "url": "https://github.com/vuejs/vitepress",
@@ -68,12 +68,12 @@
     "isArchived": false,
     "createdAt": "2020-04-30T23:16:17Z",
     "createdYear": 2020,
-    "pushedAt": "2026-12-01T15:17:42Z",
-    "updatedAt": "2026-12-07T09:33:05Z",
-    "stars": 18557,
-    "forks": 2772,
-    "openIssues": 237,
-    "totalCommits": 2959,
+    "pushedAt": "2026-12-07T20:51:34Z",
+    "updatedAt": "2026-12-14T15:25:04Z",
+    "stars": 18581,
+    "forks": 2783,
+    "openIssues": 238,
+    "totalCommits": 2964,
     "peakYear": 2023,
     "peakCommits": 824,
     "latestRelease": {
@@ -127,7 +127,7 @@
       "2023": 824,
       "2024": 369,
       "2025": 255,
-      "2026": 363
+      "2026": 368
     }
   },
   "benchmark": {

@@ -60,7 +60,7 @@
     "diagramAndMath": "依赖 hexo-math / hexo-filter-mathjax 与主题内置 Mermaid 开关"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "hexojs/hexo",
     "url": "https://github.com/hexojs/hexo",
@@ -72,12 +72,12 @@
     "isArchived": false,
     "createdAt": "2012-09-23T15:17:08Z",
     "createdYear": 2012,
-    "pushedAt": "2026-12-05T11:46:27Z",
-    "updatedAt": "2026-12-07T09:23:09Z",
-    "stars": 41788,
+    "pushedAt": "2026-12-08T23:51:50Z",
+    "updatedAt": "2026-12-14T13:23:49Z",
+    "stars": 41793,
     "forks": 66,
     "openIssues": 45,
-    "totalCommits": 3770,
+    "totalCommits": 3775,
     "peakYear": 2013,
     "peakCommits": 1136,
     "latestRelease": {
@@ -131,7 +131,7 @@
       "2023": 44,
       "2024": 45,
       "2025": 51,
-      "2026": 45
+      "2026": 50
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/hexo",

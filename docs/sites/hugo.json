@@ -58,7 +58,7 @@
     "diagramAndMath": "Goldmark render-codeblock-mermaid.html 渲染钩子 + passthrough 原生数学扩展"
   },
   "github": {
-    "fetchedAt": "2026-12-07T10:55:11.362Z",
+    "fetchedAt": "2026-12-14T16:47:00.728Z",
     "source": "GitHub GraphQL API v4 (Commit.history by calendar year UTC on defaultBranchRef)",
     "repo": "gohugoio/hugo",
     "url": "https://github.com/gohugoio/hugo",
@@ -70,43 +70,43 @@
     "isArchived": false,
     "createdAt": "2013-07-04T15:26:26Z",
     "createdYear": 2013,
-    "pushedAt": "2026-12-06T18:04:58Z",
-    "updatedAt": "2026-12-07T10:24:47Z",
-    "stars": 90661,
-    "forks": 8568,
-    "openIssues": 186,
-    "totalCommits": 10153,
+    "pushedAt": "2026-12-14T14:51:14Z",
+    "updatedAt": "2026-12-14T16:33:11Z",
+    "stars": 90721,
+    "forks": 8531,
+    "openIssues": 191,
+    "totalCommits": 10191,
     "peakYear": 2016,
     "peakCommits": 1057,
     "latestRelease": {
-      "tagName": "v0.171.1",
-      "publishedAt": "2026-12-05T15:28:41Z",
+      "tagName": "v0.172.3",
+      "publishedAt": "2026-12-14T14:50:48Z",
       "isPrerelease": false
     },
     "recentReleases": [
       {
-        "tagName": "v0.171.1",
-        "publishedAt": "2026-12-05T15:28:41Z",
+        "tagName": "v0.172.3",
+        "publishedAt": "2026-12-14T14:50:48Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v0.171.0",
-        "publishedAt": "2026-11-30T14:43:36Z",
+        "tagName": "v0.172.2",
+        "publishedAt": "2026-12-12T16:43:56Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v0.170.1",
-        "publishedAt": "2026-11-17T17:08:14Z",
+        "tagName": "v0.172.1",
+        "publishedAt": "2026-12-11T17:05:44Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v0.170.0",
-        "publishedAt": "2026-11-13T16:09:01Z",
+        "tagName": "v0.172.0",
+        "publishedAt": "2026-12-08T17:42:16Z",
         "isPrerelease": false
       },
       {
-        "tagName": "v0.169.0",
-        "publishedAt": "2026-10-27T16:24:46Z",
+        "tagName": "v0.171.2",
+        "publishedAt": "2026-12-07T17:40:28Z",
         "isPrerelease": false
       }
     ],
@@ -129,7 +129,7 @@
       "2023": 658,
       "2024": 730,
       "2025": 652,
-      "2026": 747
+      "2026": 785
     }
   },
   "subsiteRepoUrl": "https://github.com/page2401/hugo",
